@@ -1,6 +1,8 @@
 """Build the Grid and Smooth TrueType families. Run from the repo root."""
 from pathlib import Path
 from smooth import smooth
+from instruments import digits, segment_digit, symbols
+from fontTools.varLib.featureVars import addFeatureVariations
 from unicodedata import normalize
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -83,45 +85,72 @@ def outline(points, bold):
         pen.closePath()
     return pen.glyph()
 
+patterns.update({k:[int(row,16) for row in rows.split()] for k,rows in symbols.items()})
 chars = set(patterns)
 for cp in range(192,384):
     s = normalize('NFD',chr(cp))
     if len(s)==2 and s[0] in patterns and s[1] in {*marks,'̧','̨'}:
         chars.add(chr(cp))
 assert all(chr(cp) in chars for cp in [*range(32,127),*range(160,384)])
-for variant,bold in [('Grid',0),('Grid',1),('Smooth',0),('Smooth',1)]:
+for variant,bold in [('Grid',0),('Grid',1),('Smooth',0),('Smooth',1),('Calculator',0)]:
     style = 'Bold' if bold else 'Regular'
     family = 'Palm CSS '+variant
     ps = family.replace(' ','')+'-'+style
     fb = FontBuilder(1152,isTTF=True)
-    cmap = {ord(ch):'uni%04X'%ord(ch) for ch in sorted(chars)}
+    charset = set(digits) | set(' .,×÷+%±/') if variant=='Calculator' else chars
+    cmap = {ord(ch):'uni%04X'%ord(ch) for ch in sorted(charset)}
+    cuts = {'small': -1, 'display': 1} if variant=='Smooth' else {}
+    substitutions = {cut:{} for cut in cuts}
     fb.setupGlyphOrder(['.notdef',*cmap.values()])
     fb.setupCharacterMap(cmap)
     glyphs, metrics = {}, {}
     for cp,name in [(None,'.notdef'),*cmap.items()]:
         shape,width,extras = drawing(chr(cp)) if cp else (cells([15,9,9,9,9,9,15]),4,set())
+        if variant=='Calculator' and cp and chr(cp) in digits:
+            glyphs[name],metrics[name]=segment_digit(chr(cp))
+            continue
         if variant=='Smooth' and cp and shape:
+            if chr(cp).isalpha() or chr(cp) in '0123456789!?&()':
+                for cut,value in cuts.items():
+                    target=name+'.'+cut
+                    substitutions[cut][name]=target
+                    glyphs[target],metrics[target]=smooth(chr(cp),shape,bold,extras,value)
             glyphs[name],metrics[name]=smooth(chr(cp),shape,bold,extras)
             continue
         glyphs[name] = outline(shape,bold)
         metrics[name] = ((width*2+2+bold)*64 if width else 512,
                          min((x*128 for x,y in shape),default=0))
+    fb.setupGlyphOrder(['.notdef',*cmap.values(),*(key for mapping in substitutions.values() for key in mapping.values())])
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=1152,descent=-384,lineGap=0)
     fb.setupNameTable(dict(familyName=family,styleName=style,fullName=family+' '+style,
-        uniqueFontIdentifier='1.300;palm.css;'+ps,psName=ps,
-        version='Version 1.300',copyright='Copyright 2026 The palm.css Authors',
+        uniqueFontIdentifier='1.400;palm.css;'+ps,psName=ps,
+        version='Version 1.400',copyright='Copyright 2026 The palm.css Authors',
         licenseDescription=(root/'OFL.txt').read_text(),licenseInfoURL='https://openfontlicense.org/'))
     fb.setupOS2(sTypoAscender=1152,sTypoDescender=-384,sTypoLineGap=0,
         usWinAscent=1536,usWinDescent=384,usWeightClass=700 if bold else 400,
         sxHeight=640, sCapHeight=896,fsSelection=0x20 if bold else 0x40)
     # Restrained half-cell pairs for diagonals and overhanging capitals.
     pairs = {'A':'TVWY','V':'Aaeou','W':'Aao','Y':'Aaeou','T':'Aaeoru','F':'Aao','L':'TVY','P':'A'}
-    kern = [f'pos {cmap[ord(a)]} {cmap[ord(b)]} -64;' for a,bs in pairs.items() for b in bs]
-    addOpenTypeFeaturesFromString(fb.font,'feature kern { '+' '.join(kern)+' } kern;')
+    if variant!='Calculator':
+        kern=[]
+        for suffix in ['',*('.'+cut for cut in cuts)]:
+            kern.extend(f'pos {cmap[ord(a)]}{suffix} {cmap[ord(b)]}{suffix} -64;'
+                        for a,bs in pairs.items() for b in bs)
+        addOpenTypeFeaturesFromString(fb.font,'feature kern { '+' '.join(kern)+' } kern;')
+    if cuts:
+        # Discrete optical masters. Automatic selection uses the browser's
+        # optical size. Explicit settings select the same cuts at any zoom.
+        fb.setupFvar([('opsz',9,14,36,'Optical size')],[])
+        fb.setupGvar({})
+        fb.setupStat([dict(tag='opsz',name='Optical size',values=[
+            dict(value=9,name='Small'),dict(value=14,name='Text',flags=2),
+            dict(value=36,name='Display')])])
+        addFeatureVariations(fb.font,[([{'opsz':(-1,-0.4)}],substitutions['small']),
+            ([{'opsz':(0.45,1)}],substitutions['display'])])
     fb.setupPost()
-    fb.font['head'].fontRevision = 1.3
+    fb.font['head'].fontRevision = 1.4
     fb.font['head'].macStyle = bold
     fb.font.recalcTimestamp = False
     fb.font['head'].created = fb.font['head'].modified = 3800000000
@@ -130,4 +159,4 @@ for variant,bold in [('Grid',0),('Grid',1),('Smooth',0),('Smooth',1)]:
     fb.save(dest)
     with TTFont(dest) as check:
         assert check.getBestCmap()==cmap
-        print(style,len(cmap),'characters,',dest.stat().st_size,'bytes')
+        print(variant,style,len(cmap),'characters,',dest.stat().st_size,'bytes')

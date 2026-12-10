@@ -62,3 +62,15 @@
   .palm .palm-segments input { position:static; opacity:1 }
   .palm [aria-current=true],.palm [aria-pressed=true] { outline:2px solid Highlight; outline-offset:-2px }
 }
+
+/* Smooth has three discrete optical cuts. Leave opsz automatic by default. */
+.palm[data-palm-font=smooth] { font-optical-sizing:auto }
+.palm[data-palm-optical=small], .palm [data-palm-optical=small] { font-variation-settings:"opsz" 9 }
+.palm[data-palm-optical=text], .palm [data-palm-optical=text] { font-variation-settings:"opsz" 14 }
+.palm[data-palm-optical=display], .palm [data-palm-optical=display] { font-variation-settings:"opsz" 36 }
+.palm .palm-digits {
+  display:block; border:2px solid; border-radius:.15em; padding:.22em .3em;
+  font:normal 1.8em/1.25 "Palm CSS Calculator","Palm CSS Grid",monospace;
+  text-align:right; font-variant-numeric:tabular-nums
+}
+.palm .palm-symbols { font-family:"Palm CSS Grid",sans-serif; font-variant-emoji:text; line-height:1.65 }

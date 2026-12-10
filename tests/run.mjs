@@ -20,7 +20,7 @@ async function loadedWeights(page,family="Palm CSS Grid"){
     .filter(face=>face.family.replace(/["']/g,'')===family)
     .map(face=>face.weight+':'+face.status).sort()
   },family)
-  if(states.length===2 && states.every(s=>s.endsWith(':loaded')))return states
+  if(states.length===(family==='Palm CSS Calculator'?1:2) && states.every(s=>s.endsWith(':loaded')))return states
   await new Promise(resolve=>setTimeout(resolve,50))
  }while(Date.now()<end)
  return states
@@ -43,6 +43,20 @@ async function run(engine){
   await p.selectOption('#fontChoice','smooth')
   await fits()
   await shot('smooth')
+  const widths=await p.evaluate(()=>{
+    const el=document.querySelector('#optical [data-palm-optical]')
+    const sample=document.createElement('span')
+    sample.textContent='Field notes 0123'
+    el.append(sample)
+    sample.style.cssText='display:inline-block;white-space:nowrap;min-width:max-content'
+    const sizes=['small','text','display'].map(cut=>{
+      sample.dataset.palmOptical=cut
+      return sample.getBoundingClientRect().width
+    })
+    sample.remove()
+    return sizes
+  })
+  assert(widths[0]>widths[1] && widths[1]>widths[2],engine.name()+' optical widths '+widths)
   await fits()
   if(width===1440 || width===320){
     await p.addScriptTag({path:'node_modules/axe-core/axe.min.js'})
@@ -106,16 +120,18 @@ async function run(engine){
  fixture.on('request',r=>requests.push(r.url()))
  for(const name of ['palm.css','palm.min.css']){
   const css=readFileSync('dist/'+name,'utf8')
-  assert.equal(css.match(/data:font\/woff2;base64,/g)?.length,4)
+  assert.equal(css.match(/data:font\/woff2;base64,/g)?.length,5)
   assert.equal(css.match(/data:image\/svg\+xml,/g)?.length,6)
   await fixture.setContent(`<style>${css}</style><button id="outer">Native</button>
     <div class="palm"><button id="inner">Café</button><strong>Résumé</strong>
     <div class="palm" data-palm-font="smooth">Łódź <strong>Žilina</strong></div>
+    <output class="palm-digits">123.45</output>
     <span class="palm-icon palm-icon-date"></span></div>`)
   assert.equal(await style(),before)
   assert.notEqual(await fixture.locator('#inner').evaluate(e=>getComputedStyle(e).borderRadius),before)
   assert.deepEqual(await loadedWeights(fixture),['400:loaded','700:loaded'])
   assert.deepEqual(await loadedWeights(fixture,'Palm CSS Smooth'),['400:loaded','700:loaded'])
+  assert.deepEqual(await loadedWeights(fixture,'Palm CSS Calculator'),['400:loaded'])
   console.log(engine.name(),name,'offline fonts ok')
   assert.match(await fixture.locator('.palm-icon').evaluate(e=>getComputedStyle(e).maskImage),/data:image/)
  }

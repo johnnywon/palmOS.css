@@ -66,7 +66,7 @@ def grid_strokes(path, points):
             path.moveTo(x*128,y*128)
             path.lineTo((x+dx)*128,(y+dy)*128)
 
-def smooth(char, points, bold, accent):
+def smooth(char, points, bold, accent, optical=0):
     path = po.Path()
     letters = normalize('NFD',char)
     base = letters[0]
@@ -80,14 +80,14 @@ def smooth(char, points, bold, accent):
                 grid_strokes(path,{(x+shift,y) for x,y in accent})
     else:
         grid_strokes(path,points)
-    path.stroke(112+50*bold,po.LineCap.ROUND_CAP,po.LineJoin.ROUND_JOIN,4)
+    path.stroke(112+50*bold-14*optical,po.LineCap.ROUND_CAP,po.LineJoin.ROUND_JOIN,4)
     path.convertConicsToQuads(1)
     path.simplify(clockwise=True)
     left,_,right,_=path.bounds
     width=round(right-left)
-    space=138 if not bold else 128
+    space=(138 if not bold else 128)-20*optical
     advance=width+space
-    if char in '0123456789': advance=750+50*bold
+    if char in '0123456789': advance=750+50*bold-32*optical
     bearing=(advance-width)//2
     pen=TTGlyphPen(None)
     path.draw(TransformPen(pen,(1,0,0,1,bearing-left,64)))
