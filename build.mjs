@@ -1,3 +1,4 @@
+import {projectFooter} from './docs/footer.mjs'
 import {apps,launcher as home,menus,pad} from './docs/home.mjs'
 import {buildIcons} from "./build-icons.mjs"
 import {controls} from './docs/controls.mjs'
@@ -35,7 +36,7 @@ for(const [name,content] of [['palmOS.css',css],['palmOS.min.css',min.styles]]){
   write('dist/'+name,content)
   copy('dist/'+name,'_site/'+name)
 }
-for(const file of ['demo.js','controls.js','organizer.js','device.svg','site.css','preview.png'])copy('docs/'+file,'_site/'+file)
+for(const file of ['demo.js','controls.js','organizer.js','device.svg','site.css','footer.css','preview.png'])copy('docs/'+file,'_site/'+file)
 copy('LICENSE','_site/LICENSE')
 copy('type/OFL.txt','_site/grid-license.txt')
 // Only the images used by the documentation belong in the Pages artifact.
@@ -180,6 +181,7 @@ const specimens=items=>items.map(([id,title,markup,note])=>{
   return `<section class="example" id="${id}"><h3>${title}</h3><div class="palm specimen"${attrs}>${markup}</div><details><summary>View HTML</summary>${source(wrap(markup,attrs))}</details>${note?'<p>'+note+'</p>':''}</section>`
 }).join('')
 const parts={
+projectFooter:projectFooter("docs"),
 npmInstall:source('npm install palmos.css'),
 npmImport:source('import "palmos.css/dist/palmOS.css"'),
 cdn:source('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/johnnywon/palmOS.css@v1.8.0/dist/palmOS.min.css">'),
@@ -197,12 +199,14 @@ html=html.replace(/(<(?:link|script) [^>]*?)(href|src)="([\w.-]+\.(?:css|js))"/g
 })
 write('_site/index.html',html)
 
-// Publish the standalone Duo without linking it from the documentation.
+// Keep the Duo self-contained under its own Pages route.
 mkdirSync('_site/duo',{recursive:true})
 for(const file of ['duo.css','duo.js','hinge.js','LICENSE-duo.txt','preview.png']){
   copy('duo/'+file,'_site/duo/'+file)
 }
-for(const file of ['palmOS.css','controls.js','device.svg',...apps.flatMap(([,id])=>[id+'.svg',id+'-mono.svg'])]){
+for(const file of ['palmOS.css','controls.js','footer.css','device.svg',...apps.flatMap(([,id])=>[id+'.svg',id+'-mono.svg'])]){
   copy('_site/'+file,'_site/duo/'+file)
 }
-write('_site/duo/index.html',read('duo/index.html','utf8').replace('<!--palm-->',launcher))
+write('_site/duo/index.html',read('duo/index.html','utf8')
+  .replace('<!--palm-->',launcher)
+  .replace('<!--projectFooter-->',projectFooter('duo')))

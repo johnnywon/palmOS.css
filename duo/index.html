@@ -17,6 +17,7 @@
 <link rel="icon" href="device.svg">
 <link rel="stylesheet" href="palmOS.css">
 <link rel="stylesheet" href="duo.css">
+<link rel="stylesheet" href="footer.css">
 <script defer src="controls.js"></script>
 <script type="module" src="duo.js"></script>
 </head>
@@ -56,13 +57,10 @@
   <label for="angle">Hinge</label><input id="angle" type="range" min="0" max="180" value="180"><output for="angle" id="degrees">180°</output>
 </div>
 </main>
-<footer>
-  <span class="hint">Drag the hinge or use the slider to fold.</span>
-  <nav aria-label="Creator">Made by <a href="https://johnnywon.com/">@johnnywon</a>
-    <span aria-hidden="true">·</span> <a href="https://github.com/johnnywon">GitHub</a>
-    <span aria-hidden="true">·</span> <a href="https://twitter.com/johnnywon">Twitter</a>
-  </nav>
+<div class="duo-help">
+  <span>Drag the hinge or use the slider to fold.</span>
   <button id="about">About this mockup</button>
-</footer>
+</div>
+<footer><!--projectFooter--></footer>
 <dialog id="credits"><h2>palmOS.css × iPhone Duo</h2><p>The Tungsten launcher spans both halves. Fold it shut to bring all 18 apps and the writing area onto the cover. Your notes and tasks stay in this browser.</p><p>Interactive concept with a CSS 3D skin adapted from <a href="https://github.com/doan-labs/duo">Doan Labs’ Duo</a>. <a href="LICENSE-duo.txt">MIT license</a></p><form method="dialog"><button>Done</button></form></dialog>
 </body></html>

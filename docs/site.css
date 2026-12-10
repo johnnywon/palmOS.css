@@ -125,10 +125,8 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:.86rem/1.5 ui-mono
 .send-share input{width:100%}
 .send .palm-actions{gap:1rem}
 .end-links{margin-top:1.8rem;gap:.5rem 1rem}
-.end-links p{margin:0}
 .end-links nav{display:flex;flex-wrap:wrap;gap:0 1.2rem}
 .end-links a{display:inline-flex;align-items:center;min-height:44px}
-.end small{display:block;margin-top:.35rem}
 
 #themes,.font-switch,#tune select{max-width:100%}
 #themes button,.lab>*,#tune>*,.bar>*,.send>*{min-width:0}
