@@ -1,0 +1,93 @@
+import {chromium,firefox,webkit} from 'playwright'
+import assert from 'node:assert/strict'
+import {mkdirSync,readFileSync} from 'node:fs'
+import {server} from '../serve.mjs'
+import {once} from 'node:events'
+mkdirSync('artifacts',{recursive:true})
+server.listen(0,'127.0.0.1')
+await once(server,'listening')
+const url=process.env.PALM_URL||'http://127.0.0.1:'+server.address().port+'/palm.css/'
+const errors=[]
+async function run(engine){
+ console.log(engine.name(),"launch"); const browser=await engine.launch({timeout:15000})
+ try{
+ for(const width of [1440,390,320,768]){
+  const p=await browser.newPage({viewport:{width,height:930}})
+  p.setDefaultTimeout(3500)
+  const click=s=>p.locator(s).first().click()
+  const shot=async name=>{if(engine===chromium)await p.screenshot({path:'artifacts/'+name+'-'+width+'.png'})}
+  const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow at '+width)
+  p.on('pageerror',e=>errors.push(e.message))
+  await p.goto(url)
+  await p.waitForSelector('#demo')
+  await p.evaluate(()=>document.fonts.ready)
+  await shot('list')
+  await fits()
+  if(width===1440 || width===320){
+    await p.addScriptTag({path:'node_modules/axe-core/axe.min.js'})
+    const violations=await p.evaluate(async()=> (await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v=>[v.id,v.nodes.slice(0,3).map(n=>n.target)]))
+    if(violations.length)errors.push([engine.name(),width,violations])
+    assert(await p.evaluate(()=>[...document.links].filter(a=>a.hash).every(a=>document.getElementById(a.hash.slice(1)))))
+  }
+  await click('[data-theme=tungsten]')
+  await click('#create')
+  await p.fill('#note','Travel diary\n'+ 'a'.repeat(300))
+  await p.selectOption('#category','Business')
+  await fits()
+  await shot('editor')
+  await click('#done')
+  await p.waitForFunction(()=>!history.state?.memo)
+  await p.reload()
+  await p.selectOption('#filter','Business')
+  await click('#records button')
+  assert((await p.inputValue('#note')).startsWith('Travel diary'))
+  await p.fill('#note','Edited')
+  await click('#cancel')
+  await p.waitForFunction(()=>!history.state?.memo)
+  await click('#records button')
+  assert((await p.inputValue('#note')).startsWith('Travel diary'))
+  await click('#details')
+  await p.keyboard.press('Escape')
+  await p.waitForSelector('#info',{state:'hidden'})
+  await p.waitForFunction(()=>document.activeElement.id==='details')
+  await click('#details'); await click('#remove');await p.waitForSelector('#confirm[open]')
+  await shot('dialog')
+  await click('#confirm [value=cancel]')
+  await click('#details');await click('#remove');await click('#confirm [value=yes]')
+  await p.waitForFunction(()=>!history.state?.memo)
+  assert(!((await p.innerText('#records')).includes('Travel diary')))
+  await p.selectOption('#filter','Unfiled')
+  assert(await p.isVisible('#empty'))
+  await click('#create');await p.fill('#note','Draft')
+  await p.setViewportSize({width:width>700?390:1440,height:800})
+  assert.equal(await p.inputValue('#note'),'Draft')
+  await p.goBack({waitUntil:"commit",timeout:5000})
+  await p.waitForFunction(()=>document.querySelector('#panes').dataset.view==='list')
+  await click('#create');assert.equal(await p.inputValue('#note'),'Draft')
+  await click('#cancel')
+  await p.waitForFunction(()=>!history.state?.memo)
+  await p.setViewportSize({width,height:930})
+  await p.locator('#launcher').scrollIntoViewIfNeeded()
+  await shot('launcher')
+  await p.close()
+  console.log(engine.name(),width,'ok')
+ }
+ const page=await browser.newPage()
+ await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}}))
+ await page.goto(url)
+ assert((await page.innerText('#status')).includes('unavailable'))
+ await page.close()
+ const fixture=await browser.newPage({javaScriptEnabled:false})
+ await fixture.setContent('<button id="outer">Native</button><div class="palm"><button id="inner">Test</button></div>')
+ const style=()=>fixture.locator('#outer').evaluate(e=>getComputedStyle(e).borderRadius)
+ const before=await style()
+ await fixture.setContent('<style>'+readFileSync('dist/palm.min.css','utf8')+'</style><button id="outer">Native</button><div class="palm"><button id="inner">Test</button></div>')
+ assert.equal(await style(),before)
+ assert.notEqual(await fixture.locator('#inner').evaluate(e=>getComputedStyle(e).borderRadius),before)
+ }finally{await browser.close()}
+}
+try{
+ const results=await Promise.allSettled([chromium,firefox,webkit].filter(e=>!process.env.ENGINES||process.env.ENGINES.includes(e.name())).map(async engine=>{try{await run(engine)}catch(e){console.error(engine.name(),e.message);throw e}}))
+ for(const result of results)if(result.status==='rejected')errors.push(result.reason.stack)
+ if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}
+}finally{server.close()}

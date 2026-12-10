@@ -1,0 +1,162 @@
+const $ = id => document.getElementById(id)
+const key = 'palm.css.memos.v1'
+const seed = [
+  ['Weekend packing list','Train tickets\nField guide and binoculars\nTwo pairs of socks\nA paperback for the ride home\n\nMeet Alex at the station at 8:15.','Personal'],
+  ['Bookshop recommendations','Try the little shop on Pearl Street. The travel section is upstairs.','Personal'],
+  ['Design review','Bring the print proofs and the revised icon sheet.','Business'],
+  ['Saturday market','Peaches, basil, sourdough, flowers.','Personal'],
+  ['Call the print shop','Ask for a sample on uncoated stock.','Business'],
+  ['Bike route','Follow the river path to the footbridge, then turn left.','Personal']
+].map(([title,body,category],id)=>({id:String(id),text:title+'\n\n'+body,category}))
+let notes=seed, persistent=true, current, returnId
+const drafts = new Map()
+function report(message='Stored in this browser') {
+  $('status').textContent=persistent ? message : 'Storage unavailable or invalid. Changes stay in this tab only.'
+}
+try {
+  const raw=localStorage.getItem(key)
+  if(raw!==null) {
+    const data=JSON.parse(raw)
+    if(!Array.isArray(data)||!data.every(n=>n && typeof n.id==='string' && n.id && typeof n.text==='string' &&
+      ['Business','Personal','Unfiled'].includes(n.category)) || new Set(data.map(n=>n.id)).size!==data.length) throw Error()
+    notes=data
+  }
+} catch { persistent=false }
+function persist() {
+  if(persistent) try { localStorage.setItem(key,JSON.stringify(notes)) } catch { persistent=false }
+  report('Saved in this browser')
+}
+const visible=()=>notes.filter(n=>$('filter').value==='All'||n.category===$('filter').value)
+const find=id=>notes.find(n=>n.id===id)
+function remember(){
+  if(!current)return
+  const draft={...current,text:$('note').value,category:$('category').value}
+  if(current.text!==draft.text||current.category!==draft.category) drafts.set(current.id,draft)
+  else drafts.delete(current.id)
+}
+function render(){
+  const records=$('records'), top=records.scrollTop, rows=visible()
+  records.replaceChildren()
+  rows.forEach(n=>{
+    const li=document.createElement('li'),button=document.createElement('button')
+    button.textContent=n.text.split('\n')[0]||'Untitled'
+    button.setAttribute('aria-current',String(n.id===current?.id))
+    button.onclick=()=>openRecord(n)
+    li.append(button)
+    records.append(li)
+  })
+  records.scrollTop=top
+  $('empty').hidden=!!rows.length
+  const i=rows.findIndex(n=>n.id===current?.id)
+  $('count').textContent=i<0?'New':(i+1)+' of '+rows.length
+  $('prev').disabled=i<=0
+  $('next').disabled=i<0||i===rows.length-1
+  $('remove').disabled=$('removeMenu').disabled=i<0
+  const value=drafts.get(current?.id)||current
+  $('note').value=value?.text||''
+  $('category').value=value?.category||'Unfiled'
+  $('note').scrollTop=0
+  report(drafts.has(current?.id)?'Draft restored in this tab':'Stored in this browser')
+}
+function blank(){return {id:'',text:'',category:$('filter').value==='All'?'Unfiled':$('filter').value}}
+function openRecord(n){
+  remember()
+  if(current?.id) returnId=current.id
+  current=n
+  if($('panes').dataset.view==='list') history.pushState({memo:true},'',location.href)
+  $('panes').dataset.view='editor'
+  render()
+  $('note').focus()
+}
+function list(id){
+  $('panes').dataset.view='list'
+  current=visible().find(n=>n.id===id)||visible()[0]||blank()
+  render()
+  const focus=$('records').querySelector('[aria-current=true]')||$('create')
+  focus.focus({preventScroll:true})
+}
+let returning=false
+function finish(id){
+  if(history.state?.memo) { returning=true; history.back() }
+  list(id)
+}
+window.addEventListener('popstate',e=>{
+  if(returning){returning=false;return}
+  if(e.state?.memo){$('panes').dataset.view='editor';return}
+  remember()
+  list(current?.id||returnId)
+})
+window.addEventListener('beforeunload',e=>{
+  remember()
+  if(drafts.size){e.preventDefault();e.returnValue=true}
+})
+$('filter').onchange=()=>{remember();list(current?.id)}
+$('create').onclick=$('newMenu').onclick=()=>openRecord(blank())
+$('resetFilter').onclick=()=>{$('filter').value='All';$('filter').onchange()}
+for(const [id,step] of [['prev',-1],['next',1]]) $(id).onclick=()=>{
+  const rows=visible()
+  openRecord(rows[rows.findIndex(n=>n.id===current.id)+step])
+}
+$('cancel').onclick=()=>{drafts.delete(current.id);finish(current.id||returnId)}
+$('done').onclick=$('saveMenu').onclick=()=>{
+  const text=$('note').value.trim()
+  if(!text){$('note').focus();report('Enter memo text or choose Cancel.');return}
+  const record={id:current.id||crypto.randomUUID(),text,category:$('category').value}
+  drafts.delete(current.id)
+  if(current.id) notes=notes.map(n=>n.id===record.id?record:n)
+  else notes.unshift(record)
+  if(!visible().includes(record)) $('filter').value='All'
+  persist()
+  finish(record.id)
+}
+$('details').onclick=()=>{
+  $('detailCategory').value=$('category').value
+  $('info').returnValue=''
+  $('info').showModal()
+}
+function confirmDelete(){
+  $('confirm').returnValue=''
+  $('confirm').showModal()
+}
+$('removeMenu').onclick=confirmDelete
+$('info').onclose=()=>{
+  if($('info').returnValue==='ok') $('category').value=$('detailCategory').value
+  if($('info').returnValue==='delete') confirmDelete()
+  else $('details').focus()
+}
+$('confirm').onclose=()=>{
+  if($('confirm').returnValue==='yes'){
+    drafts.delete(current.id)
+    notes=notes.filter(n=>n.id!==current.id)
+    persist()
+    finish()
+  } else $('details').focus()
+}
+document.addEventListener('click',e=>{
+  for(const menu of document.querySelectorAll('.palm-menu[open]')){
+    if(!menu.querySelector('summary').contains(e.target)) menu.open=false
+  }
+})
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') for(const menu of document.querySelectorAll('.palm-menu[open]')){
+    menu.open=false;menu.querySelector('summary').focus()
+  }
+})
+for(const button of $('themes').children)button.onclick=()=>{
+  document.querySelectorAll('.palm').forEach(el=>el.dataset.palmTheme=button.dataset.theme)
+  for(const option of $('themes').children)option.setAttribute('aria-pressed',String(option===button))
+}
+for(const source of document.querySelectorAll('.source')){
+  const button=document.createElement('button')
+  button.className='copy'
+  button.textContent='Copy'
+  button.onclick=async()=>{
+    try{await navigator.clipboard.writeText(source.querySelector('pre').textContent);button.textContent='Copied'}
+    catch{window.getSelection().selectAllChildren(source.querySelector('pre'));button.textContent='Text selected'}
+    setTimeout(()=>button.textContent='Copy',1600)
+  }
+  source.prepend(button)
+}
+$('themes').hidden=$('demo').hidden=false
+current=visible()[0]||blank()
+render()

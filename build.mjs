@@ -1,0 +1,90 @@
+import {readFileSync as read,writeFileSync as write,mkdirSync,copyFileSync as copy} from 'node:fs'
+import CleanCSS from 'clean-css'
+for(const dir of ['dist','_site'])mkdirSync(dir,{recursive:true})
+const css=['base','layout'].map(name=>read('src/'+name+'.css','utf8')).join('\n')
+const min=new CleanCSS({level:1}).minify(css)
+if(min.errors.length)throw Error(min.errors.join())
+for(const [name,content] of [['palm.css',css],['palm.min.css',min.styles]]){
+  write('dist/'+name,content)
+  copy('dist/'+name,'_site/'+name)
+}
+for(const file of ['demo.js','device.svg','site.css','references.html'])copy('docs/'+file,'_site/'+file)
+copy('LICENSE','_site/LICENSE')
+copy('node_modules/@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2','_site/jersey.woff2')
+copy('node_modules/@fontsource/jersey-10/LICENSE','_site/font-license.txt')
+const icons=[
+ ['Get started','start','M3 2h12l4 4v14H3z M14 2v5h5 M6 10h10M6 13h10M6 16h6'],
+ ['To Do','todo','M3 4h16v16H3z M8 2h6v4H8z M5 10l2 2 3-4M12 10h5 M5 16l2 2 3-4M12 16h5'],
+ ['Date Book','date','M2 4h18v15H2z M2 8h18M6 2v4M16 2v4M8 8v11M14 8v11M2 13h18'],
+ ['Controls','controls','M2 5h4m4 0h10M6 3h4v4H6zM2 11h11m4 0h3M13 9h4v4h-4zM2 17h6m4 0h8M8 15h4v4H8z'],
+ ['Reading','article','M1 4h7l3 2 3-2h7v14h-7l-3 2-3-2H1zM11 6v14M3 8h5M3 11h5M14 8h5M14 11h5'],
+ ['Prefs','themes-doc','M8 2h6v3l3 2 3-1 1 5-3 1-1 3 2 3-5 2-2-3h-2l-2 3-5-2 2-3-1-3-3-1 1-5 3 1 3-2zM8 9h6v5H8z']
+]
+const launcher='<nav class="palm-launcher" aria-label="Applications">\n'+icons.map(([name,id,d])=>
+  '  <a href="#'+id+'"><svg aria-hidden="true" viewBox="0 0 22 22" shape-rendering="crispEdges"><path fill="none" stroke="currentColor" stroke-width="1.5" d="'+d+'"/></svg>'+name+'</a>').join('\n')+'\n</nav>'
+const organizer=`<div class="palm-organizer">
+  <div class="palm-panes">
+    <section>
+      <header class="palm-titlebar"><h3>Memo</h3></header>
+      <ol class="palm-records">
+        <li><a href="#market">Saturday market</a></li>
+        <li><a href="#books">Books</a></li>
+      </ol>
+    </section>
+    <section>
+      <header class="palm-titlebar"><h3>Records</h3></header>
+      <p id="market">Saturday market · basil, peaches, bread.</p>
+      <p id="books">Books · collect the field guide.</p>
+    </section>
+  </div>
+</div>`
+const examples=[
+['launcher','Launcher',launcher,'Add palm-list to the navigation for a compact list.'],
+['organizer','List and detail',organizer,'At 44rem the panes sit side by side. Set data-view on palm-panes to list or editor to show one pane at narrower widths.'],
+['todo','To Do List',`<header class="palm-titlebar"><h3>To Do</h3>
+  <select aria-label="Task category" class="palm-category"><option>All</option><option>Personal</option></select>
+</header>
+<label><input type="checkbox" checked>Buy stamps</label><br>
+<label><input type="checkbox">Mail the postcards</label>`],
+['date','Date Book',`<header class="palm-titlebar"><h3>May 7</h3>
+<fieldset class="palm-segments" aria-label="Calendar view">
+  <label><input type="radio" name="period" checked>Day</label>
+  <label><input type="radio" name="period">Week</label>
+</fieldset></header>
+<table aria-label="Appointments"><tbody>
+  <tr><th scope="row">9:00</th><td>Studio visit</td></tr>
+  <tr><th scope="row">11:30</th><td>Lunch with Jo</td></tr>
+</tbody></table>`,'These controls demonstrate selection. Connect them to application data to filter tasks or change the calendar.'],
+['controls','Fields and commands',`<form>
+<label>Subject <input required value="Trip notes"></label>
+<textarea aria-label="Notes" class="palm-ruled" rows="3">Bring the map.</textarea>
+<footer class="palm-actions">
+  <button type="reset">Reset</button><button disabled>Send</button>
+</footer>
+</form>`,'Use required for native validation or aria-invalid="true" with an error message. Use a submit button for the default command.'],
+['menu','Menus and dialogs',`<header class="palm-titlebar">
+  <details class="palm-menu"><summary>Options</summary>
+    <div><a href="#themes-doc">Preferences</a></div>
+  </details>
+</header>
+<div class="palm-actions">
+  <button commandfor="about" command="show-modal">About…</button>
+</div>
+<dialog id="about" aria-labelledby="about-title">
+  <header id="about-title">About</header>
+  <form method="dialog"><p>palm.css 1.0</p><button>OK</button></form>
+</dialog>`,'Modern browsers support commandfor. For older browsers, call showModal() on the dialog and restore focus to its trigger on close.'],
+['article','Reading view',`<article>
+  <header class="palm-titlebar"><h3>Field notes</h3></header>
+  <p>At the bend in the trail, a pair of herons lifted out of the reeds.</p>
+  <nav class="palm-actions"><a href="#launcher">Back to applications</a></nav>
+</article>`]]
+const source=s=>'<div class="source"><pre><code>'+s.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</code></pre></div>'
+const wrap=s=>'<div class="palm">\n'+s+'\n</div>'
+let html=read('docs/index.html','utf8')
+const parts={launcher,organizer,install:source('<link rel="stylesheet" href="palm.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
+custom:source('.palm {\n  --palm-paper: #c7d0ae;\n  --palm-ink: #192219;\n  --palm-accent: var(--palm-ink);\n  --palm-rule: #717c60;\n  --palm-font: Arial, sans-serif;\n  --palm-leading: 1.7em;\n  --palm-gap: .5rem;\n}'),
+links:examples.map(([id,title])=>'<a href="#'+id+'">'+title+'</a>').join(''),
+examples:examples.map(([id,title,markup,note])=>`<section class="example" id="${id}"><h3>${title}</h3><div class="palm specimen">${markup}</div><details><summary>View HTML</summary>${source(wrap(markup))}</details>${note?'<p>'+note+'</p>':''}</section>`).join('')}
+for(const [key,value] of Object.entries(parts))html=html.replace('<!--'+key+'-->',value)
+write('_site/index.html',html)

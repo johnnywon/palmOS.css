@@ -1,0 +1,24 @@
+{
+  "name": "palm.css",
+  "version": "1.0.0",
+  "description": "Palm OS inspired styles for semantic HTML",
+  "license": "MIT",
+  "repository": "github:johnnywon/palm.css",
+  "homepage": "https://johnnywon.github.io/palm.css/",
+  "style": "dist/palm.css",
+  "main": "dist/palm.css",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npm run build && node serve.mjs",
+    "test": "npm run build && node tests/run.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/jersey-10": "^5.3.1",
+    "axe-core": "^4.14.1",
+    "clean-css": "^5.3.3",
+    "playwright": "^1.62.1"
+  }
+}

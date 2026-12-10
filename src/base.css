@@ -1,0 +1,62 @@
+/*! palm.css | MIT | github.com/johnnywon/palm.css */
+.palm {
+  --palm-paper:#c7d0ae;
+  --palm-ink:#192219;
+  --palm-accent:var(--palm-ink);
+  --palm-rule:#717c60;
+  --palm-font:"Geneva","Arial",sans-serif;
+  --palm-leading:1.7em;
+  --palm-gap:.5rem;
+  --palm-hit:2.25rem;
+  background:var(--palm-paper);
+  color:var(--palm-ink);
+  font:1rem/1.35 var(--palm-font);
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+  color-scheme:light;
+}
+.palm[data-palm-theme=paper] { --palm-paper:#fff; --palm-ink:#111; --palm-rule:#888 }
+.palm[data-palm-theme=tungsten] { --palm-paper:#fcfcfc; --palm-ink:#000; --palm-accent:#300098; --palm-rule:#989898 }
+.palm[data-palm-density=compact] { --palm-hit:1.75rem; --palm-gap:.25rem }
+.palm, .palm :where(*, *::before, *::after) { box-sizing:border-box; min-inline-size:0 }
+.palm :where(h1,h2,h3,p,ol,ul,fieldset) { margin:0 }
+.palm :where(a) { color:var(--palm-accent); text-underline-offset:.18em }
+.palm :where([hidden]) { display:none!important }
+.palm :where(:focus-visible) { outline:2px dashed currentColor; outline-offset:-3px }
+.palm ::selection { background:var(--palm-accent); color:var(--palm-paper) }
+.palm :where(button,input,textarea,select,summary) {
+  font:inherit; color:inherit; background:transparent; max-inline-size:100%;
+  accent-color:var(--palm-accent); border-radius:0;
+}
+.palm :where(button,select,summary,input[type=checkbox],input[type=radio]) { cursor:pointer }
+.palm :where(button,select,input:not([type=radio],[type=checkbox])) { min-block-size:var(--palm-hit) }
+.palm :where(button) { padding:.1em .72em; border:1.5px solid currentColor; border-radius:.65em; position:relative; overflow-wrap:anywhere }
+.palm :where(button[type=submit],.palm-default) { box-shadow:inset 0 0 0 1px currentColor }
+.palm :where(button:enabled:active,button[aria-pressed=true],.palm-records [aria-current=true],.palm-launcher a:active,.palm-segments label:has(:checked)) {
+  color:var(--palm-paper); background:var(--palm-accent); border-color:var(--palm-accent)
+}
+.palm :where(:disabled) { opacity:.55; cursor:default }
+.palm :where(input,textarea,fieldset) { border:1px solid; padding:.25em }
+.palm :where(input[type=radio],input[type=checkbox]) { inline-size:1.1em; block-size:1.1em; margin:0 .35em 0 0; vertical-align:middle }
+.palm :where(label:has(input)) { display:inline-flex; align-items:center; min-block-size:var(--palm-hit) }
+.palm :where(select) { border:1px dashed; padding-inline:.35em; background-color:var(--palm-paper); color:var(--palm-ink) }
+.palm :where([aria-invalid=true],:user-invalid) { border:3px double }
+.palm .palm-ruled {
+  display:block; width:100%; margin:0; padding:0 .2em; border:0; resize:vertical;
+  line-height:var(--palm-leading); background-attachment:local;
+  background-image:radial-gradient(circle at 1px calc(100% - 2px),var(--palm-rule) 1px,transparent 1.2px);
+  background-size:4px var(--palm-leading);
+}
+.palm .palm-ruled:focus-visible { outline:1px dotted var(--palm-ink); outline-offset:-1px }
+.palm .palm-segments { display:inline-flex; flex-wrap:wrap; padding:0; border:0 }
+.palm .palm-segments label { position:relative; padding:0 .6em; border:1px solid; cursor:pointer }
+.palm .palm-segments input { position:absolute; opacity:0 }
+.palm .palm-segments label:has(:focus-visible) { outline:2px dashed; outline-offset:-4px }
+@media (pointer:coarse),(max-width:44rem) {
+  .palm,.palm[data-palm-density] { --palm-hit:44px }
+  .palm :where(input,textarea,select) { font-size:max(1rem,16px) }
+}
+@media (forced-colors:active) {
+  .palm .palm-segments input { position:static; opacity:1 }
+  .palm [aria-current=true],.palm [aria-pressed=true] { outline:2px solid Highlight; outline-offset:-2px }
+}

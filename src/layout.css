@@ -1,0 +1,52 @@
+.palm .palm-titlebar,.palm .palm-actions,.palm .palm-tools {
+  display:flex; flex-wrap:wrap; gap:var(--palm-gap); align-items:center
+}
+.palm .palm-titlebar { border-bottom:3px solid var(--palm-accent); justify-content:space-between; gap:0 }
+.palm .palm-titlebar > :first-child:not(details),.palm .palm-titlebar summary,.palm dialog > header {
+  display:flex; align-items:center; padding:.08em .5em; min-block-size:var(--palm-hit);
+  background:var(--palm-accent); color:var(--palm-paper); font-weight:bold; font-size:1.125em;
+  border-radius:.42em .42em 0 0; list-style:none
+}
+.palm summary::-webkit-details-marker { display:none }
+.palm .palm-category { border:0; direction:rtl; font-weight:bold; padding:0 .2em }
+.palm .palm-menu { position:relative }
+.palm .palm-menu > :last-child {
+  position:absolute; z-index:3; top:100%; left:0; background:var(--palm-paper); border:2px solid;
+  box-shadow:2px 2px var(--palm-ink); width:min(12rem,75vw)
+}
+.palm .palm-menu :is(button,a) { display:block; width:100%; text-align:left; border:0; border-radius:0; padding:.4em; text-decoration:none }
+.palm .palm-menu :is(button,a):hover { background:var(--palm-accent); color:var(--palm-paper) }
+.palm .palm-actions { padding-block:var(--palm-gap) max(var(--palm-gap),env(safe-area-inset-bottom)) }
+.palm .palm-records { padding:0; list-style:none; counter-reset:palm-row }
+.palm .palm-records li { counter-increment:palm-row }
+.palm .palm-records :is(button,a) {
+  display:block; width:100%; text-align:left; padding:.25em .35em; border:none; border-radius:0;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-height:var(--palm-hit); text-decoration:none
+}
+.palm ol.palm-records :is(button,a)::before { content:counter(palm-row) ". "; font-variant-numeric:tabular-nums }
+.palm .palm-records :is(button,a):hover { text-decoration:underline }
+.palm .palm-launcher { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--palm-gap); padding-block:var(--palm-gap) }
+.palm .palm-launcher a { display:grid; justify-items:center; align-content:center; gap:.2rem; padding:.4em 0; text-decoration:none; text-align:center; color:inherit }
+.palm .palm-launcher a:hover { text-decoration:underline }
+.palm .palm-launcher :is(svg,img) { width:2.75rem; height:2.75rem; image-rendering:pixelated }
+.palm .palm-launcher.palm-list { grid-template-columns:1fr }
+.palm .palm-list a { display:flex; gap:.6em }
+.palm .palm-list :is(svg,img) { width:1.5rem; height:1.5rem }
+.palm :where(table) { border-collapse:collapse; width:100%; table-layout:fixed }
+.palm :where(td,th) { text-align:left; padding:.35em; border-bottom:1px dotted }
+.palm :where(dialog) { background:var(--palm-paper); color:var(--palm-ink); border:3px solid var(--palm-accent); border-radius:.7em; width:min(24rem,94vw); padding:0; margin:auto auto 8dvh }
+.palm dialog::backdrop { background:#12190f55 }
+.palm dialog > header { justify-content:center; border-radius:0 }
+.palm dialog > :not(header) { padding:1em }
+.palm .palm-organizer { container:palm-book / inline-size }
+.palm .palm-panes { display:grid; gap:1rem }
+.palm .palm-pane { display:flex; flex-direction:column; min-height:19rem }
+.palm .palm-pane > :is(.palm-records,.palm-ruled) { flex:1; overflow:auto; min-height:10rem; max-height:55dvh }
+.palm .palm-pane > .palm-ruled { resize:none }
+@container palm-book (width < 44rem) {
+  .palm-panes[data-view=list] > :last-child,.palm-panes[data-view=editor] > :first-child { display:none }
+}
+@container palm-book (width >= 44rem) {
+  .palm-panes { grid-template-columns:minmax(0,2fr) minmax(0,3fr) }
+  .palm-panes > :last-child { border-inline-start:1px solid var(--palm-rule); padding-inline-start:1rem }
+}

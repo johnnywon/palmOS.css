@@ -1,0 +1,60 @@
+@font-face{font-family:Jersey;src:url(jersey.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:#f7f6ee;color:#21281e;scroll-padding:1.5rem}
+body{width:min(1120px,92%);margin:auto;font:17px/1.5 Arial,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+.mast,.mast nav,.brand,.intro,.bar,.status,.end,.index{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.mast{padding:1.1rem 0;border-bottom:1px solid #a1a595}
+.mast nav,.end,.status,.index{font-size:.92rem}
+.mast nav{gap:1.7rem}
+.mast a,.index a{text-decoration:none}
+.mast a:hover,.index a:hover{text-decoration:underline}
+.brand{font:2.25rem/1 Jersey,monospace;gap:.5rem}
+.intro{padding:2.4rem 0 2rem;flex-wrap:nowrap}
+.intro img{transform:rotate(10deg);margin-right:5%}
+h1,.chapter h2,.bar h2{font:normal clamp(3.4rem,8.5vw,6.8rem)/.9 Jersey,monospace;margin:0}
+.intro p{max-width:35em;font-size:clamp(1rem,2vw,1.28rem);line-height:1.4;margin:.7rem 0 0}
+.bar{margin-bottom:.7rem}
+.bar h2{font-size:2.2rem}
+#themes{display:flex;border:1px solid;border-radius:7px;overflow:hidden}
+#themes button,.copy{font:600 .88rem Arial;color:inherit;background:none;cursor:pointer;padding:.55rem .85rem;border:none}
+#themes button+button{border-left:1px solid}
+#themes [aria-pressed=true],.copy{background:#21281e;color:#f7f6ee}
+#themes button:focus-visible{outline:2px dotted;outline-offset:-4px}
+.screen{padding:1.1rem;border:2px solid #20271d;border-radius:17px;box-shadow:0 4px #20271d,inset 0 0 0 4px #20271d12}
+.desk{display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:1rem}
+.desk aside{border-right:1px solid var(--palm-rule);padding-right:1rem}
+.desk .palm-launcher{grid-template-columns:repeat(2,1fr);font-size:.94rem}
+.desk .palm-launcher svg{width:2.5rem;height:2.5rem}
+#records,#note{margin-top:.45rem;height:15rem;flex:1 1 15rem}
+#empty{margin:.8em 0}
+#editor .palm-tools{gap:0}
+#editor .palm-tools button{padding:0 .3em;border:none;border-radius:0;min-width:2rem}
+.status{padding:1rem .15rem 0;gap:.5rem}
+.status a{font-weight:bold}
+.chapter{border-top:1px solid #a1a595;margin-top:3rem;padding:2.25rem 0}
+.chapter h2{font-size:3.3rem}
+.chapter p{max-width:68ch}
+pre{margin:0;padding:1.1em;white-space:pre-wrap;overflow-wrap:anywhere;font: .9rem/1.55 monospace}
+.source{border:1px solid #a1a595;background:#edede3;position:relative}
+.copy{display:block;margin-left:auto}
+.index{justify-content:flex-start;margin:1.5rem 0;gap:.45rem 1.2rem}
+.index a{text-decoration:underline}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
+.example>h3{margin:0 0 .5rem;font-size:1.1rem}
+.specimen{padding:1rem;border:1px solid;border-radius:7px}
+.example>details>summary{cursor:pointer;padding:.6rem 0;font-size:.94rem}
+.example>p{font-size:.94rem}
+.end{padding:2rem 0;border-top:1px solid #a1a595}
+@media(max-width:65rem){.desk{display:block}.desk aside{display:none}}
+@media(max-width:45rem){
+ .mast{gap:.5rem}.mast nav{gap:.8rem;font-size:.85rem}.mast nav a:nth-child(2){display:none}
+ .brand{font-size:1.85rem}.intro{padding:1.7rem 0}.intro img{display:none}
+ h1{font-size:clamp(2.55rem,10.9vw,4.6rem)}
+ .bar{gap:.5rem}.bar h2{font-size:1.65rem}#themes button{font-size:.79rem;padding:.55rem .5rem;min-height:44px}
+ .screen{padding:.65rem;border-radius:12px}.examples{grid-template-columns:1fr}
+ .status{font-size:.8rem}.chapter{margin-top:2rem;padding:1.5rem 0}.chapter h2{font-size:2.55rem}
+ #editor .palm-tools button{min-width:44px}
+ #editor .palm-titlebar{row-gap:.3rem}
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>palm.css — Palm OS for the web</title>
+<meta name="description" content="A standalone CSS library inspired by Palm OS. Try Memo Pad, switch themes, and copy working HTML.">
+<link rel="icon" href="device.svg">
+<link rel="stylesheet" href="palm.css">
+<link rel="stylesheet" href="site.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<header class="mast"><a href="#" class="brand"><img src="device.svg" width="27" height="34" alt="">palm.css</a>
+<nav><a href="#start">Get started</a><a href="#components">Components</a><a href="https://github.com/johnnywon/palm.css">GitHub ↗</a></nav></header>
+<main>
+<div class="intro"><div><h1>Palm OS for the web.</h1>
+<p>A lightweight CSS library for giving everyday HTML the look and feel of a classic Palm organizer.</p></div>
+<img alt="" src="device.svg" width="150" height="174"></div>
+<div class="bar"><h2>Memo Pad</h2>
+<div id="themes" hidden role="group" aria-label="Color theme"><button aria-pressed="true" data-theme="classic">Classic LCD</button><button aria-pressed="false" data-theme="paper">Paper</button><button aria-pressed="false" data-theme="tungsten">Tungsten</button></div></div>
+<div class="palm screen" id="demo" hidden>
+<div class="desk">
+<aside><div class="palm-titlebar"><h3>Applications</h3></div>
+<!--launcher--></aside>
+<div class="palm-organizer">
+<div class="palm-panes" data-view="list" id="panes">
+<section class="palm-pane">
+<header class="palm-titlebar"><details class="palm-menu"><summary>Memo</summary><div><button id="newMenu">New memo</button><button id="resetFilter">Show all</button></div></details>
+<select class="palm-category" id="filter" aria-label="Filter memos"><option>All</option><option>Personal</option><option>Business</option><option>Unfiled</option></select></header>
+<ol class="palm-records" id="records"></ol>
+<p id="empty" hidden>No memos here. Choose New to write one.</p>
+<footer class="palm-actions"><button id="create">New</button></footer>
+</section>
+<section class="palm-pane" id="editor">
+<header class="palm-titlebar"><details class="palm-menu"><summary>Record</summary><div><button id="saveMenu">Done</button><button id="removeMenu">Delete memo…</button></div></details>
+<div class="palm-tools"><button aria-label="Previous memo" id="prev">◀</button><span id="count"></span><button aria-label="Next memo" id="next">▶</button></div>
+<select aria-label="Memo category" id="category"><option>Personal</option><option>Business</option><option>Unfiled</option></select></header>
+<textarea class="palm-ruled" id="note" aria-label="Memo text" rows="8" placeholder="Write a memo…"></textarea>
+<footer class="palm-actions"><button class="palm-default" id="done">Done</button><button id="details">Details</button><button id="cancel">Cancel</button></footer>
+</section></div></div></div>
+<dialog id="info" aria-labelledby="infoTitle"><header id="infoTitle">Memo Details</header><form method="dialog"><label>Category <select id="detailCategory"><option>Personal</option><option>Business</option><option>Unfiled</option></select></label>
+<div class="palm-actions"><button value="ok">OK</button><button value="cancel">Cancel</button><button value="delete" id="remove">Delete…</button></div></form></dialog>
+<dialog id="confirm" aria-labelledby="question"><header id="question">Delete Memo</header><form method="dialog"><p>Delete the current memo?</p><div class="palm-actions"><button value="cancel" autofocus>Cancel</button><button value="yes">Delete</button></div></form></dialog>
+</div>
+<noscript><div class="palm screen"><!--organizer--></div></noscript>
+<div class="status"><span id="status" role="status"></span><a href="palm.css" download>↓ Download CSS</a></div>
+<section id="start" class="chapter"><h2>Get started</h2>
+<p>Save <a href="palm.css" download>palm.css</a> or <a href="palm.min.css" download>palm.min.css</a> beside your page. Link it once and wrap any part of your HTML in <code>.palm</code>. Everything outside keeps its own styles.</p>
+<!--install-->
+</section>
+<section id="components" class="chapter"><h2>Components &amp; recipes</h2>
+<p>Try the controls and open each example to copy its markup. The stylesheet works without JavaScript. Your application handles data and actions.</p>
+<nav class="index"><!--links--></nav>
+<div class="examples"><!--examples--></div></section>
+<section class="chapter" id="themes-doc"><h2>Preferences</h2>
+<p>Set <code>data-palm-theme="paper"</code> or <code>data-palm-theme="tungsten"</code> on the wrapper. Leave it off for Classic LCD. Add <code>data-palm-density="compact"</code> for smaller desktop controls.</p>
+<!--custom-->
+<h3>Browser notes</h3><p>Use a current browser with container queries and <code>:has()</code>. Native select menus and checkboxes follow your operating system. Keep labels, keyboard focus and enough contrast when changing colors. Allow room for 44px controls on touchscreens.</p>
+<p>Memo Pad saves notes in this browser only. Clearing site data removes them. It has no account, sync or server storage.</p></section>
+</main>
+<footer class="end"><span>palm.css · Independent project, unaffiliated with Palm.</span><a href="references.html">Design notes &amp; credits</a><a href="LICENSE">MIT license</a></footer>
+</body></html>
