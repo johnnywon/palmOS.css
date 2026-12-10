@@ -6,7 +6,7 @@ palmOS.css is a faithful CSS recreation of PalmOS for the web. The repo includes
 | --- | --- |
 | [![Classic LCD and Tungsten launchers](docs/preview.png)](https://johnnywon.github.io/palmOS.css/) | [![Tungsten launcher across both screens of the unfolded iPhone Duo](duo/preview.png)](https://johnnywon.github.io/palmOS.css/duo/) |
 
-[![All 18 PalmOS apps on the unfolded iPhone Duo home screen](duo/home-screen.png)](https://johnnywon.github.io/palmOS.css/duo/)
+[![Closed iPhone Duo showing all 18 PalmOS apps and the Graffiti writing area](duo/home-screen.png)](https://johnnywon.github.io/palmOS.css/duo/)
 
 [npm](https://www.npmjs.com/package/palmos.css) · [Minified CSS](https://johnnywon.github.io/palmOS.css/palmOS.min.css)
 
