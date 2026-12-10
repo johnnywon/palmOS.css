@@ -25,8 +25,8 @@ h1,.chapter h2,.bar h2{font:normal clamp(3.4rem,8.5vw,6.8rem)/.9 Jersey,monospac
 .screen{padding:1.1rem;border:2px solid #20271d;border-radius:17px;box-shadow:0 4px #20271d,inset 0 0 0 4px #20271d12}
 .desk{display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:1rem}
 .desk aside{border-right:1px solid var(--palm-rule);padding-right:1rem}
-.desk .palm-launcher{grid-template-columns:repeat(2,1fr);font-size:.94rem}
-.desk .palm-launcher svg{width:2.5rem;height:2.5rem}
+.desk .palm-launcher{grid-template-columns:repeat(2,1fr);font-size:1rem}
+.desk .palm-launcher .palm-icon{width:2.5rem;height:2.5rem}
 #records,#note{margin-top:.45rem;height:15rem;flex:1 1 15rem}
 #empty{margin:.8em 0}
 #editor .palm-tools{gap:0}

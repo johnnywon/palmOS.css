@@ -1,7 +1,27 @@
 import {readFileSync as read,writeFileSync as write,mkdirSync,copyFileSync as copy} from 'node:fs'
 import CleanCSS from 'clean-css'
 for(const dir of ['dist','_site'])mkdirSync(dir,{recursive:true})
-const css=['base','layout'].map(name=>read('src/'+name+'.css','utf8')).join('\n')
+const icons=[
+ ['Start','start','M3 2h12l4 4v14H3z M14 2v5h5 M6 10h10M6 13h10M6 16h6'],
+ ['To Do','todo','M3 4h16v16H3z M8 2h6v4H8z M5 10l2 2 3-4M12 10h5 M5 16l2 2 3-4M12 16h5'],
+ ['Date Book','date','M2 4h18v15H2z M2 8h18M6 2v4M16 2v4M8 8v11M14 8v11M2 13h18'],
+ ['Controls','controls','M2 5h4m4 0h10M6 3h4v4H6zM2 11h11m4 0h3M13 9h4v4h-4zM2 17h6m4 0h8M8 15h4v4H8z'],
+ ['Reading','article','M1 4h7l3 2 3-2h7v14h-7l-3 2-3-2H1zM11 6v14M3 8h5M3 11h5M14 8h5M14 11h5'],
+ ['Prefs','themes-doc','M8 2h6v3l3 2 3-1 1 5-3 1-1 3 2 3-5 2-2-3h-2l-2 3-5-2 2-3-1-3-3-1 1-5 3 1 3-2zM8 9h6v5H8z']
+]
+const iconStyles=icons.map(([,id,d])=>{
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" shape-rendering="crispEdges"><path fill="none" stroke="black" stroke-width="1.5" d="${d}"/></svg>`
+  return `.palm .palm-icon-${id} { mask-image:url("data:image/svg+xml,${encodeURIComponent(svg)}") }`
+}).join('\n')
+const faces = ['Regular','Bold'].map((style,i)=>`@font-face {
+  font-family:"Palm CSS Grid";
+  font-weight:${i ? 700 : 400};
+  font-style:normal;
+  font-display:swap;
+  src:url("data:font/woff2;base64,${read('type/'+style+'.woff2').toString('base64')}") format("woff2");
+}`).join('\n')
+const css=['base','layout'].map(name=>read('src/'+name+'.css','utf8')).join('\n') +
+  '/*! Palm CSS Grid | Copyright 2026 The palm.css Authors | SIL OFL 1.1, license embedded in each font */\n' + iconStyles + '\n' + faces + '\n'
 const min=new CleanCSS({level:1}).minify(css)
 if(min.errors.length)throw Error(min.errors.join())
 for(const [name,content] of [['palm.css',css],['palm.min.css',min.styles]]){
@@ -10,18 +30,11 @@ for(const [name,content] of [['palm.css',css],['palm.min.css',min.styles]]){
 }
 for(const file of ['demo.js','device.svg','site.css','references.html'])copy('docs/'+file,'_site/'+file)
 copy('LICENSE','_site/LICENSE')
+copy('type/OFL.txt','_site/grid-license.txt')
 copy('node_modules/@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2','_site/jersey.woff2')
 copy('node_modules/@fontsource/jersey-10/LICENSE','_site/font-license.txt')
-const icons=[
- ['Get started','start','M3 2h12l4 4v14H3z M14 2v5h5 M6 10h10M6 13h10M6 16h6'],
- ['To Do','todo','M3 4h16v16H3z M8 2h6v4H8z M5 10l2 2 3-4M12 10h5 M5 16l2 2 3-4M12 16h5'],
- ['Date Book','date','M2 4h18v15H2z M2 8h18M6 2v4M16 2v4M8 8v11M14 8v11M2 13h18'],
- ['Controls','controls','M2 5h4m4 0h10M6 3h4v4H6zM2 11h11m4 0h3M13 9h4v4h-4zM2 17h6m4 0h8M8 15h4v4H8z'],
- ['Reading','article','M1 4h7l3 2 3-2h7v14h-7l-3 2-3-2H1zM11 6v14M3 8h5M3 11h5M14 8h5M14 11h5'],
- ['Prefs','themes-doc','M8 2h6v3l3 2 3-1 1 5-3 1-1 3 2 3-5 2-2-3h-2l-2 3-5-2 2-3-1-3-3-1 1-5 3 1 3-2zM8 9h6v5H8z']
-]
-const launcher='<nav class="palm-launcher" aria-label="Applications">\n'+icons.map(([name,id,d])=>
-  '  <a href="#'+id+'"><svg aria-hidden="true" viewBox="0 0 22 22" shape-rendering="crispEdges"><path fill="none" stroke="currentColor" stroke-width="1.5" d="'+d+'"/></svg>'+name+'</a>').join('\n')+'\n</nav>'
+const launcher='<nav class="palm-launcher" aria-label="Applications">\n'+icons.map(([name,id])=>
+  '  <a href="#'+id+'"><span aria-hidden="true" class="palm-icon palm-icon-'+id+'"></span>'+name+'</a>' ).join('\n')+'\n</nav>'
 const organizer=`<div class="palm-organizer">
   <div class="palm-panes">
     <section>
@@ -39,6 +52,10 @@ const organizer=`<div class="palm-organizer">
   </div>
 </div>`
 const examples=[
+['typography','Palm CSS Grid',`<header class="palm-titlebar"><h3>Memo Details</h3></header>
+<p>Meet René at the café at 8:15.</p>
+<p><strong>Saturday, May 7</strong></p>
+<p>0123456789 · £12.50 · €20</p>`,'Regular and bold are embedded in the CSS. Set data-palm-font="system" on the wrapper to use the system font.'],
 ['launcher','Launcher',launcher,'Add palm-list to the navigation for a compact list.'],
 ['organizer','List and detail',organizer,'At 44rem the panes sit side by side. Set data-view on palm-panes to list or editor to show one pane at narrower widths.'],
 ['todo','To Do List',`<header class="palm-titlebar"><h3>To Do</h3>
@@ -72,7 +89,7 @@ const examples=[
 </div>
 <dialog id="about" aria-labelledby="about-title">
   <header id="about-title">About</header>
-  <form method="dialog"><p>palm.css 1.0</p><button>OK</button></form>
+  <form method="dialog"><p>palm.css 1.1</p><button>OK</button></form>
 </dialog>`,'Modern browsers support commandfor. For older browsers, call showModal() on the dialog and restore focus to its trigger on close.'],
 ['article','Reading view',`<article>
   <header class="palm-titlebar"><h3>Field notes</h3></header>
@@ -83,7 +100,7 @@ const source=s=>'<div class="source"><pre><code>'+s.replaceAll('&','&amp;').repl
 const wrap=s=>'<div class="palm">\n'+s+'\n</div>'
 let html=read('docs/index.html','utf8')
 const parts={launcher,organizer,install:source('<link rel="stylesheet" href="palm.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
-custom:source('.palm {\n  --palm-paper: #c7d0ae;\n  --palm-ink: #192219;\n  --palm-accent: var(--palm-ink);\n  --palm-rule: #717c60;\n  --palm-font: Arial, sans-serif;\n  --palm-leading: 1.7em;\n  --palm-gap: .5rem;\n}'),
+custom:source('.palm {\n  --palm-paper: #c7d0ae;\n  --palm-ink: #192219;\n  --palm-accent: var(--palm-ink);\n  --palm-rule: #717c60;\n  --palm-font: "Palm CSS Grid", Geneva, Arial, sans-serif;\n  --palm-leading: 1.5em;\n  --palm-gap: .5rem;\n}'),
 links:examples.map(([id,title])=>'<a href="#'+id+'">'+title+'</a>').join(''),
 examples:examples.map(([id,title,markup,note])=>`<section class="example" id="${id}"><h3>${title}</h3><div class="palm specimen">${markup}</div><details><summary>View HTML</summary>${source(wrap(markup))}</details>${note?'<p>'+note+'</p>':''}</section>`).join('')}
 for(const [key,value] of Object.entries(parts))html=html.replace('<!--'+key+'-->',value)

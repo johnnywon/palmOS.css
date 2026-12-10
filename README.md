@@ -18,6 +18,14 @@ The stylesheet has no runtime dependencies. Apply the wrapper to a section or th
 
 The demo uses JavaScript for editing, navigation and local storage. Saved memos stay in the browser. Avoid sensitive data on shared devices. Current browsers with container queries and :has() are recommended.
 
+## One stylesheet, including type and icons
+
+Both CSS downloads include Palm CSS Grid Regular and Bold as WOFF2 data URLs. The original proportional letters use a seven-row cap height and five-row lowercase body. At the default 18px size, each design cell spans two CSS pixels. Text remains selectable and zoomable. The 312 characters in each weight cover printable ASCII, Latin-1, additional accented letters, punctuation and arrows. Other scripts fall back to installed fonts.
+
+For system typography, use `<section class="palm" data-palm-font="system">`. Sites with a restrictive Content Security Policy need to allow `data:` for font-src and img-src to use the embedded fonts and icons. No external resources are required by the library.
+
+Use `<span class="palm-icon palm-icon-date" aria-hidden="true"></span>` alongside an accessible label. Icon suffixes are `start`, `todo`, `date`, `controls`, `article` and `themes-doc`.
+
 ## Development
 
 Use Node 22 or newer. Run `npm ci`, then `npm run dev` and visit http://127.0.0.1:4173. Rebuild after changes with `npm run build`. The build emits dist/ and a static _site/ for Pages.
@@ -26,4 +34,4 @@ Run `npx playwright install chromium firefox webkit` and `npm test`. Browser scr
 
 ## Credits
 
-Inspired by [98.css](https://jdan.github.io/98.css/) and the [Palm OS User Interface Guidelines](https://cs.uml.edu/~fredm/courses/91.308-spr05/files/palmdocs/uiguidelines.pdf). See [design notes and font credits](https://johnnywon.github.io/palm.css/references.html). Original code and artwork are MIT licensed. Documentation headings use Jersey 10 (SIL OFL 1.1). Independent project, unaffiliated with Palm.
+Inspired by [98.css](https://jdan.github.io/98.css/) and the [Palm OS User Interface Guidelines](https://cs.uml.edu/~fredm/courses/91.308-spr05/files/palmdocs/uiguidelines.pdf). See [design notes and font credits](https://johnnywon.github.io/palm.css/references.html). Original code and artwork are MIT licensed. [Palm CSS Grid](type/) is licensed under the [SIL OFL 1.1](type/OFL.txt). Documentation headings use Jersey 10 (SIL OFL 1.1). Independent project, unaffiliated with Palm.

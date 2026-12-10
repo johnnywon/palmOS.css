@@ -4,7 +4,7 @@
 .palm .palm-titlebar { border-bottom:3px solid var(--palm-accent); justify-content:space-between; gap:0 }
 .palm .palm-titlebar > :first-child:not(details),.palm .palm-titlebar summary,.palm dialog > header {
   display:flex; align-items:center; padding:.08em .5em; min-block-size:var(--palm-hit);
-  background:var(--palm-accent); color:var(--palm-paper); font-weight:bold; font-size:1.125em;
+  background:var(--palm-accent); color:var(--palm-paper); font-weight:bold; font-size:1em;
   border-radius:.42em .42em 0 0; list-style:none
 }
 .palm summary::-webkit-details-marker { display:none }
@@ -28,10 +28,10 @@
 .palm .palm-launcher { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--palm-gap); padding-block:var(--palm-gap) }
 .palm .palm-launcher a { display:grid; justify-items:center; align-content:center; gap:.2rem; padding:.4em 0; text-decoration:none; text-align:center; color:inherit }
 .palm .palm-launcher a:hover { text-decoration:underline }
-.palm .palm-launcher :is(svg,img) { width:2.75rem; height:2.75rem; image-rendering:pixelated }
+.palm .palm-launcher :is(svg,img,.palm-icon) { width:2.75rem; height:2.75rem; image-rendering:pixelated }
 .palm .palm-launcher.palm-list { grid-template-columns:1fr }
 .palm .palm-list a { display:flex; gap:.6em }
-.palm .palm-list :is(svg,img) { width:1.5rem; height:1.5rem }
+.palm .palm-list :is(svg,img,.palm-icon) { width:1.5rem; height:1.5rem }
 .palm :where(table) { border-collapse:collapse; width:100%; table-layout:fixed }
 .palm :where(td,th) { text-align:left; padding:.35em; border-bottom:1px dotted }
 .palm :where(dialog) { background:var(--palm-paper); color:var(--palm-ink); border:3px solid var(--palm-accent); border-radius:.7em; width:min(24rem,94vw); padding:0; margin:auto auto 8dvh }
@@ -49,4 +49,8 @@
 @container palm-book (width >= 44rem) {
   .palm-panes { grid-template-columns:minmax(0,2fr) minmax(0,3fr) }
   .palm-panes > :last-child { border-inline-start:1px solid var(--palm-rule); padding-inline-start:1rem }
+}
+.palm .palm-icon {
+  display:inline-block; width:1.25em; height:1.25em; background:currentColor;
+  mask-size:contain; mask-repeat:no-repeat; mask-position:center; vertical-align:middle
 }

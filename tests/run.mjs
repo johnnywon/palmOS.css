@@ -21,6 +21,9 @@ async function run(engine){
   await p.goto(url)
   await p.waitForSelector('#demo')
   await p.evaluate(()=>document.fonts.ready)
+  assert.deepEqual(await p.evaluate(()=>Array.from(document.fonts)
+    .filter(face=>face.family.replaceAll('"','')==='Palm CSS Grid')
+    .map(face=>face.weight+':'+face.status).sort()),['400:loaded','700:loaded'])
   await shot('list')
   await fits()
   if(width===1440 || width===320){
@@ -81,9 +84,22 @@ async function run(engine){
  await fixture.setContent('<button id="outer">Native</button><div class="palm"><button id="inner">Test</button></div>')
  const style=()=>fixture.locator('#outer').evaluate(e=>getComputedStyle(e).borderRadius)
  const before=await style()
- await fixture.setContent('<style>'+readFileSync('dist/palm.min.css','utf8')+'</style><button id="outer">Native</button><div class="palm"><button id="inner">Test</button></div>')
- assert.equal(await style(),before)
- assert.notEqual(await fixture.locator('#inner').evaluate(e=>getComputedStyle(e).borderRadius),before)
+ const requests=[]
+ fixture.on('request',r=>requests.push(r.url()))
+ for(const name of ['palm.css','palm.min.css']){
+  const css=readFileSync('dist/'+name,'utf8')
+  assert.equal(css.match(/data:font\/woff2;base64,/g)?.length,2)
+  assert.equal(css.match(/data:image\/svg\+xml,/g)?.length,6)
+  await fixture.setContent(`<style>${css}</style><button id="outer">Native</button>
+    <div class="palm"><button id="inner">Café</button><strong>Résumé</strong>
+    <span class="palm-icon palm-icon-date"></span></div>`)
+  assert.equal(await style(),before)
+  assert.notEqual(await fixture.locator('#inner').evaluate(e=>getComputedStyle(e).borderRadius),before)
+  await fixture.evaluate(()=>document.fonts.ready)
+  assert.deepEqual(await fixture.evaluate(()=>Array.from(document.fonts,f=>f.weight+':'+f.status).sort()),['400:loaded','700:loaded'])
+  assert.match(await fixture.locator('.palm-icon').evaluate(e=>getComputedStyle(e).maskImage),/data:image/)
+ }
+ assert.deepEqual(requests.filter(url=>/^https?:/.test(url)),[])
  }finally{await browser.close()}
 }
 try{
