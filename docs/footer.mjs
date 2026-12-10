@@ -6,19 +6,7 @@ const duo = site + 'duo/'
 const repo = 'https://github.com/johnnywon/palmOS.css'
 export const githubLink = `<a class="github-repo" href="${repo}" aria-label="GitHub repository for palmOS.css" data-umami-event="github-repo-link">
   ${githubMark}GitHub<span aria-hidden="true">↗</span><span class="star-count" hidden></span>
-</a>
-<script>
-if (location.hostname === 'johnnywon.github.io') {
-  const count = document.querySelector('.star-count')
-  fetch('https://api.github.com/repos/johnnywon/palmOS.css', {referrerPolicy:'no-referrer'})
-    .then(response => response.ok ? response.json() : null)
-    .then(repo => {
-      if (!repo?.stargazers_count) return
-      count.textContent = '★ ' + new Intl.NumberFormat('en', {notation:'compact'}).format(repo.stargazers_count)
-      count.hidden = false
-    }).catch(() => {}) // The link works even when GitHub rate-limits the count.
-}
-</script>`
+</a>`
 
 export function projectFooter(page) {
   const onDuo = page === 'duo'

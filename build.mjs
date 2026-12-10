@@ -36,7 +36,10 @@ for(const [name,content] of [['palmOS.css',css],['palmOS.min.css',min.styles]]){
   write('dist/'+name,content)
   copy('dist/'+name,'_site/'+name)
 }
-for(const file of ['demo.js','controls.js','organizer.js','device.svg','site.css','footer.css','preview.png'])copy('docs/'+file,'_site/'+file)
+for(const file of ['demo.js','controls.js','github.js','organizer.js','device.svg','footer.css','preview.png'])copy('docs/'+file,'_site/'+file)
+const displayStyle='font-size:clamp(2rem,6vw,5rem);font-weight:400;line-height:1.2'
+const masks=apps.map(([,file])=>`.palm-app-icon[data-icon="${file}"] { --palm-mask:url(${file}-mono.svg) }`)
+write('_site/site.css',read('docs/site.css','utf8')+`\n:is(#typography,#smooth) .palm-display{${displayStyle}}\n`+masks.join('\n')+'\n')
 copy('LICENSE','_site/LICENSE')
 copy('type/OFL.txt','_site/grid-license.txt')
 // Only the images used by the documentation belong in the Pages artifact.
@@ -75,7 +78,7 @@ const organizer=`<div class="palm-organizer">
   </div>
 </div>`
 const typeSample=`<article class="palm-prose">
-  <p class="palm-display" style="font-size:clamp(2rem,6vw,5rem);font-weight:400;line-height:1.2">Aa Gg Rr 08</p>
+  <p class="palm-display">Aa Gg Rr 08</p>
   <p class="palm-caption">Saturday, May 7 · 8:15 am</p>
   <p>The first ferry out of Portland was nearly empty. Jo found a seat by the window and spread the map across our knees. We had just enough time to trace the route before the fog closed in.</p>
   <p><strong>At the next stop, look for the red boathouse.</strong> Follow the path behind it to the café. If the tide is low, we can walk back along the beach.</p>
@@ -176,16 +179,18 @@ const typeIds=new Set(['typography','smooth','optical','calculator','symbols'])
 const componentExamples=examples.filter(([id])=>!typeIds.has(id))
 const typeExamples=examples.filter(([id])=>typeIds.has(id))
 const treeLinks=items=>items.map(([id,title])=>'<li><a href="#'+id+'">'+title+'</a></li>').join('\n')
+// Keep the copyable examples standalone while the page loads external styles.
 const specimens=items=>items.map(([id,title,markup,note])=>{
   const attrs=['smooth','optical'].includes(id)?' data-palm-font="smooth"':''
-  return `<section class="example" id="${id}"><h3>${title}</h3><div class="palm specimen"${attrs}>${markup}</div><details><summary>View HTML</summary>${source(wrap(markup,attrs))}</details>${note?'<p>'+note+'</p>':''}</section>`
+  const snippet=markup===typeSample?markup.replace('class="palm-display"',`class="palm-display" style="${displayStyle}"`):markup
+  return `<section class="example" id="${id}"><h3>${title}</h3><div class="palm specimen"${attrs}>${markup}</div><details><summary>View HTML</summary>${source(wrap(snippet,attrs))}</details>${note?'<p>'+note+'</p>':''}</section>`
 }).join('')
 const parts={
 githubLink,projectFooter:projectFooter("docs"),
 npmInstall:source('npm install palmos.css'),
 npmImport:source('import "palmos.css/dist/palmOS.css"'),
 cdn:source('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/johnnywon/palmOS.css@v1.8.0/dist/palmOS.min.css">'),
-menus,pad,launcher,colorLauncher:launcher.replace('aria-label="Applications"','aria-label="Tungsten applications"'),launcherCode:source(wrap(launcher.replaceAll('src="','src="https://johnnywon.github.io/palmOS.css/').replaceAll('url(','url(https://johnnywon.github.io/palmOS.css/'))),organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
+menus,pad,launcher,colorLauncher:launcher.replace('aria-label="Applications"','aria-label="Tungsten applications"'),launcherCode:source(wrap(launcher.replace(/data-icon="([\w-]+)"/g,'style="--palm-mask:url($1-mono.svg)"').replaceAll('src="','src="https://johnnywon.github.io/palmOS.css/').replaceAll('url(','url(https://johnnywon.github.io/palmOS.css/'))),organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
 custom:source('.palm {\n  --palm-paper: #c7d0ae;\n  --palm-ink: #192219;\n  --palm-accent: var(--palm-ink);\n  --palm-rule: #717c60;\n  --palm-font: "palmOS.css Grid", Geneva, Arial, sans-serif;\n  --palm-size: 1.125rem;\n  --palm-leading: 1.5em;\n  --palm-measure: 60ch;\n  --palm-gap: .5rem;\n}'),
 links:treeLinks(componentExamples),typeLinks:treeLinks(typeExamples),
 examples:specimens(componentExamples),typeExamples:specimens(typeExamples)}
@@ -198,7 +203,15 @@ function versioned(file,dir=''){
 }
 function versionAssets(markup,dir=''){
   const analytics='<script defer src="https://stats.arcgnomon.com/script.js" data-website-id="15cb5adf-98cc-4142-b913-d62a8c6c66db" data-domains="johnnywon.github.io" data-exclude-search="true" data-exclude-hash="true"></script>'
-  if(process.env.PAGES_ANALYTICS==='true')markup=markup.replace('</head>',analytics+'\n</head>')
+  const production=process.env.PAGES_ANALYTICS==='true'
+  const policy=[
+    "default-src 'none'", "base-uri 'none'", "form-action 'none'",
+    production ? "script-src https://johnnywon.github.io/palmOS.css/ https://stats.arcgnomon.com/script.js" : "script-src 'self'",
+    "style-src 'self'", "img-src 'self' data:", "font-src 'self' data:",
+    "connect-src https://api.github.com/repos/johnnywon/palmOS.css"+(production?' https://stats.arcgnomon.com/api/send':'')
+  ].join('; ')
+  markup=markup.replace('<meta charset="utf-8">',`$&\n<meta http-equiv="Content-Security-Policy" content="${policy}">`)
+  if(production)markup=markup.replace('</head>',analytics+'\n</head>')
   return markup.replace(/(<(?:link|script) [^>]*?)(href|src)="([\w.-]+\.(?:css|js))"/g,(_,tag,attr,file)=>{
     return tag+attr+'="'+versioned(file,dir)+'"'
   })
@@ -210,7 +223,7 @@ mkdirSync('_site/duo',{recursive:true})
 for(const file of ['duo.css','hinge.js','LICENSE-duo.txt','preview.png']){
   copy('duo/'+file,'_site/duo/'+file)
 }
-for(const file of ['palmOS.css','controls.js','footer.css','device.svg',...apps.flatMap(([,id])=>[id+'.svg',id+'-mono.svg'])]){
+for(const file of ['palmOS.css','controls.js','github.js','footer.css','device.svg',...apps.flatMap(([,id])=>[id+'.svg',id+'-mono.svg'])]){
   copy('_site/'+file,'_site/duo/'+file)
 }
 write('_site/duo/duo.js',read('duo/duo.js','utf8').replace('./hinge.js','./'+versioned('hinge.js','duo/')))

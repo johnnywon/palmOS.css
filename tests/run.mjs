@@ -10,6 +10,13 @@ const pages=readdirSync('_site')
 assert.deepEqual(pages.filter(file=>file.endsWith('.html')),['index.html'])
 assert.deepEqual(pages.filter(file=>file.endsWith('.svg')).sort(),['address','calc','card-info','date-book','device','hotsync','keyboard','memo-pad','mobile','note-pad','prefs','quick-tour','services','sms','to-do-list','versamail','wap','welcome','world-clock'].flatMap(id=>id==='device'?['device.svg']:[id+'.svg',id+'-mono.svg']).sort())
 assert(!pages.some(file=>/icons|gallery|manifest|\.zip$|\.rom$/i.test(file)))
+for(const file of ['_site/index.html','_site/duo/index.html']){
+  const markup=readFileSync(file,'utf8')
+  const policy=markup.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)?.[1]
+  assert(policy?.startsWith("default-src 'none'"),file)
+  assert(!policy.includes('unsafe-'),file)
+  assert(!/<script(?![^>]* src=)|<[^>]+ style="/i.test(markup),file)
+}
 const variants=JSON.parse(readFileSync('icons/manifest.json','utf8'))
 assert.equal(variants.length,959)
 assert.equal(readFileSync('dist/palmOS.icons.svg','utf8').match(/<symbol /g).length,variants.length)
@@ -58,6 +65,10 @@ async function run(engine){
     assert.deepEqual(overflow,[],'overflow at '+width+' '+JSON.stringify(overflow))
   }
   p.on('pageerror',e=>errors.push(e.message))
+  await p.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>{
+    console.error('Blocked by CSP',e.effectiveDirective,e.blockedURI)
+  }))
+  p.on('console',msg=>{if(msg.text().startsWith('Blocked by CSP'))errors.push(msg.text())})
   await p.goto(url)
   await p.waitForSelector('#demo')
   await p.evaluate(()=>document.fonts.ready)
@@ -145,7 +156,7 @@ async function run(engine){
   assert(widths[0]>widths[1] && widths[1]>widths[2],engine.name()+' optical widths '+widths)
   await fits()
   if(width===1440 || width===320){
-    await p.addScriptTag({path:'node_modules/axe-core/axe.min.js'})
+    await p.evaluate(readFileSync('node_modules/axe-core/axe.min.js','utf8'))
     const violations=await p.evaluate(async()=> (await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v=>[v.id,v.nodes.slice(0,3).map(n=>n.target)]))
     if(violations.length)errors.push([engine.name(),width,violations])
     assert(await p.evaluate(()=>[...document.links].filter(a=>a.hash).every(a=>document.getElementById(a.hash.slice(1)))))

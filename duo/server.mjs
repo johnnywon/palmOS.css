@@ -5,7 +5,7 @@ import {extname} from 'node:path'
 import {launcher,apps} from '../docs/home.mjs'
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8'}
 const local=new Set(['index.html','duo.css','duo.js','hinge.js','LICENSE-duo.txt'])
-const assets=new Set(['palmOS.css','controls.js','footer.css','device.svg',...apps.flatMap(([,id])=>[id+'.svg',id+'-mono.svg'])])
+const assets=new Set(['palmOS.css','controls.js','github.js','footer.css','device.svg',...apps.flatMap(([,id])=>[id+'.svg',id+'-mono.svg'])])
 createServer(async(req,res)=>{
   try {
     const file=req.url.split('?')[0].slice(1)||'index.html'
