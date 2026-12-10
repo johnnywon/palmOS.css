@@ -36,27 +36,24 @@
 }
 
 .github-star {
-  margin-left: auto;
   display: inline-flex;
   flex: none;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 40px;
+  gap: 6px;
+  margin-left: auto;
   padding: 0 12px;
-  border: 2px solid;
-  border-radius: 10px;
+  min-height: 34px;
+  border: 1px solid #1f232826;
+  border-radius: 6px;
+  box-shadow: 0 1px 0 #1f23280a;
+  background: #f6f8fa;
+  color: #1f2328;
   text-decoration: none;
-  color: var(--ink, #202622);
-  font: 700 15px/1.2 var(--grid, "palmOS.css Grid", sans-serif);
+  font: 600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-.github-star:hover, .github-star:focus-visible {
-  border-color: var(--accent, #300098);
-  background: var(--accent, #300098);
-  color: var(--page, white);
-}
-.github-star:hover svg { fill: currentColor }
+.github-star:hover, .github-star:focus-visible { background: #eff2f5; color: #1f2328 }
+.star-count { background: #818b981f; padding: 4px 6px; font-size: 12px; border-radius: 12px }
 @media (max-width: 32rem) {
-  .github-star { width: 40px; padding: 0 }
-  .github-star span { display: none }
+  .github-star { padding: 0 9px }
+  .star-count { display: none }
 }

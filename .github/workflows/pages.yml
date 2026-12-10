@@ -15,6 +15,9 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm test
       - run: git diff --exit-code -- dist
+      - name: Build Pages with analytics
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: PAGES_ANALYTICS=true npm run build
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

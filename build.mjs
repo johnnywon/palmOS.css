@@ -198,7 +198,7 @@ function versioned(file,dir=''){
 }
 function versionAssets(markup,dir=''){
   const analytics='<script defer src="https://stats.arcgnomon.com/script.js" data-website-id="15cb5adf-98cc-4142-b913-d62a8c6c66db" data-domains="johnnywon.github.io" data-exclude-search="true" data-exclude-hash="true"></script>'
-  if(process.env.GITHUB_ACTIONS==='true')markup=markup.replace('</head>',analytics+'\n</head>')
+  if(process.env.PAGES_ANALYTICS==='true')markup=markup.replace('</head>',analytics+'\n</head>')
   return markup.replace(/(<(?:link|script) [^>]*?)(href|src)="([\w.-]+\.(?:css|js))"/g,(_,tag,attr,file)=>{
     return tag+attr+'="'+versioned(file,dir)+'"'
   })

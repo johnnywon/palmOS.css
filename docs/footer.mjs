@@ -1,11 +1,23 @@
+import {readFileSync} from 'node:fs'
+const githubMark=readFileSync(new URL('./github.svg', import.meta.url),'utf8')
 const site = 'https://johnnywon.github.io/palmOS.css/'
 const duo = site + 'duo/'
 
 export const githubStar = `<a class="github-star" href="https://github.com/johnnywon/palmOS.css" aria-label="Star palmOS.css on GitHub" data-umami-event="github-star-link">
-  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-    <path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z"/>
-  </svg><span>Star on GitHub</span>
-</a>`
+  ${githubMark}Star<span class="star-count" hidden></span>
+</a>
+<script>
+if (location.hostname === 'johnnywon.github.io') {
+  const count = document.querySelector('.star-count')
+  fetch('https://api.github.com/repos/johnnywon/palmOS.css', {referrerPolicy:'no-referrer'})
+    .then(response => response.ok ? response.json() : null)
+    .then(repo => {
+      if (!repo?.stargazers_count) return
+      count.textContent = new Intl.NumberFormat('en', {notation:'compact'}).format(repo.stargazers_count)
+      count.hidden = false
+    }).catch(() => {}) // The link works even when GitHub rate-limits the count.
+}
+</script>`
 
 export function projectFooter(page) {
   const onDuo = page === 'duo'

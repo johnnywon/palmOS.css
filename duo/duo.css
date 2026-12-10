@@ -108,6 +108,7 @@ main{min-width:0;display:grid;grid-template-rows:1fr auto;justify-items:center;g
  .poses{grid-column:1/-1;justify-content:space-between}.poses button{font-size:13px;padding:10px 9px}
  .dock label{border:0;padding-left:10px}.dock input{width:100%}
 }
+@media(max-width:365px){.brand img{display:none}.top{gap:6px}}
 .slot .palm-device:has(.app:not([hidden]))>:is(.palm-titlebar,.palm-scroll){visibility:hidden}
 .slot .palm-device .app .palm-titlebar{justify-content:space-between}
 .slot .palm-device .app .palm-titlebar button{border:1.5px solid;border-radius:.6em;padding-inline:.75em}
