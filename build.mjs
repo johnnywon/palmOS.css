@@ -1,7 +1,11 @@
+import {buildIcons} from "./build-icons.mjs"
 import {controls} from './docs/controls.mjs'
-import {readFileSync as read,writeFileSync as write,mkdirSync,copyFileSync as copy} from 'node:fs'
+import {readFileSync as read,writeFileSync as write,mkdirSync,rmSync,copyFileSync as copy} from 'node:fs'
 import CleanCSS from 'clean-css'
+// Start with a clean deployment so retired pages cannot survive a local build.
+rmSync('_site',{recursive:true,force:true})
 for(const dir of ['dist','_site'])mkdirSync(dir,{recursive:true})
+buildIcons()
 const icons=[
  ['Start','start','M3 2h12l4 4v14H3z M14 2v5h5 M6 10h10M6 13h10M6 16h6'],
  ['To Do','todo','M3 4h16v16H3z M8 2h6v4H8z M5 10l2 2 3-4M12 10h5 M5 16l2 2 3-4M12 16h5'],
@@ -29,11 +33,18 @@ for(const [name,content] of [['palmOS.css',css],['palmOS.min.css',min.styles]]){
   write('dist/'+name,content)
   copy('dist/'+name,'_site/'+name)
 }
-for(const file of ['demo.js','controls.js','device.svg','site.css','references.html','preview.png'])copy('docs/'+file,'_site/'+file)
+for(const file of ['demo.js','controls.js','device.svg','site.css','preview.png'])copy('docs/'+file,'_site/'+file)
 copy('LICENSE','_site/LICENSE')
 copy('type/OFL.txt','_site/grid-license.txt')
-const launcher='<nav class="palm-launcher" aria-label="Applications">\n'+icons.map(([name,id])=>
-  '  <a href="#'+id+'"><span aria-hidden="true" class="palm-icon palm-icon-'+id+'"></span>'+name+'</a>' ).join('\n')+'\n</nav>'
+// Only the images used by the documentation belong in the Pages artifact.
+const apps=[
+  ['Calc','calc','calculator'],['Date Book','date-book','date'],['HotSync','hotsync','connection'],
+  ['Memo Pad','memo-pad','memo'],['Prefs','prefs','preferences'],['To Do List','to-do-list','todo']
+]
+const launcher='<nav class="palm-launcher" aria-label="Applications">\n'+apps.map(([name,file,id])=>{
+  copy('icons/svg/'+file+'.svg','_site/'+file+'.svg')
+  return '  <a href="#'+id+'"><img alt="" src="'+file+'.svg" style="width:64px;height:44px">'+name+'</a>'
+}).join('\n')+'\n</nav>'
 const organizer=`<div class="palm-organizer">
   <div class="palm-panes">
     <section>
@@ -69,7 +80,6 @@ const examples=[
   ◉ ○ ● ■ ★ ☆ ◆ ◇ ☰ ⋮ ⓘ ⚠ ⌚ ↻<br>
   √ ∞ ≠ ≤ ≥ ← → ↑ ↓ ◀ ▶ ▼ ▲
 </p>`,'These are Unicode characters. Use native controls for interaction and give icon-only buttons an accessible name.'],
-['launcher','Launcher',launcher,'Add palm-list to the navigation for a compact list.'],
 ['organizer','List and detail',organizer,'At 44rem the panes sit side by side. Set data-view on palm-panes to list or editor to show one pane at narrower widths.'],
 ['todo','To Do List',`<header class="palm-titlebar"><h3>To Do</h3>
   <select aria-label="Task category" class="palm-category"><option>All</option><option>Personal</option></select>
@@ -127,10 +137,12 @@ const examples=[
   <ul><li>Check the tide chart.</li><li>Bring binoculars.</li></ul>
   <a href="#launcher">Back to applications</a>
 </article>`]]
+const order=['todo','date','controls','menu','pickers','repeat','preferences','connection','categories','scrolling','messages','reminders','no-results','organizer','ledger','article','typography','smooth','optical','calculator','symbols']
+examples.sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0]))
 const source=s=>'<div class="source"><pre><code>'+s.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</code></pre></div>'
 const wrap=(s,attrs='')=>'<div class="palm"'+attrs+'>\n'+s+'\n</div>'
 let html=read('docs/index.html','utf8')
-const parts={launcher,organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
+const parts={launcher,launcherCode:source(wrap(launcher.replaceAll('src="','src="https://johnnywon.github.io/palmOS.css/'))),organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
 custom:source('.palm {\n  --palm-paper: #c7d0ae;\n  --palm-ink: #192219;\n  --palm-accent: var(--palm-ink);\n  --palm-rule: #717c60;\n  --palm-font: "palmOS.css Grid", Geneva, Arial, sans-serif;\n  --palm-size: 1.125rem;\n  --palm-leading: 1.5em;\n  --palm-measure: 60ch;\n  --palm-gap: .5rem;\n}'),
 links:examples.map(([id,title])=>'<a href="#'+id+'">'+title+'</a>').join(''),
 examples:examples.map(([id,title,markup,note])=>{

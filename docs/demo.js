@@ -249,3 +249,16 @@ tune.onreset=()=>setTimeout(applyType,0)
 $('fontChoice').onchange=()=>{fields.font.value=$('fontChoice').value;applyType()}
 for(const button of $('themes').children)button.onclick=()=>{fields.theme.value=button.dataset.theme;applyType()}
 applyType()
+
+// Keep the contents visible beside the examples, and fold it above narrow screens.
+const contents=document.querySelector('.contents details')
+const compactNav=matchMedia('(max-width:60rem)')
+function setContents(){contents.open=!compactNav.matches}
+compactNav.addEventListener('change',setContents)
+setContents()
+contents.addEventListener('click',event=>{
+  if(compactNav.matches && event.target.closest('a'))contents.open=false
+})
+function revealCredits(){if(location.hash==='#credits')$('credits').open=true}
+window.addEventListener('hashchange',revealCredits)
+revealCredits()

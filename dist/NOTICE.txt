@@ -1,0 +1,3 @@
+The optional palmOS.icons artwork reproduces bitmap resources from the English Palm Tungsten W ROM. Rights in the underlying artwork remain with their respective owners. The project's MIT license does not cover this artwork.
+
+The manifest records native sizes, bit depths and source resource identifiers. Variants can share artwork. Load palmOS.icons.css after palmOS.css. The source stylesheet uses adjacent svg/ files. The built stylesheet embeds the same images.

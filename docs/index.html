@@ -11,7 +11,7 @@
 <meta property="og:title" content="palmOS.css — Palm OS for the web">
 <meta property="og:description" content="Try a working Memo Pad, pick a theme and take the whole design system home in one CSS file.">
 <meta property="og:image" content="https://johnnywon.github.io/palmOS.css/preview.png">
-<meta property="og:image:alt" content="The palmOS.css launcher and a working Memo Pad in the Classic LCD theme">
+<meta property="og:image:alt" content="palmOS.css with a Tungsten W launcher and Memo Pad">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="device.svg">
 <link rel="stylesheet" href="palmOS.css">
@@ -20,19 +20,33 @@
 <script defer src="controls.js"></script>
 </head>
 <body>
-<header class="mast"><a href="#" class="brand"><img src="device.svg" width="27" height="34" alt="">palmOS.css</a>
-<nav><a href="#start">Get started</a><a href="#type">Typography</a><a href="#components">Components</a><a href="https://github.com/johnnywon/palmOS.css">GitHub ↗</a></nav></header>
+<nav class="contents" aria-label="Contents">
+<a href="#start" class="brand"><img src="device.svg" width="22" height="28" alt="">palmOS.css</a>
+<details open><summary>Contents</summary>
+<a href="#start">Get started</a><a href="#launcher">Launcher</a><a href="#memo">Memo Pad</a>
+<a href="#components">Components</a>
+<div class="index"><!--links--></div>
+<a href="#type">Typography</a><a href="#themes-doc">Preferences</a><a href="#credits">Credits</a>
+</details></nav>
 <main>
-<div class="intro"><div><a class="version" href="https://github.com/johnnywon/palmOS.css/releases/tag/v1.7.0">v1.7.0</a><h1>Palm OS for the web.</h1>
-<p>A design system for desktop and mobile. Five embedded fonts, three themes, and one CSS file.</p></div>
-<img alt="" src="device.svg" width="150" height="174"></div>
+<section id="start">
+<h1>palmOS.css</h1>
+<p>Build Palm OS interfaces with plain HTML and one stylesheet. <a href="https://github.com/johnnywon/palmOS.css">GitHub</a> · <a href="https://github.com/johnnywon/palmOS.css/releases/tag/v1.7.0">v1.7.0</a></p>
+<h2>Get started</h2>
+<p>Save <a href="palmOS.css" download>palmOS.css</a> or <a href="palmOS.min.css" download>palmOS.min.css</a> beside your page. Wrap your HTML in <code>.palm</code>.</p>
+<!--install-->
+</section>
+<section id="launcher" class="example">
+<h2>Launcher</h2>
+<div class="palm specimen"><!--launcher--></div>
+<details><summary>View HTML</summary><!--launcherCode--></details>
+</section>
+<section id="memo">
 <div class="bar"><h2>Memo Pad</h2>
 <div class="font-switch" hidden><label for="fontChoice">Typeface</label> <select id="fontChoice"><option value="grid">Grid</option><option value="smooth">Smooth</option><option value="system">System</option></select></div>
 <div id="themes" hidden role="group" aria-label="Color theme"><button aria-pressed="true" data-theme="classic">Classic LCD</button><button aria-pressed="false" data-theme="paper">Paper</button><button aria-pressed="false" data-theme="tungsten">Tungsten</button></div></div>
 <div class="palm screen" id="demo" hidden>
-<div class="desk">
-<aside><div class="palm-titlebar"><h3>Applications</h3></div>
-<!--launcher--></aside>
+
 <div class="palm-organizer">
 <div class="palm-panes" data-view="list" id="panes">
 <section class="palm-pane">
@@ -48,17 +62,16 @@
 <select aria-label="Memo category" id="category"><option>Personal</option><option>Business</option><option>Unfiled</option></select></header>
 <textarea class="palm-ruled" id="note" aria-label="Memo text" rows="8" placeholder="Write a memo…"></textarea>
 <footer class="palm-actions"><button class="palm-default" id="done">Done</button><button id="details">Details</button><button id="cancel">Cancel</button></footer>
-</section></div></div></div>
+</section></div></div>
 <dialog id="info" aria-labelledby="infoTitle"><header id="infoTitle">Memo Details</header><form method="dialog"><label>Category <select id="detailCategory"><option>Personal</option><option>Business</option><option>Unfiled</option></select></label>
 <div class="palm-actions"><button value="ok">OK</button><button value="cancel">Cancel</button><button value="delete" id="remove">Delete…</button></div></form></dialog>
 <dialog id="confirm" aria-labelledby="question"><header id="question">Delete Memo</header><form method="dialog"><p>Delete the current memo?</p><div class="palm-actions"><button value="cancel" autofocus>Cancel</button><button value="yes">Delete</button></div></form></dialog>
 </div>
 <noscript><div class="palm screen"><!--organizer--></div></noscript>
-<div class="status"><span id="status" role="status"></span><a href="palmOS.css" download>↓ Download CSS</a></div>
-<section id="start" class="chapter"><h2>Get started</h2>
-<p>Save <a href="palmOS.css" download>palmOS.css</a> or <a href="palmOS.min.css" download>palmOS.min.css</a> beside your page. Link it once and wrap any part of your HTML in <code>.palm</code>. The fonts and six icons are embedded. No extra requests or font installation are needed.</p>
-<!--install-->
-</section>
+<p id="status" role="status"></p></section>
+<section id="components" class="chapter"><h2>Components</h2>
+<p>Open View HTML to copy an example. The pickers and other interactive demos use <a href="controls.js" download>optional JavaScript</a>.</p>
+<div class="examples"><!--examples--></div></section>
 <section id="type" class="chapter">
 <h2>Typography</h2>
 <p>Choose a typeface, size, and theme. Try the settings in Memo Pad and the examples below, then copy the HTML for your own page.</p>
@@ -74,7 +87,7 @@
 <div class="palm specimen" id="typePreview"><!--preview--></div>
 </div>
 <details class="recipe"><summary>View configured HTML</summary><!--recipe--></details>
-<h3>Type scale</h3>
+<details><summary>Type scale</summary>
 <p>Use semantic HTML for structure. Add a class to change the visual role without changing the heading level. The sizes below follow your settings.</p>
 <div id="scale" class="palm specimen">
 <div><span class="palm-display">Display</span><code>h1 · .palm-display</code></div>
@@ -85,24 +98,25 @@
 <div><span class="palm-caption">Caption</span><code>small · .palm-caption</code></div>
 </div>
 <p>Use <code>.palm-prose</code> to space articles, <code>.palm-field</code> for a form label and hint, and <code>.palm-number</code> to align numeric columns. Title bars stay compact even when they contain a heading.</p>
-</section>
-<section id="components" class="chapter"><h2>Components &amp; recipes</h2>
-<p>Try the controls and open each example to copy its markup. The stylesheet works without JavaScript. Your application handles data and actions.</p>
-<p>New in v1.7 · <a href="#pickers">Try the Tungsten W pickers</a> or download the <a href="controls.js" download>optional example JavaScript</a>. See the <a href="references.html">ROM design notes</a>.</p>
-<nav class="index"><!--links--></nav>
-<div class="examples"><!--examples--></div></section>
+</details></section>
 <section class="chapter" id="themes-doc"><h2>Preferences</h2>
 <p>Set <code>data-palm-theme="paper"</code> or <code>data-palm-theme="tungsten"</code> on the wrapper. Leave it off for Classic LCD. Set <code>data-palm-size="small"</code> or <code>data-palm-size="large"</code> to scale the interface. Add <code>data-palm-density="compact"</code> for smaller desktop controls.</p>
 <!--custom-->
-<h3>Browser notes</h3><p>Use a current browser with container queries and <code>:has()</code>. Native select menus and checkboxes follow your operating system. Keep labels, keyboard focus and enough contrast when changing colors. Allow room for 44px controls on touchscreens.</p>
+<h3>Browser notes</h3><p>Use a current browser with container queries and <code>:has()</code>. Keep labels, keyboard focus and enough contrast when changing colors. Allow room for 44px controls on touchscreens.</p>
 <p>Memo Pad saves notes in this browser only. Clearing site data removes them. It has no account, sync or server storage.</p></section>
+<details id="credits"><summary>Design notes &amp; credits</summary>
+<p>The <a href="https://cs.uml.edu/~fredm/courses/91.308-spr05/files/palmdocs/uiguidelines.pdf">Palm OS User Interface Guidelines</a> (PalmSource, 2003) informed the launcher grid (printed pages 27–28), title tabs and dialogs (48–64), bottom commands and menus (73–90), and ruled fields and lists (129–141).</p>
+<p>A Tungsten W supplied the reference for the violet theme, category selectors and numbered records. Classic LCD uses an olive tint inspired by older displays. The original compact screen becomes two panes on wider screens. Larger touch areas, browser focus outlines, wrapping text and native inputs keep the interface usable today.</p>
+<h3>Inside v1.7</h3>
+<p>We ran the English Tungsten W ROM in CloudpilotEmu and opened Preferences, Date Book, Memo, Find and HotSync. The Set Date picker follows the six-column month grid and Sunday-first calendar. Set Time follows Preferences, where the hour and each minute digit change separately. Date Book supplied the repeat buttons and the timed Reminder with OK, Snooze and Go To.</p>
+<p>General preferences supplied the overhanging check mark. Edit Categories supplied the warning panel. HotSync supplied the three-stage connection display and its Tips dialog. The demo uses original symbols, simulated transfers and a five-second snooze. Find supplied the ruled group headings in empty results.</p>
+<p>The brightness slider follows figure 5.23 of the guidelines. The contrast control uses the same treatment. The scroll rail combines the Memo editor with the guidelines on pages 151–155. Radio buttons, nested categories, the percentage bar, the hourglass and extra help text are web adaptations. The ROM and captured screens stay private.</p>
+<p>Inspired by <a href="https://jdan.github.io/98.css/">98.css</a>. palmOS.css Grid, Smooth and Calculator are original typefaces, distributed under the <a href="grid-license.txt">SIL Open Font License 1.1</a>. Independent project, unaffiliated with Palm.</p></details>
 </main>
 <footer class="end">
   <section class="palm send" id="send" aria-labelledby="sendHeading">
-    <img src="device.svg" width="104" height="119" alt="">
     <div class="send-main">
-      <h2 id="sendHeading">Build your own Palm page.</h2>
-      <p>One stylesheet gives you the fonts, icons, and all three themes.</p>
+      <h2 id="sendHeading">palmOS.css</h2>
       <div class="palm-actions">
         <a class="send-download" href="palmOS.css" download>↓ Download palmOS.css</a>
         <a href="https://github.com/johnnywon/palmOS.css">☆ Star on GitHub</a>
@@ -124,7 +138,7 @@
     <nav aria-label="Project">
       <a href="https://github.com/johnnywon/palmOS.css/issues/new?title=Built%20with%20palmOS.css%3A%20&amp;body=Project%20URL%3A%20%0A%0AWhat%20I%20built%3A%20">Show what you built</a>
       <a href="https://github.com/johnnywon/palmOS.css/releases">Releases</a>
-      <a href="references.html">Design notes &amp; credits</a>
+      <a href="#credits">Design notes &amp; credits</a>
       <a href="LICENSE">MIT license</a>
     </nav>
   </div>

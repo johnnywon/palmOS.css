@@ -1,9 +1,22 @@
 import {chromium,firefox,webkit} from 'playwright'
 import assert from 'node:assert/strict'
-import {mkdirSync,readFileSync} from 'node:fs'
+import {mkdirSync,readFileSync,readdirSync} from 'node:fs'
 import {server} from '../serve.mjs'
 import {once} from 'node:events'
 mkdirSync('artifacts',{recursive:true})
+const pages=readdirSync('_site')
+assert.deepEqual(pages.filter(file=>file.endsWith('.html')),['index.html'])
+assert.deepEqual(pages.filter(file=>file.endsWith('.svg')).sort(),['calc.svg','date-book.svg','device.svg','hotsync.svg','memo-pad.svg','prefs.svg','to-do-list.svg'])
+assert(!pages.some(file=>/icons|gallery|manifest|\.zip$|\.rom$/i.test(file)))
+const variants=JSON.parse(readFileSync('icons/manifest.json','utf8'))
+assert.equal(variants.length,959)
+assert.equal(readFileSync('dist/palmOS.icons.svg','utf8').match(/<symbol /g).length,variants.length)
+const optionalCSS=readFileSync('dist/palmOS.icons.css','utf8')
+const packed=[...optionalCSS.matchAll(/\.palm-rom-([a-z0-9-]+)[^{]*\{[^}]*base64,([A-Za-z0-9+/=]+)"/g)]
+assert.equal(packed.length,variants.length)
+for(const [_,id,data] of packed){
+  assert.equal(data,readFileSync('icons/svg/'+id+'.svg','base64'),id)
+}
 server.listen(0,'127.0.0.1')
 await once(server,'listening')
 const url=process.env.PALM_URL||'http://127.0.0.1:'+server.address().port+'/palmOS.css/'
@@ -47,7 +60,17 @@ async function run(engine){
   await p.waitForSelector('#demo')
   await p.evaluate(()=>document.fonts.ready)
   assert.deepEqual(await loadedWeights(p),['400:loaded','700:loaded'])
+  assert.equal(await p.locator('#launcher img').count(),6)
+  assert(await p.locator('#launcher img').evaluateAll(images=>images.every(img=>img.naturalWidth===64&&img.naturalHeight===44)))
   await shot('list')
+  if(width===320){
+    await click('.contents summary')
+    await click('.contents a[href="#launcher"]')
+    assert.equal(await p.locator('.contents details').evaluate(el=>el.open),false)
+    await click('#launcher a[href="#date"]')
+    assert.equal(new URL(p.url()).hash,'#date')
+    await p.goto(url)
+  }
   if(engine===chromium)await p.locator('.end').screenshot({path:'artifacts/footer-'+width+'.png'})
   await p.selectOption('#fontChoice','smooth')
   await fits()

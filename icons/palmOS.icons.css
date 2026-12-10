@@ -1,0 +1,965 @@
+/* Tungsten W optional add-on. Load after palmOS.css. */
+.palm .palm-icon.palm-rom {
+  display:inline-block; flex:none; vertical-align:middle; mask:none;
+  width:calc(var(--rom-w) * var(--palm-icon-scale,1)); height:calc(var(--rom-h) * var(--palm-icon-scale,1));
+  background:var(--rom-src) center / contain no-repeat; image-rendering:pixelated
+}
+.palm .palm-rom-system-taib-10000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/system-taib-10000-32x22-1b.svg")}
+.palm .palm-rom-system-taib-10000-32x22-2b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/system-taib-10000-32x22-2b.svg")}
+.palm .palm-rom-system-taib-10000-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/system-taib-10000-32x22-8b.svg")}
+.palm .palm-rom-system-taib-10000-64x44-1b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/system-taib-10000-64x44-1b.svg")}
+.palm .palm-rom-system-taib-10000-64x44-2b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/system-taib-10000-64x44-2b.svg")}
+.palm .palm-rom-system-taib-10000-64x44-8b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/system-taib-10000-64x44-8b.svg")}
+.palm .palm-rom-system-taib-10001-15x10-1b{--rom-w:15px;--rom-h:10px;--rom-src:url("svg/system-taib-10001-15x10-1b.svg")}
+.palm .palm-rom-system-taib-10001-15x10-2b{--rom-w:15px;--rom-h:10px;--rom-src:url("svg/system-taib-10001-15x10-2b.svg")}
+.palm .palm-rom-system-taib-10001-15x10-8b{--rom-w:15px;--rom-h:10px;--rom-src:url("svg/system-taib-10001-15x10-8b.svg")}
+.palm .palm-rom-system-taib-10001-30x20-1b{--rom-w:30px;--rom-h:20px;--rom-src:url("svg/system-taib-10001-30x20-1b.svg")}
+.palm .palm-rom-system-taib-10001-30x20-2b{--rom-w:30px;--rom-h:20px;--rom-src:url("svg/system-taib-10001-30x20-2b.svg")}
+.palm .palm-rom-system-taib-10001-30x20-8b{--rom-w:30px;--rom-h:20px;--rom-src:url("svg/system-taib-10001-30x20-8b.svg")}
+.palm .palm-rom-system-tbmp-10004-16x16-1b{--rom-w:16px;--rom-h:16px;--rom-src:url("svg/system-tbmp-10004-16x16-1b.svg")}
+.palm .palm-rom-system-tbmp-10004-16x16-8b{--rom-w:16px;--rom-h:16px;--rom-src:url("svg/system-tbmp-10004-16x16-8b.svg")}
+.palm .palm-rom-system-tbmp-10004-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/system-tbmp-10004-32x32-1b.svg")}
+.palm .palm-rom-system-tbmp-10004-32x32-8b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/system-tbmp-10004-32x32-8b.svg")}
+.palm .palm-rom-system-tbmp-10005-16x16-1b{--rom-w:16px;--rom-h:16px;--rom-src:url("svg/system-tbmp-10005-16x16-1b.svg")}
+.palm .palm-rom-system-tbmp-10005-16x16-8b{--rom-w:16px;--rom-h:16px;--rom-src:url("svg/system-tbmp-10005-16x16-8b.svg")}
+.palm .palm-rom-system-tbmp-10005-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/system-tbmp-10005-32x32-1b.svg")}
+.palm .palm-rom-system-tbmp-10005-32x32-8b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/system-tbmp-10005-32x32-8b.svg")}
+.palm .palm-rom-system-tbmp-10006-15x15-1b{--rom-w:15px;--rom-h:15px;--rom-src:url("svg/system-tbmp-10006-15x15-1b.svg")}
+.palm .palm-rom-system-tbmp-10006-15x15-8b{--rom-w:15px;--rom-h:15px;--rom-src:url("svg/system-tbmp-10006-15x15-8b.svg")}
+.palm .palm-rom-system-tbmp-10006-30x30-1b{--rom-w:30px;--rom-h:30px;--rom-src:url("svg/system-tbmp-10006-30x30-1b.svg")}
+.palm .palm-rom-system-tbmp-10006-30x30-8b{--rom-w:30px;--rom-h:30px;--rom-src:url("svg/system-tbmp-10006-30x30-8b.svg")}
+.palm .palm-rom-system-tbmp-10007-15x15-1b{--rom-w:15px;--rom-h:15px;--rom-src:url("svg/system-tbmp-10007-15x15-1b.svg")}
+.palm .palm-rom-system-tbmp-10007-15x15-8b{--rom-w:15px;--rom-h:15px;--rom-src:url("svg/system-tbmp-10007-15x15-8b.svg")}
+.palm .palm-rom-system-tbmp-10007-30x30-1b{--rom-w:30px;--rom-h:30px;--rom-src:url("svg/system-tbmp-10007-30x30-1b.svg")}
+.palm .palm-rom-system-tbmp-10007-30x30-8b{--rom-w:30px;--rom-h:30px;--rom-src:url("svg/system-tbmp-10007-30x30-8b.svg")}
+.palm .palm-rom-system-tbmp-10010-19x11-1b{--rom-w:19px;--rom-h:11px;--rom-src:url("svg/system-tbmp-10010-19x11-1b.svg")}
+.palm .palm-rom-system-tbmp-10010-38x22-1b{--rom-w:38px;--rom-h:22px;--rom-src:url("svg/system-tbmp-10010-38x22-1b.svg")}
+.palm .palm-rom-system-tbmp-10011-19x11-1b{--rom-w:19px;--rom-h:11px;--rom-src:url("svg/system-tbmp-10011-19x11-1b.svg")}
+.palm .palm-rom-system-tbmp-10011-38x22-1b{--rom-w:38px;--rom-h:22px;--rom-src:url("svg/system-tbmp-10011-38x22-1b.svg")}
+.palm .palm-rom-system-tbmp-10012-19x11-1b{--rom-w:19px;--rom-h:11px;--rom-src:url("svg/system-tbmp-10012-19x11-1b.svg")}
+.palm .palm-rom-system-tbmp-10012-38x22-1b{--rom-w:38px;--rom-h:22px;--rom-src:url("svg/system-tbmp-10012-38x22-1b.svg")}
+.palm .palm-rom-system-tbmp-10013-19x11-1b{--rom-w:19px;--rom-h:11px;--rom-src:url("svg/system-tbmp-10013-19x11-1b.svg")}
+.palm .palm-rom-system-tbmp-10013-38x22-1b{--rom-w:38px;--rom-h:22px;--rom-src:url("svg/system-tbmp-10013-38x22-1b.svg")}
+.palm .palm-rom-system-tbmp-10014-19x11-1b{--rom-w:19px;--rom-h:11px;--rom-src:url("svg/system-tbmp-10014-19x11-1b.svg")}
+.palm .palm-rom-system-tbmp-10014-38x22-1b{--rom-w:38px;--rom-h:22px;--rom-src:url("svg/system-tbmp-10014-38x22-1b.svg")}
+.palm .palm-rom-system-tbmp-10015-19x11-1b{--rom-w:19px;--rom-h:11px;--rom-src:url("svg/system-tbmp-10015-19x11-1b.svg")}
+.palm .palm-rom-system-tbmp-10015-38x22-1b{--rom-w:38px;--rom-h:22px;--rom-src:url("svg/system-tbmp-10015-38x22-1b.svg")}
+.palm .palm-rom-system-tbmp-10020-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/system-tbmp-10020-32x32-1b.svg")}
+.palm .palm-rom-system-tbmp-10020-64x64-1b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/system-tbmp-10020-64x64-1b.svg")}
+.palm .palm-rom-system-tbmp-10021-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/system-tbmp-10021-32x32-1b.svg")}
+.palm .palm-rom-system-tbmp-10021-64x64-1b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/system-tbmp-10021-64x64-1b.svg")}
+.palm .palm-rom-system-tbmp-10022-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/system-tbmp-10022-32x32-1b.svg")}
+.palm .palm-rom-system-tbmp-10022-64x64-1b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/system-tbmp-10022-64x64-1b.svg")}
+.palm .palm-rom-system-tbmp-10023-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/system-tbmp-10023-32x32-1b.svg")}
+.palm .palm-rom-system-tbmp-10023-64x64-1b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/system-tbmp-10023-64x64-1b.svg")}
+.palm .palm-rom-system-tbmp-10024-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/system-tbmp-10024-32x32-1b.svg")}
+.palm .palm-rom-system-tbmp-10024-64x64-1b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/system-tbmp-10024-64x64-1b.svg")}
+.palm .palm-rom-system-tbmp-10025-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/system-tbmp-10025-32x32-1b.svg")}
+.palm .palm-rom-system-tbmp-10025-64x64-1b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/system-tbmp-10025-64x64-1b.svg")}
+.palm .palm-rom-system-tbmp-10030-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/system-tbmp-10030-16x13-1b.svg")}
+.palm .palm-rom-system-tbmp-10030-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/system-tbmp-10030-32x26-1b.svg")}
+.palm .palm-rom-system-tbmp-10031-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/system-tbmp-10031-16x13-1b.svg")}
+.palm .palm-rom-system-tbmp-10031-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/system-tbmp-10031-32x26-1b.svg")}
+.palm .palm-rom-system-tbmp-10032-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/system-tbmp-10032-16x13-1b.svg")}
+.palm .palm-rom-system-tbmp-10032-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/system-tbmp-10032-32x26-1b.svg")}
+.palm .palm-rom-system-tbmp-10033-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/system-tbmp-10033-16x13-1b.svg")}
+.palm .palm-rom-system-tbmp-10033-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/system-tbmp-10033-32x26-1b.svg")}
+.palm .palm-rom-system-tbmp-10034-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/system-tbmp-10034-16x13-1b.svg")}
+.palm .palm-rom-system-tbmp-10034-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/system-tbmp-10034-32x26-1b.svg")}
+.palm .palm-rom-system-tbmp-10035-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/system-tbmp-10035-16x13-1b.svg")}
+.palm .palm-rom-system-tbmp-10035-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/system-tbmp-10035-32x26-1b.svg")}
+.palm .palm-rom-system-tbmp-10036-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/system-tbmp-10036-16x13-1b.svg")}
+.palm .palm-rom-system-tbmp-10036-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/system-tbmp-10036-32x26-1b.svg")}
+.palm .palm-rom-system-tbmp-10037-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/system-tbmp-10037-16x13-1b.svg")}
+.palm .palm-rom-system-tbmp-10037-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/system-tbmp-10037-32x26-1b.svg")}
+.palm .palm-rom-system-tbmp-10050-6x8-1b{--rom-w:6px;--rom-h:8px;--rom-src:url("svg/system-tbmp-10050-6x8-1b.svg")}
+.palm .palm-rom-system-tbmp-10050-12x16-1b{--rom-w:12px;--rom-h:16px;--rom-src:url("svg/system-tbmp-10050-12x16-1b.svg")}
+.palm .palm-rom-system-tbmp-11000-54x30-1b{--rom-w:54px;--rom-h:30px;--rom-src:url("svg/system-tbmp-11000-54x30-1b.svg")}
+.palm .palm-rom-system-tbmp-11000-54x30-8b{--rom-w:54px;--rom-h:30px;--rom-src:url("svg/system-tbmp-11000-54x30-8b.svg")}
+.palm .palm-rom-system-tbmp-11001-54x30-1b{--rom-w:54px;--rom-h:30px;--rom-src:url("svg/system-tbmp-11001-54x30-1b.svg")}
+.palm .palm-rom-system-tbmp-11621-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/system-tbmp-11621-33x41-1b.svg")}
+.palm .palm-rom-system-tbmp-11622-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/system-tbmp-11622-33x41-1b.svg")}
+.palm .palm-rom-system-tbmp-11623-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/system-tbmp-11623-33x41-1b.svg")}
+.palm .palm-rom-system-tbmp-11623-33x41-8b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/system-tbmp-11623-33x41-8b.svg")}
+.palm .palm-rom-system-tbmp-11640-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/system-tbmp-11640-33x41-1b.svg")}
+.palm .palm-rom-system-tbmp-11640-66x82-1b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/system-tbmp-11640-66x82-1b.svg")}
+.palm .palm-rom-system-tbmp-11641-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/system-tbmp-11641-33x41-1b.svg")}
+.palm .palm-rom-system-tbmp-11641-66x82-1b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/system-tbmp-11641-66x82-1b.svg")}
+.palm .palm-rom-system-tbmp-11642-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/system-tbmp-11642-33x41-1b.svg")}
+.palm .palm-rom-system-tbmp-11642-66x82-1b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/system-tbmp-11642-66x82-1b.svg")}
+.palm .palm-rom-system-tbmp-11643-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/system-tbmp-11643-33x41-1b.svg")}
+.palm .palm-rom-system-tbmp-11643-66x82-1b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/system-tbmp-11643-66x82-1b.svg")}
+.palm .palm-rom-system-tbmp-11644-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/system-tbmp-11644-33x41-1b.svg")}
+.palm .palm-rom-system-tbmp-11644-66x82-1b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/system-tbmp-11644-66x82-1b.svg")}
+.palm .palm-rom-system-tbmp-11645-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/system-tbmp-11645-33x41-1b.svg")}
+.palm .palm-rom-system-tbmp-11645-66x82-1b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/system-tbmp-11645-66x82-1b.svg")}
+.palm .palm-rom-system-tbmp-11646-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/system-tbmp-11646-33x41-1b.svg")}
+.palm .palm-rom-system-tbmp-11646-66x82-1b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/system-tbmp-11646-66x82-1b.svg")}
+.palm .palm-rom-system-tbmp-13100-11x20-1b{--rom-w:11px;--rom-h:20px;--rom-src:url("svg/system-tbmp-13100-11x20-1b.svg")}
+.palm .palm-rom-system-tbmp-13100-22x40-1b{--rom-w:22px;--rom-h:40px;--rom-src:url("svg/system-tbmp-13100-22x40-1b.svg")}
+.palm .palm-rom-system-tbmp-13350-9x11-1b{--rom-w:9px;--rom-h:11px;--rom-src:url("svg/system-tbmp-13350-9x11-1b.svg")}
+.palm .palm-rom-system-tbmp-13350-18x22-1b{--rom-w:18px;--rom-h:22px;--rom-src:url("svg/system-tbmp-13350-18x22-1b.svg")}
+.palm .palm-rom-system-tbmp-13510-16x15-1b{--rom-w:16px;--rom-h:15px;--rom-src:url("svg/system-tbmp-13510-16x15-1b.svg")}
+.palm .palm-rom-system-tbmp-13510-32x30-1b{--rom-w:32px;--rom-h:30px;--rom-src:url("svg/system-tbmp-13510-32x30-1b.svg")}
+.palm .palm-rom-system-tbmp-13520-16x15-1b{--rom-w:16px;--rom-h:15px;--rom-src:url("svg/system-tbmp-13520-16x15-1b.svg")}
+.palm .palm-rom-system-tbmp-13520-32x30-1b{--rom-w:32px;--rom-h:30px;--rom-src:url("svg/system-tbmp-13520-32x30-1b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28018-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/mobileservices-tbmp-28018-15x9-1b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28018-30x18-8b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/mobileservices-tbmp-28018-30x18-8b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28017-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/mobileservices-tbmp-28017-32x22-1b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28017-64x44-8b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/mobileservices-tbmp-28017-64x44-8b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28010-34x10-1b{--rom-w:34px;--rom-h:10px;--rom-src:url("svg/mobileservices-tbmp-28010-34x10-1b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28010-68x20-8b{--rom-w:68px;--rom-h:20px;--rom-src:url("svg/mobileservices-tbmp-28010-68x20-8b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28009-34x10-1b{--rom-w:34px;--rom-h:10px;--rom-src:url("svg/mobileservices-tbmp-28009-34x10-1b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28009-68x20-8b{--rom-w:68px;--rom-h:20px;--rom-src:url("svg/mobileservices-tbmp-28009-68x20-8b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28008-34x10-1b{--rom-w:34px;--rom-h:10px;--rom-src:url("svg/mobileservices-tbmp-28008-34x10-1b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28008-68x20-8b{--rom-w:68px;--rom-h:20px;--rom-src:url("svg/mobileservices-tbmp-28008-68x20-8b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28007-16x11-1b{--rom-w:16px;--rom-h:11px;--rom-src:url("svg/mobileservices-tbmp-28007-16x11-1b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28007-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/mobileservices-tbmp-28007-32x22-8b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28006-16x11-1b{--rom-w:16px;--rom-h:11px;--rom-src:url("svg/mobileservices-tbmp-28006-16x11-1b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28006-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/mobileservices-tbmp-28006-32x22-8b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28005-16x11-1b{--rom-w:16px;--rom-h:11px;--rom-src:url("svg/mobileservices-tbmp-28005-16x11-1b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28005-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/mobileservices-tbmp-28005-32x22-8b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28004-16x11-1b{--rom-w:16px;--rom-h:11px;--rom-src:url("svg/mobileservices-tbmp-28004-16x11-1b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28004-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/mobileservices-tbmp-28004-32x22-8b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28003-16x11-1b{--rom-w:16px;--rom-h:11px;--rom-src:url("svg/mobileservices-tbmp-28003-16x11-1b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28003-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/mobileservices-tbmp-28003-32x22-8b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28002-16x11-1b{--rom-w:16px;--rom-h:11px;--rom-src:url("svg/mobileservices-tbmp-28002-16x11-1b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28002-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/mobileservices-tbmp-28002-32x22-8b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28000-11x20-1b{--rom-w:11px;--rom-h:20px;--rom-src:url("svg/mobileservices-tbmp-28000-11x20-1b.svg")}
+.palm .palm-rom-mobileservices-tbmp-28000-22x40-8b{--rom-w:22px;--rom-h:40px;--rom-src:url("svg/mobileservices-tbmp-28000-22x40-8b.svg")}
+.palm .palm-rom-sms-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/sms-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-sms-list,.palm .palm-rom.palm-icon-sms-list,.palm .palm-list .palm-rom.palm-icon-sms{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/sms-list.svg")}
+.palm .palm-rom-sms-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/sms-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-sms,.palm .palm-rom.palm-icon-sms{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/sms.svg")}
+.palm .palm-rom-sms-tbmp-3020-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/sms-tbmp-3020-16x13-1b.svg")}
+.palm .palm-rom-sms-tbmp-3020-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/sms-tbmp-3020-32x26-1b.svg")}
+.palm .palm-rom-sms-tbmp-3010-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/sms-tbmp-3010-16x13-1b.svg")}
+.palm .palm-rom-sms-tbmp-3010-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/sms-tbmp-3010-32x26-1b.svg")}
+.palm .palm-rom-sms-tbmp-3000-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/sms-tbmp-3000-16x13-1b.svg")}
+.palm .palm-rom-sms-tbmp-3000-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/sms-tbmp-3000-32x26-1b.svg")}
+.palm .palm-rom-sms-tbmp-1100-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/sms-tbmp-1100-9x9-1b.svg")}
+.palm .palm-rom-sms-tbmp-1100-18x18-1b,.palm .palm-rom.palm-icon-attachment{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/sms-tbmp-1100-18x18-1b.svg")}
+.palm .palm-rom-sms-tbmp-1032-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/sms-tbmp-1032-15x9-1b.svg")}
+.palm .palm-rom-sms-tbmp-1032-30x18-8b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/sms-tbmp-1032-30x18-8b.svg")}
+.palm .palm-rom-sms-tbmp-1031-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/sms-tbmp-1031-9x9-1b.svg")}
+.palm .palm-rom-sms-tbmp-1031-18x18-8b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/sms-tbmp-1031-18x18-8b.svg")}
+.palm .palm-rom-sms-tbmp-1030-22x21-8b{--rom-w:22px;--rom-h:21px;--rom-src:url("svg/sms-tbmp-1030-22x21-8b.svg")}
+.palm .palm-rom-sms-tbmp-1030-44x42-8b{--rom-w:44px;--rom-h:42px;--rom-src:url("svg/sms-tbmp-1030-44x42-8b.svg")}
+.palm .palm-rom-sms-tbmp-1000-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/sms-tbmp-1000-9x9-1b.svg")}
+.palm .palm-rom-sms-tbmp-1000-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/sms-tbmp-1000-18x18-1b.svg")}
+.palm .palm-rom-simservices-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/simservices-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-simservices-taib-1001-15x9-8b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/simservices-taib-1001-15x9-8b.svg")}
+.palm .palm-rom-simservices-taib-1001-30x18-1b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/simservices-taib-1001-30x18-1b.svg")}
+.palm .palm-rom-services-list,.palm .palm-rom.palm-icon-services-list,.palm .palm-list .palm-rom.palm-icon-services{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/services-list.svg")}
+.palm .palm-rom-simservices-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/simservices-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-simservices-taib-1000-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/simservices-taib-1000-32x22-8b.svg")}
+.palm .palm-rom-simservices-taib-1000-64x44-1b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/simservices-taib-1000-64x44-1b.svg")}
+.palm .palm-rom-services,.palm .palm-rom.palm-icon-services{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/services.svg")}
+.palm .palm-rom-simservices-tbmp-4100-15x16-1b{--rom-w:15px;--rom-h:16px;--rom-src:url("svg/simservices-tbmp-4100-15x16-1b.svg")}
+.palm .palm-rom-simservices-tbmp-4000-22x22-1b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-4000-22x22-1b.svg")}
+.palm .palm-rom-simservices-tbmp-1390-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1390-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1390-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-1390-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1100-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1100-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-1100-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1100-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1100-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-1100-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1200-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1200-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-1200-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1200-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1200-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-1200-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1350-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1350-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-1350-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1350-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1350-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-1350-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1150-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1150-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-1150-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1150-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1150-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-1150-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1250-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1250-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-1250-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1250-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1250-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-1250-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1300-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1300-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-1300-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1300-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1300-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-1300-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-6300-46x23-1b{--rom-w:46px;--rom-h:23px;--rom-src:url("svg/simservices-tbmp-6300-46x23-1b.svg")}
+.palm .palm-rom-simservices-tbmp-2450-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-2450-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-2450-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-2450-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-2450-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-2450-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-2440-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-2440-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-2440-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-2440-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-2440-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-2440-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-2430-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-2430-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-2430-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-2430-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-2430-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-2430-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-2420-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-2420-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-2420-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-2420-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-2420-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-2420-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-2410-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-2410-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-2410-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-2410-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-2410-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-2410-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-2400-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-2400-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-2400-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-2400-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-2400-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-2400-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-3601-20x20-1b,.palm .palm-rom.palm-icon-key-0{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3601-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3602-20x20-1b,.palm .palm-rom.palm-icon-key-1{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3602-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3603-20x20-1b,.palm .palm-rom.palm-icon-key-2{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3603-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3604-20x20-1b,.palm .palm-rom.palm-icon-key-3{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3604-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3605-20x20-1b,.palm .palm-rom.palm-icon-key-4{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3605-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3606-20x20-1b,.palm .palm-rom.palm-icon-key-5{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3606-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3607-20x20-1b,.palm .palm-rom.palm-icon-key-6{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3607-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3608-20x20-1b,.palm .palm-rom.palm-icon-key-7{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3608-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3609-20x20-1b,.palm .palm-rom.palm-icon-key-8{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3609-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3610-20x20-1b,.palm .palm-rom.palm-icon-key-9{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3610-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3611-20x20-1b,.palm .palm-rom.palm-icon-key-star{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3611-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3612-20x20-1b,.palm .palm-rom.palm-icon-key-plus{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3612-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3613-20x20-1b,.palm .palm-rom.palm-icon-key-hash{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3613-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3614-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3614-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3701-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3701-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3702-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3702-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3703-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3703-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3704-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3704-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3705-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3705-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3706-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3706-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3707-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3707-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3708-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3708-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3709-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3709-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3710-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3710-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3711-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3711-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3712-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3712-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-3713-20x20-1b{--rom-w:20px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-3713-20x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-6200-46x23-1b{--rom-w:46px;--rom-h:23px;--rom-src:url("svg/simservices-tbmp-6200-46x23-1b.svg")}
+.palm .palm-rom-simservices-tbmp-6100-46x23-1b{--rom-w:46px;--rom-h:23px;--rom-src:url("svg/simservices-tbmp-6100-46x23-1b.svg")}
+.palm .palm-rom-simservices-tbmp-2100-9x10-1b{--rom-w:9px;--rom-h:10px;--rom-src:url("svg/simservices-tbmp-2100-9x10-1b.svg")}
+.palm .palm-rom-simservices-tbmp-2100-18x20-1b{--rom-w:18px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-2100-18x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-2200-9x10-1b{--rom-w:9px;--rom-h:10px;--rom-src:url("svg/simservices-tbmp-2200-9x10-1b.svg")}
+.palm .palm-rom-simservices-tbmp-2200-18x20-1b{--rom-w:18px;--rom-h:20px;--rom-src:url("svg/simservices-tbmp-2200-18x20-1b.svg")}
+.palm .palm-rom-simservices-tbmp-6000-39x23-1b{--rom-w:39px;--rom-h:23px;--rom-src:url("svg/simservices-tbmp-6000-39x23-1b.svg")}
+.palm .palm-rom-simservices-tbmp-5900-46x23-1b{--rom-w:46px;--rom-h:23px;--rom-src:url("svg/simservices-tbmp-5900-46x23-1b.svg")}
+.palm .palm-rom-simservices-tbmp-5800-22x22-1b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-5800-22x22-1b.svg")}
+.palm .palm-rom-simservices-tbmp-5800-44x44-8b{--rom-w:44px;--rom-h:44px;--rom-src:url("svg/simservices-tbmp-5800-44x44-8b.svg")}
+.palm .palm-rom-simservices-tbmp-5700-24x24-1b{--rom-w:24px;--rom-h:24px;--rom-src:url("svg/simservices-tbmp-5700-24x24-1b.svg")}
+.palm .palm-rom-simservices-tbmp-5600-24x24-1b{--rom-w:24px;--rom-h:24px;--rom-src:url("svg/simservices-tbmp-5600-24x24-1b.svg")}
+.palm .palm-rom-simservices-tbmp-5500-24x24-1b{--rom-w:24px;--rom-h:24px;--rom-src:url("svg/simservices-tbmp-5500-24x24-1b.svg")}
+.palm .palm-rom-simservices-tbmp-5400-27x23-1b{--rom-w:27px;--rom-h:23px;--rom-src:url("svg/simservices-tbmp-5400-27x23-1b.svg")}
+.palm .palm-rom-simservices-tbmp-5300-25x24-1b{--rom-w:25px;--rom-h:24px;--rom-src:url("svg/simservices-tbmp-5300-25x24-1b.svg")}
+.palm .palm-rom-simservices-tbmp-5200-24x24-1b{--rom-w:24px;--rom-h:24px;--rom-src:url("svg/simservices-tbmp-5200-24x24-1b.svg")}
+.palm .palm-rom-simservices-tbmp-5100-24x24-1b{--rom-w:24px;--rom-h:24px;--rom-src:url("svg/simservices-tbmp-5100-24x24-1b.svg")}
+.palm .palm-rom-simservices-tbmp-5000-23x23-1b{--rom-w:23px;--rom-h:23px;--rom-src:url("svg/simservices-tbmp-5000-23x23-1b.svg")}
+.palm .palm-rom-simservices-tbmp-1400-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1400-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-1400-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1400-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1400-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-1400-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1450-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1450-11x11-1b.svg")}
+.palm .palm-rom-simservices-tbmp-1450-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1450-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1450-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-1450-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1190-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1190-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1190-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-1190-22x22-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1290-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/simservices-tbmp-1290-11x11-8b.svg")}
+.palm .palm-rom-simservices-tbmp-1290-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/simservices-tbmp-1290-22x22-8b.svg")}
+.palm .palm-rom-deviceresources-tbmp-13100-22x40-4b{--rom-w:22px;--rom-h:40px;--rom-src:url("svg/deviceresources-tbmp-13100-22x40-4b.svg")}
+.palm .palm-rom-deviceresources-tbmp-28016-36x36-1b{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/deviceresources-tbmp-28016-36x36-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-28016-72x72-8b{--rom-w:72px;--rom-h:72px;--rom-src:url("svg/deviceresources-tbmp-28016-72x72-8b.svg")}
+.palm .palm-rom-deviceresources-tbmp-28015-36x36-1b{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/deviceresources-tbmp-28015-36x36-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-28015-72x72-8b{--rom-w:72px;--rom-h:72px;--rom-src:url("svg/deviceresources-tbmp-28015-72x72-8b.svg")}
+.palm .palm-rom-deviceresources-tbmp-28014-36x36-1b{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/deviceresources-tbmp-28014-36x36-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-28014-72x72-8b{--rom-w:72px;--rom-h:72px;--rom-src:url("svg/deviceresources-tbmp-28014-72x72-8b.svg")}
+.palm .palm-rom-deviceresources-tbmp-28013-36x36-1b{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/deviceresources-tbmp-28013-36x36-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-28013-72x72-8b{--rom-w:72px;--rom-h:72px;--rom-src:url("svg/deviceresources-tbmp-28013-72x72-8b.svg")}
+.palm .palm-rom-deviceresources-tbmp-28012-36x36-1b{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/deviceresources-tbmp-28012-36x36-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-28012-72x72-8b{--rom-w:72px;--rom-h:72px;--rom-src:url("svg/deviceresources-tbmp-28012-72x72-8b.svg")}
+.palm .palm-rom-deviceresources-tbmp-13520-32x30-1b{--rom-w:32px;--rom-h:30px;--rom-src:url("svg/deviceresources-tbmp-13520-32x30-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-13510-32x30-1b{--rom-w:32px;--rom-h:30px;--rom-src:url("svg/deviceresources-tbmp-13510-32x30-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11646-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/deviceresources-tbmp-11646-33x41-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11646-66x82-4b,.palm .palm-rom.palm-icon-handheld{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/deviceresources-tbmp-11646-66x82-4b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11645-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/deviceresources-tbmp-11645-33x41-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11645-66x82-4b,.palm .palm-rom.palm-icon-beam-receive-3{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/deviceresources-tbmp-11645-66x82-4b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11644-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/deviceresources-tbmp-11644-33x41-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11644-66x82-4b,.palm .palm-rom.palm-icon-beam-receive-2{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/deviceresources-tbmp-11644-66x82-4b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11643-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/deviceresources-tbmp-11643-33x41-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11643-66x82-4b,.palm .palm-rom.palm-icon-beam-receive-1{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/deviceresources-tbmp-11643-66x82-4b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11642-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/deviceresources-tbmp-11642-33x41-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11642-66x82-4b,.palm .palm-rom.palm-icon-beam-send-1{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/deviceresources-tbmp-11642-66x82-4b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11641-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/deviceresources-tbmp-11641-33x41-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11641-66x82-4b,.palm .palm-rom.palm-icon-beam-send-2{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/deviceresources-tbmp-11641-66x82-4b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11640-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/deviceresources-tbmp-11640-33x41-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11640-66x82-4b,.palm .palm-rom.palm-icon-beam-send-3{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/deviceresources-tbmp-11640-66x82-4b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11623-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/deviceresources-tbmp-11623-33x41-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11623-66x82-8b,.palm .palm-rom.palm-icon-caution{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/deviceresources-tbmp-11623-66x82-8b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11622-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/deviceresources-tbmp-11622-33x41-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11622-66x82-8b,.palm .palm-rom.palm-icon-book{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/deviceresources-tbmp-11622-66x82-8b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11621-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/deviceresources-tbmp-11621-33x41-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-11621-66x82-8b,.palm .palm-rom.palm-icon-handshake{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/deviceresources-tbmp-11621-66x82-8b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10050-12x16-8b,.palm .palm-rom.palm-icon-private{--rom-w:12px;--rom-h:16px;--rom-src:url("svg/deviceresources-tbmp-10050-12x16-8b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10037-32x26-1b,.palm .palm-rom.palm-icon-help{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/deviceresources-tbmp-10037-32x26-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10036-32x26-1b,.palm .palm-rom.palm-icon-delete{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/deviceresources-tbmp-10036-32x26-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10035-32x26-1b,.palm .palm-rom.palm-icon-lock{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/deviceresources-tbmp-10035-32x26-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10034-32x26-1b,.palm .palm-rom.palm-icon-beam{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/deviceresources-tbmp-10034-32x26-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10033-32x26-1b,.palm .palm-rom.palm-icon-undo{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/deviceresources-tbmp-10033-32x26-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10032-32x26-1b,.palm .palm-rom.palm-icon-paste{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/deviceresources-tbmp-10032-32x26-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10031-32x26-1b,.palm .palm-rom.palm-icon-copy{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/deviceresources-tbmp-10031-32x26-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10030-32x26-1b,.palm .palm-rom.palm-icon-cut{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/deviceresources-tbmp-10030-32x26-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10025-64x64-1b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/deviceresources-tbmp-10025-64x64-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10024-64x64-1b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/deviceresources-tbmp-10024-64x64-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10023-64x64-1b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/deviceresources-tbmp-10023-64x64-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10022-64x64-1b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/deviceresources-tbmp-10022-64x64-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10021-64x64-1b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/deviceresources-tbmp-10021-64x64-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10020-64x64-1b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/deviceresources-tbmp-10020-64x64-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10015-38x22-1b,.palm .palm-rom.palm-icon-signal-5{--rom-w:38px;--rom-h:22px;--rom-src:url("svg/deviceresources-tbmp-10015-38x22-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10014-38x22-1b,.palm .palm-rom.palm-icon-signal-4{--rom-w:38px;--rom-h:22px;--rom-src:url("svg/deviceresources-tbmp-10014-38x22-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10013-38x22-1b,.palm .palm-rom.palm-icon-signal-3{--rom-w:38px;--rom-h:22px;--rom-src:url("svg/deviceresources-tbmp-10013-38x22-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10012-38x22-1b,.palm .palm-rom.palm-icon-signal-2{--rom-w:38px;--rom-h:22px;--rom-src:url("svg/deviceresources-tbmp-10012-38x22-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10011-38x22-1b,.palm .palm-rom.palm-icon-signal-1{--rom-w:38px;--rom-h:22px;--rom-src:url("svg/deviceresources-tbmp-10011-38x22-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10010-38x22-1b,.palm .palm-rom.palm-icon-signal-0{--rom-w:38px;--rom-h:22px;--rom-src:url("svg/deviceresources-tbmp-10010-38x22-1b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10007-30x30-8b,.palm .palm-rom.palm-icon-error{--rom-w:30px;--rom-h:30px;--rom-src:url("svg/deviceresources-tbmp-10007-30x30-8b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10006-30x30-8b,.palm .palm-rom.palm-icon-warning{--rom-w:30px;--rom-h:30px;--rom-src:url("svg/deviceresources-tbmp-10006-30x30-8b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10005-32x32-8b,.palm .palm-rom.palm-icon-question{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/deviceresources-tbmp-10005-32x32-8b.svg")}
+.palm .palm-rom-deviceresources-tbmp-10004-32x32-8b,.palm .palm-rom.palm-icon-info{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/deviceresources-tbmp-10004-32x32-8b.svg")}
+.palm .palm-rom-deviceresources-taib-10001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/deviceresources-taib-10001-15x9-1b.svg")}
+.palm .palm-rom-deviceresources-taib-10001-30x18-8b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/deviceresources-taib-10001-30x18-8b.svg")}
+.palm .palm-rom-deviceresources-taib-10000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/deviceresources-taib-10000-32x22-1b.svg")}
+.palm .palm-rom-deviceresources-taib-10000-64x44-8b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/deviceresources-taib-10000-64x44-8b.svg")}
+.palm .palm-rom-gsm-locale-module-tbmp-32000-11x8-1b{--rom-w:11px;--rom-h:8px;--rom-src:url("svg/gsm-locale-module-tbmp-32000-11x8-1b.svg")}
+.palm .palm-rom-gsm-locale-module-tbmp-32002-13x11-1b{--rom-w:13px;--rom-h:11px;--rom-src:url("svg/gsm-locale-module-tbmp-32002-13x11-1b.svg")}
+.palm .palm-rom-gsm-locale-module-tbmp-32001-9x7-1b{--rom-w:9px;--rom-h:7px;--rom-src:url("svg/gsm-locale-module-tbmp-32001-9x7-1b.svg")}
+.palm .palm-rom-hotsync-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/hotsync-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-hotsync-list,.palm .palm-rom.palm-icon-hotsync-list,.palm .palm-list .palm-rom.palm-icon-hotsync,.palm .palm-list .palm-rom.palm-icon-hot-sync{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/hotsync-list.svg")}
+.palm .palm-rom-hotsync-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/hotsync-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-hotsync,.palm .palm-rom.palm-icon-hotsync,.palm .palm-rom.palm-icon-hot-sync{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/hotsync.svg")}
+.palm .palm-rom-hotsync-tbmp-1483-44x42-2b{--rom-w:44px;--rom-h:42px;--rom-src:url("svg/hotsync-tbmp-1483-44x42-2b.svg")}
+.palm .palm-rom-hotsync-tbmp-1483-88x84-4b,.palm .palm-rom.palm-icon-sync-desktop-4{--rom-w:88px;--rom-h:84px;--rom-src:url("svg/hotsync-tbmp-1483-88x84-4b.svg")}
+.palm .palm-rom-hotsync-tbmp-1482-47x45-2b{--rom-w:47px;--rom-h:45px;--rom-src:url("svg/hotsync-tbmp-1482-47x45-2b.svg")}
+.palm .palm-rom-hotsync-tbmp-1482-94x90-4b,.palm .palm-rom.palm-icon-sync-desktop-3{--rom-w:94px;--rom-h:90px;--rom-src:url("svg/hotsync-tbmp-1482-94x90-4b.svg")}
+.palm .palm-rom-hotsync-tbmp-1481-48x44-2b{--rom-w:48px;--rom-h:44px;--rom-src:url("svg/hotsync-tbmp-1481-48x44-2b.svg")}
+.palm .palm-rom-hotsync-tbmp-1481-96x88-4b,.palm .palm-rom.palm-icon-sync-desktop-2{--rom-w:96px;--rom-h:88px;--rom-src:url("svg/hotsync-tbmp-1481-96x88-4b.svg")}
+.palm .palm-rom-hotsync-tbmp-1480-56x44-2b,.palm .palm-rom.palm-icon-sync-desktop{--rom-w:56px;--rom-h:44px;--rom-src:url("svg/hotsync-tbmp-1480-56x44-2b.svg")}
+.palm .palm-rom-hotsync-tbmp-2001-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/hotsync-tbmp-2001-33x41-1b.svg")}
+.palm .palm-rom-hotsync-tbmp-2001-66x82-8b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/hotsync-tbmp-2001-66x82-8b.svg")}
+.palm .palm-rom-hotsync-tbmp-2000-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/hotsync-tbmp-2000-33x41-1b.svg")}
+.palm .palm-rom-hotsync-tbmp-2000-66x82-8b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/hotsync-tbmp-2000-66x82-8b.svg")}
+.palm .palm-rom-hotsync-tbmp-1029-34x31-1b{--rom-w:34px;--rom-h:31px;--rom-src:url("svg/hotsync-tbmp-1029-34x31-1b.svg")}
+.palm .palm-rom-hotsync-tbmp-1029-68x62-8b{--rom-w:68px;--rom-h:62px;--rom-src:url("svg/hotsync-tbmp-1029-68x62-8b.svg")}
+.palm .palm-rom-hotsync-tbmp-1028-30x30-1b{--rom-w:30px;--rom-h:30px;--rom-src:url("svg/hotsync-tbmp-1028-30x30-1b.svg")}
+.palm .palm-rom-hotsync-tbmp-1028-60x60-8b{--rom-w:60px;--rom-h:60px;--rom-src:url("svg/hotsync-tbmp-1028-60x60-8b.svg")}
+.palm .palm-rom-hotsync-tbmp-1005-30x30-1b{--rom-w:30px;--rom-h:30px;--rom-src:url("svg/hotsync-tbmp-1005-30x30-1b.svg")}
+.palm .palm-rom-hotsync-tbmp-1005-60x60-8b,.palm .palm-rom.palm-icon-sync-complete{--rom-w:60px;--rom-h:60px;--rom-src:url("svg/hotsync-tbmp-1005-60x60-8b.svg")}
+.palm .palm-rom-hotsync-tbmp-1004-34x31-1b{--rom-w:34px;--rom-h:31px;--rom-src:url("svg/hotsync-tbmp-1004-34x31-1b.svg")}
+.palm .palm-rom-hotsync-tbmp-1004-68x62-8b,.palm .palm-rom.palm-icon-sync-active{--rom-w:68px;--rom-h:62px;--rom-src:url("svg/hotsync-tbmp-1004-68x62-8b.svg")}
+.palm .palm-rom-hotsync-tbmp-1003-34x31-1b{--rom-w:34px;--rom-h:31px;--rom-src:url("svg/hotsync-tbmp-1003-34x31-1b.svg")}
+.palm .palm-rom-hotsync-tbmp-1003-68x62-8b,.palm .palm-rom.palm-icon-sync-transfer{--rom-w:68px;--rom-h:62px;--rom-src:url("svg/hotsync-tbmp-1003-68x62-8b.svg")}
+.palm .palm-rom-hotsync-tbmp-1002-30x30-1b{--rom-w:30px;--rom-h:30px;--rom-src:url("svg/hotsync-tbmp-1002-30x30-1b.svg")}
+.palm .palm-rom-hotsync-tbmp-1002-60x60-8b,.palm .palm-rom.palm-icon-sync-arrows{--rom-w:60px;--rom-h:60px;--rom-src:url("svg/hotsync-tbmp-1002-60x60-8b.svg")}
+.palm .palm-rom-hotsync-tbmp-1001-34x31-1b{--rom-w:34px;--rom-h:31px;--rom-src:url("svg/hotsync-tbmp-1001-34x31-1b.svg")}
+.palm .palm-rom-hotsync-tbmp-1001-68x62-8b,.palm .palm-rom.palm-icon-sync-inactive{--rom-w:68px;--rom-h:62px;--rom-src:url("svg/hotsync-tbmp-1001-68x62-8b.svg")}
+.palm .palm-rom-hotsync-tbmp-1000-34x31-1b{--rom-w:34px;--rom-h:31px;--rom-src:url("svg/hotsync-tbmp-1000-34x31-1b.svg")}
+.palm .palm-rom-hotsync-tbmp-1000-68x62-8b,.palm .palm-rom.palm-icon-sync-device{--rom-w:68px;--rom-h:62px;--rom-src:url("svg/hotsync-tbmp-1000-68x62-8b.svg")}
+.palm .palm-rom-ppp-netif-tbmp-11303-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/ppp-netif-tbmp-11303-33x41-1b.svg")}
+.palm .palm-rom-ppp-netif-tbmp-11303-66x82-1b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/ppp-netif-tbmp-11303-66x82-1b.svg")}
+.palm .palm-rom-ppp-netif-tbmp-11303-66x82-8b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/ppp-netif-tbmp-11303-66x82-8b.svg")}
+.palm .palm-rom-ppp-netif-tbmp-11302-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/ppp-netif-tbmp-11302-33x41-1b.svg")}
+.palm .palm-rom-ppp-netif-tbmp-11302-66x82-2b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/ppp-netif-tbmp-11302-66x82-2b.svg")}
+.palm .palm-rom-ppp-netif-tbmp-11301-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/ppp-netif-tbmp-11301-33x41-1b.svg")}
+.palm .palm-rom-ppp-netif-tbmp-11301-66x82-2b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/ppp-netif-tbmp-11301-66x82-2b.svg")}
+.palm .palm-rom-ppp-netif-tbmp-11300-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/ppp-netif-tbmp-11300-33x41-1b.svg")}
+.palm .palm-rom-ppp-netif-tbmp-11300-66x82-1b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/ppp-netif-tbmp-11300-66x82-1b.svg")}
+.palm .palm-rom-ppp-netif-tbmp-11300-66x82-8b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/ppp-netif-tbmp-11300-66x82-8b.svg")}
+.palm .palm-rom-slip-netif-tbmp-11303-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/slip-netif-tbmp-11303-33x41-1b.svg")}
+.palm .palm-rom-slip-netif-tbmp-11303-66x82-1b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/slip-netif-tbmp-11303-66x82-1b.svg")}
+.palm .palm-rom-slip-netif-tbmp-11303-66x82-8b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/slip-netif-tbmp-11303-66x82-8b.svg")}
+.palm .palm-rom-slip-netif-tbmp-11302-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/slip-netif-tbmp-11302-33x41-1b.svg")}
+.palm .palm-rom-slip-netif-tbmp-11302-66x82-2b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/slip-netif-tbmp-11302-66x82-2b.svg")}
+.palm .palm-rom-slip-netif-tbmp-11301-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/slip-netif-tbmp-11301-33x41-1b.svg")}
+.palm .palm-rom-slip-netif-tbmp-11301-66x82-2b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/slip-netif-tbmp-11301-66x82-2b.svg")}
+.palm .palm-rom-slip-netif-tbmp-11300-33x41-1b{--rom-w:33px;--rom-h:41px;--rom-src:url("svg/slip-netif-tbmp-11300-33x41-1b.svg")}
+.palm .palm-rom-slip-netif-tbmp-11300-66x82-1b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/slip-netif-tbmp-11300-66x82-1b.svg")}
+.palm .palm-rom-slip-netif-tbmp-11300-66x82-8b{--rom-w:66px;--rom-h:82px;--rom-src:url("svg/slip-netif-tbmp-11300-66x82-8b.svg")}
+.palm .palm-rom-launcher-tbmp-1301-8x4-1b{--rom-w:8px;--rom-h:4px;--rom-src:url("svg/launcher-tbmp-1301-8x4-1b.svg")}
+.palm .palm-rom-launcher-tbmp-1301-16x8-1b{--rom-w:16px;--rom-h:8px;--rom-src:url("svg/launcher-tbmp-1301-16x8-1b.svg")}
+.palm .palm-rom-launcher-tbmp-1300-9x8-1b{--rom-w:9px;--rom-h:8px;--rom-src:url("svg/launcher-tbmp-1300-9x8-1b.svg")}
+.palm .palm-rom-launcher-tbmp-1300-18x16-1b{--rom-w:18px;--rom-h:16px;--rom-src:url("svg/launcher-tbmp-1300-18x16-1b.svg")}
+.palm .palm-rom-launcher-tbmp-1012-34x10-1b{--rom-w:34px;--rom-h:10px;--rom-src:url("svg/launcher-tbmp-1012-34x10-1b.svg")}
+.palm .palm-rom-launcher-tbmp-1012-68x20-8b,.palm .palm-rom.palm-icon-battery-full{--rom-w:68px;--rom-h:20px;--rom-src:url("svg/launcher-tbmp-1012-68x20-8b.svg")}
+.palm .palm-rom-launcher-tbmp-1011-34x10-1b{--rom-w:34px;--rom-h:10px;--rom-src:url("svg/launcher-tbmp-1011-34x10-1b.svg")}
+.palm .palm-rom-launcher-tbmp-1011-68x20-8b,.palm .palm-rom.palm-icon-battery-empty{--rom-w:68px;--rom-h:20px;--rom-src:url("svg/launcher-tbmp-1011-68x20-8b.svg")}
+.palm .palm-rom-launcher-tbmp-1010-34x10-1b{--rom-w:34px;--rom-h:10px;--rom-src:url("svg/launcher-tbmp-1010-34x10-1b.svg")}
+.palm .palm-rom-launcher-tbmp-1010-68x20-8b,.palm .palm-rom.palm-icon-battery-charging{--rom-w:68px;--rom-h:20px;--rom-src:url("svg/launcher-tbmp-1010-68x20-8b.svg")}
+.palm .palm-rom-launcher-enus-taib-1001-16x9-1b{--rom-w:16px;--rom-h:9px;--rom-src:url("svg/launcher-enus-taib-1001-16x9-1b.svg")}
+.palm .palm-rom-launcher-enus-taib-1001-16x9-2b{--rom-w:16px;--rom-h:9px;--rom-src:url("svg/launcher-enus-taib-1001-16x9-2b.svg")}
+.palm .palm-rom-launcher-enus-taib-1000-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/launcher-enus-taib-1000-32x32-1b.svg")}
+.palm .palm-rom-launcher-enus-taib-1000-32x32-2b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/launcher-enus-taib-1000-32x32-2b.svg")}
+.palm .palm-rom-preferences-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/preferences-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-prefs-list,.palm .palm-rom.palm-icon-prefs-list,.palm .palm-list .palm-rom.palm-icon-prefs,.palm .palm-list .palm-rom.palm-icon-preferences{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/prefs-list.svg")}
+.palm .palm-rom-preferences-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/preferences-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-prefs,.palm .palm-rom.palm-icon-prefs,.palm .palm-rom.palm-icon-preferences{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/prefs.svg")}
+.palm .palm-rom-address-book-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/address-book-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-address-book-taib-1001-15x9-2b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/address-book-taib-1001-15x9-2b.svg")}
+.palm .palm-rom-address-book-taib-1001-15x9-8b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/address-book-taib-1001-15x9-8b.svg")}
+.palm .palm-rom-address-book-taib-1001-30x18-1b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/address-book-taib-1001-30x18-1b.svg")}
+.palm .palm-rom-address-book-taib-1001-30x18-2b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/address-book-taib-1001-30x18-2b.svg")}
+.palm .palm-rom-address-list,.palm .palm-rom.palm-icon-address-list,.palm .palm-list .palm-rom.palm-icon-address{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/address-list.svg")}
+.palm .palm-rom-address-book-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/address-book-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-address-book-taib-1000-32x22-2b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/address-book-taib-1000-32x22-2b.svg")}
+.palm .palm-rom-address-book-taib-1000-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/address-book-taib-1000-32x22-8b.svg")}
+.palm .palm-rom-address-book-taib-1000-64x44-1b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/address-book-taib-1000-64x44-1b.svg")}
+.palm .palm-rom-address-book-taib-1000-64x44-2b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/address-book-taib-1000-64x44-2b.svg")}
+.palm .palm-rom-address,.palm .palm-rom.palm-icon-address{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/address.svg")}
+.palm .palm-rom-address-book-tbmp-1730-25x11-8b{--rom-w:25px;--rom-h:11px;--rom-src:url("svg/address-book-tbmp-1730-25x11-8b.svg")}
+.palm .palm-rom-address-book-tbmp-1730-50x22-8b{--rom-w:50px;--rom-h:22px;--rom-src:url("svg/address-book-tbmp-1730-50x22-8b.svg")}
+.palm .palm-rom-address-book-tbmp-1710-16x12-1b{--rom-w:16px;--rom-h:12px;--rom-src:url("svg/address-book-tbmp-1710-16x12-1b.svg")}
+.palm .palm-rom-address-book-tbmp-1710-16x12-2b{--rom-w:16px;--rom-h:12px;--rom-src:url("svg/address-book-tbmp-1710-16x12-2b.svg")}
+.palm .palm-rom-address-book-tbmp-1710-16x12-8b{--rom-w:16px;--rom-h:12px;--rom-src:url("svg/address-book-tbmp-1710-16x12-8b.svg")}
+.palm .palm-rom-address-book-tbmp-1710-32x24-1b{--rom-w:32px;--rom-h:24px;--rom-src:url("svg/address-book-tbmp-1710-32x24-1b.svg")}
+.palm .palm-rom-address-book-tbmp-1710-32x24-2b{--rom-w:32px;--rom-h:24px;--rom-src:url("svg/address-book-tbmp-1710-32x24-2b.svg")}
+.palm .palm-rom-address-book-tbmp-1710-32x24-8b{--rom-w:32px;--rom-h:24px;--rom-src:url("svg/address-book-tbmp-1710-32x24-8b.svg")}
+.palm .palm-rom-address-book-tbmp-1813-16x12-1b{--rom-w:16px;--rom-h:12px;--rom-src:url("svg/address-book-tbmp-1813-16x12-1b.svg")}
+.palm .palm-rom-address-book-tbmp-1813-16x12-2b{--rom-w:16px;--rom-h:12px;--rom-src:url("svg/address-book-tbmp-1813-16x12-2b.svg")}
+.palm .palm-rom-address-book-tbmp-1813-16x12-8b{--rom-w:16px;--rom-h:12px;--rom-src:url("svg/address-book-tbmp-1813-16x12-8b.svg")}
+.palm .palm-rom-address-book-tbmp-1813-32x24-1b{--rom-w:32px;--rom-h:24px;--rom-src:url("svg/address-book-tbmp-1813-32x24-1b.svg")}
+.palm .palm-rom-address-book-tbmp-1813-32x24-2b{--rom-w:32px;--rom-h:24px;--rom-src:url("svg/address-book-tbmp-1813-32x24-2b.svg")}
+.palm .palm-rom-address-book-tbmp-1813-32x24-8b{--rom-w:32px;--rom-h:24px;--rom-src:url("svg/address-book-tbmp-1813-32x24-8b.svg")}
+.palm .palm-rom-address-book-tbmp-1101-7x11-1b{--rom-w:7px;--rom-h:11px;--rom-src:url("svg/address-book-tbmp-1101-7x11-1b.svg")}
+.palm .palm-rom-address-book-tbmp-1101-7x11-8b{--rom-w:7px;--rom-h:11px;--rom-src:url("svg/address-book-tbmp-1101-7x11-8b.svg")}
+.palm .palm-rom-address-book-tbmp-1101-14x22-1b{--rom-w:14px;--rom-h:22px;--rom-src:url("svg/address-book-tbmp-1101-14x22-1b.svg")}
+.palm .palm-rom-address-book-tbmp-1101-14x22-8b{--rom-w:14px;--rom-h:22px;--rom-src:url("svg/address-book-tbmp-1101-14x22-8b.svg")}
+.palm .palm-rom-date-book-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/date-book-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-date-book-taib-1001-15x9-2b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/date-book-taib-1001-15x9-2b.svg")}
+.palm .palm-rom-date-book-taib-1001-15x9-8b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/date-book-taib-1001-15x9-8b.svg")}
+.palm .palm-rom-date-book-taib-1001-30x18-1b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/date-book-taib-1001-30x18-1b.svg")}
+.palm .palm-rom-date-book-taib-1001-30x18-2b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/date-book-taib-1001-30x18-2b.svg")}
+.palm .palm-rom-date-book-list,.palm .palm-rom.palm-icon-date-book-list,.palm .palm-list .palm-rom.palm-icon-date-book,.palm .palm-list .palm-rom.palm-icon-date{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/date-book-list.svg")}
+.palm .palm-rom-date-book-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/date-book-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-date-book-taib-1000-32x22-2b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/date-book-taib-1000-32x22-2b.svg")}
+.palm .palm-rom-date-book-taib-1000-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/date-book-taib-1000-32x22-8b.svg")}
+.palm .palm-rom-date-book-taib-1000-64x44-1b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/date-book-taib-1000-64x44-1b.svg")}
+.palm .palm-rom-date-book-taib-1000-64x44-2b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/date-book-taib-1000-64x44-2b.svg")}
+.palm .palm-rom-date-book,.palm .palm-rom.palm-icon-date-book,.palm .palm-rom.palm-icon-date{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/date-book.svg")}
+.palm .palm-rom-date-book-tbmp-3000-28x18-1b{--rom-w:28px;--rom-h:18px;--rom-src:url("svg/date-book-tbmp-3000-28x18-1b.svg")}
+.palm .palm-rom-date-book-tbmp-3000-28x18-8b,.palm .palm-rom.palm-icon-alarm-ringing{--rom-w:28px;--rom-h:18px;--rom-src:url("svg/date-book-tbmp-3000-28x18-8b.svg")}
+.palm .palm-rom-date-book-tbmp-4200-7x11-1b{--rom-w:7px;--rom-h:11px;--rom-src:url("svg/date-book-tbmp-4200-7x11-1b.svg")}
+.palm .palm-rom-date-book-tbmp-4200-7x11-8b{--rom-w:7px;--rom-h:11px;--rom-src:url("svg/date-book-tbmp-4200-7x11-8b.svg")}
+.palm .palm-rom-date-book-tbmp-4200-14x22-1b{--rom-w:14px;--rom-h:22px;--rom-src:url("svg/date-book-tbmp-4200-14x22-1b.svg")}
+.palm .palm-rom-date-book-tbmp-4200-14x22-8b{--rom-w:14px;--rom-h:22px;--rom-src:url("svg/date-book-tbmp-4200-14x22-8b.svg")}
+.palm .palm-rom-date-book-tbmp-4100-6x11-1b{--rom-w:6px;--rom-h:11px;--rom-src:url("svg/date-book-tbmp-4100-6x11-1b.svg")}
+.palm .palm-rom-date-book-tbmp-4100-6x11-8b{--rom-w:6px;--rom-h:11px;--rom-src:url("svg/date-book-tbmp-4100-6x11-8b.svg")}
+.palm .palm-rom-date-book-tbmp-4100-12x22-1b{--rom-w:12px;--rom-h:22px;--rom-src:url("svg/date-book-tbmp-4100-12x22-1b.svg")}
+.palm .palm-rom-date-book-tbmp-4100-12x22-8b{--rom-w:12px;--rom-h:22px;--rom-src:url("svg/date-book-tbmp-4100-12x22-8b.svg")}
+.palm .palm-rom-date-book-tbmp-4000-7x11-1b{--rom-w:7px;--rom-h:11px;--rom-src:url("svg/date-book-tbmp-4000-7x11-1b.svg")}
+.palm .palm-rom-date-book-tbmp-4000-7x11-8b{--rom-w:7px;--rom-h:11px;--rom-src:url("svg/date-book-tbmp-4000-7x11-8b.svg")}
+.palm .palm-rom-date-book-tbmp-4000-14x22-1b{--rom-w:14px;--rom-h:22px;--rom-src:url("svg/date-book-tbmp-4000-14x22-1b.svg")}
+.palm .palm-rom-date-book-tbmp-4000-14x22-8b,.palm .palm-rom.palm-icon-alarm{--rom-w:14px;--rom-h:22px;--rom-src:url("svg/date-book-tbmp-4000-14x22-8b.svg")}
+.palm .palm-rom-date-book-tbmp-1220-3x3-1b{--rom-w:3px;--rom-h:3px;--rom-src:url("svg/date-book-tbmp-1220-3x3-1b.svg")}
+.palm .palm-rom-date-book-tbmp-1220-3x3-8b{--rom-w:3px;--rom-h:3px;--rom-src:url("svg/date-book-tbmp-1220-3x3-8b.svg")}
+.palm .palm-rom-date-book-tbmp-1220-6x6-8b{--rom-w:6px;--rom-h:6px;--rom-src:url("svg/date-book-tbmp-1220-6x6-8b.svg")}
+.palm .palm-rom-date-book-tbmp-1210-3x3-1b{--rom-w:3px;--rom-h:3px;--rom-src:url("svg/date-book-tbmp-1210-3x3-1b.svg")}
+.palm .palm-rom-date-book-tbmp-1210-3x3-8b{--rom-w:3px;--rom-h:3px;--rom-src:url("svg/date-book-tbmp-1210-3x3-8b.svg")}
+.palm .palm-rom-date-book-tbmp-1210-6x6-8b{--rom-w:6px;--rom-h:6px;--rom-src:url("svg/date-book-tbmp-1210-6x6-8b.svg")}
+.palm .palm-rom-date-book-tbmp-2000-9x11-1b,.palm .palm-rom.palm-icon-day{--rom-w:9px;--rom-h:11px;--rom-src:url("svg/date-book-tbmp-2000-9x11-1b.svg")}
+.palm .palm-rom-date-book-tbmp-2001-9x11-1b,.palm .palm-rom.palm-icon-week{--rom-w:9px;--rom-h:11px;--rom-src:url("svg/date-book-tbmp-2001-9x11-1b.svg")}
+.palm .palm-rom-date-book-tbmp-2002-9x11-1b,.palm .palm-rom.palm-icon-month{--rom-w:9px;--rom-h:11px;--rom-src:url("svg/date-book-tbmp-2002-9x11-1b.svg")}
+.palm .palm-rom-date-book-tbmp-2003-9x11-1b,.palm .palm-rom.palm-icon-agenda{--rom-w:9px;--rom-h:11px;--rom-src:url("svg/date-book-tbmp-2003-9x11-1b.svg")}
+.palm .palm-rom-memo-pad-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/memo-pad-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-memo-pad-taib-1001-15x9-2b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/memo-pad-taib-1001-15x9-2b.svg")}
+.palm .palm-rom-memo-pad-taib-1001-15x9-8b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/memo-pad-taib-1001-15x9-8b.svg")}
+.palm .palm-rom-memo-pad-taib-1001-30x18-1b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/memo-pad-taib-1001-30x18-1b.svg")}
+.palm .palm-rom-memo-pad-taib-1001-30x18-2b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/memo-pad-taib-1001-30x18-2b.svg")}
+.palm .palm-rom-memo-pad-list,.palm .palm-rom.palm-icon-memo-pad-list,.palm .palm-list .palm-rom.palm-icon-memo-pad,.palm .palm-list .palm-rom.palm-icon-memo{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/memo-pad-list.svg")}
+.palm .palm-rom-memo-pad-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/memo-pad-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-memo-pad-taib-1000-32x22-2b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/memo-pad-taib-1000-32x22-2b.svg")}
+.palm .palm-rom-memo-pad-taib-1000-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/memo-pad-taib-1000-32x22-8b.svg")}
+.palm .palm-rom-memo-pad-taib-1000-64x44-1b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/memo-pad-taib-1000-64x44-1b.svg")}
+.palm .palm-rom-memo-pad-taib-1000-64x44-2b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/memo-pad-taib-1000-64x44-2b.svg")}
+.palm .palm-rom-memo-pad,.palm .palm-rom.palm-icon-memo-pad,.palm .palm-rom.palm-icon-memo{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/memo-pad.svg")}
+.palm .palm-rom-to-do-list-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/to-do-list-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-to-do-list-taib-1001-15x9-2b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/to-do-list-taib-1001-15x9-2b.svg")}
+.palm .palm-rom-to-do-list-taib-1001-15x9-8b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/to-do-list-taib-1001-15x9-8b.svg")}
+.palm .palm-rom-to-do-list-taib-1001-30x18-1b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/to-do-list-taib-1001-30x18-1b.svg")}
+.palm .palm-rom-to-do-list-taib-1001-30x18-2b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/to-do-list-taib-1001-30x18-2b.svg")}
+.palm .palm-rom-to-do-list-list,.palm .palm-rom.palm-icon-to-do-list-list,.palm .palm-list .palm-rom.palm-icon-to-do-list,.palm .palm-list .palm-rom.palm-icon-todo{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/to-do-list-list.svg")}
+.palm .palm-rom-to-do-list-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/to-do-list-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-to-do-list-taib-1000-32x22-2b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/to-do-list-taib-1000-32x22-2b.svg")}
+.palm .palm-rom-to-do-list-taib-1000-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/to-do-list-taib-1000-32x22-8b.svg")}
+.palm .palm-rom-to-do-list-taib-1000-64x44-1b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/to-do-list-taib-1000-64x44-1b.svg")}
+.palm .palm-rom-to-do-list-taib-1000-64x44-2b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/to-do-list-taib-1000-64x44-2b.svg")}
+.palm .palm-rom-to-do-list,.palm .palm-rom.palm-icon-to-do-list,.palm .palm-rom.palm-icon-todo{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/to-do-list.svg")}
+.palm .palm-rom-to-do-list-tbmp-10050-7x11-1b{--rom-w:7px;--rom-h:11px;--rom-src:url("svg/to-do-list-tbmp-10050-7x11-1b.svg")}
+.palm .palm-rom-to-do-list-tbmp-10050-7x11-8b{--rom-w:7px;--rom-h:11px;--rom-src:url("svg/to-do-list-tbmp-10050-7x11-8b.svg")}
+.palm .palm-rom-to-do-list-tbmp-1101-7x11-1b{--rom-w:7px;--rom-h:11px;--rom-src:url("svg/to-do-list-tbmp-1101-7x11-1b.svg")}
+.palm .palm-rom-to-do-list-tbmp-1101-7x11-8b{--rom-w:7px;--rom-h:11px;--rom-src:url("svg/to-do-list-tbmp-1101-7x11-8b.svg")}
+.palm .palm-rom-to-do-list-tbmp-1101-14x22-1b{--rom-w:14px;--rom-h:22px;--rom-src:url("svg/to-do-list-tbmp-1101-14x22-1b.svg")}
+.palm .palm-rom-to-do-list-tbmp-1101-14x22-8b{--rom-w:14px;--rom-h:22px;--rom-src:url("svg/to-do-list-tbmp-1101-14x22-8b.svg")}
+.palm .palm-rom-calculator-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/calculator-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-calculator-taib-1001-15x9-2b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/calculator-taib-1001-15x9-2b.svg")}
+.palm .palm-rom-calculator-taib-1001-15x9-8b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/calculator-taib-1001-15x9-8b.svg")}
+.palm .palm-rom-calculator-taib-1001-30x18-1b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/calculator-taib-1001-30x18-1b.svg")}
+.palm .palm-rom-calculator-taib-1001-30x18-2b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/calculator-taib-1001-30x18-2b.svg")}
+.palm .palm-rom-calc-list,.palm .palm-rom.palm-icon-calc-list,.palm .palm-list .palm-rom.palm-icon-calc,.palm .palm-list .palm-rom.palm-icon-calculator{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/calc-list.svg")}
+.palm .palm-rom-calculator-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/calculator-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-calculator-taib-1000-32x22-2b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/calculator-taib-1000-32x22-2b.svg")}
+.palm .palm-rom-calculator-taib-1000-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/calculator-taib-1000-32x22-8b.svg")}
+.palm .palm-rom-calculator-taib-1000-64x44-1b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/calculator-taib-1000-64x44-1b.svg")}
+.palm .palm-rom-calculator-taib-1000-64x44-2b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/calculator-taib-1000-64x44-2b.svg")}
+.palm .palm-rom-calc,.palm .palm-rom.palm-icon-calc,.palm .palm-rom.palm-icon-calculator{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/calc.svg")}
+.palm .palm-rom-calculator-tbmp-1060-31x25-1b{--rom-w:31px;--rom-h:25px;--rom-src:url("svg/calculator-tbmp-1060-31x25-1b.svg")}
+.palm .palm-rom-calculator-tbmp-1060-31x25-8b{--rom-w:31px;--rom-h:25px;--rom-src:url("svg/calculator-tbmp-1060-31x25-8b.svg")}
+.palm .palm-rom-calculator-tbmp-1060-62x50-1b{--rom-w:62px;--rom-h:50px;--rom-src:url("svg/calculator-tbmp-1060-62x50-1b.svg")}
+.palm .palm-rom-calculator-tbmp-1060-62x50-8b{--rom-w:62px;--rom-h:50px;--rom-src:url("svg/calculator-tbmp-1060-62x50-8b.svg")}
+.palm .palm-rom-digitizer-tbmp-1002-21x49-1b{--rom-w:21px;--rom-h:49px;--rom-src:url("svg/digitizer-tbmp-1002-21x49-1b.svg")}
+.palm .palm-rom-digitizer-tbmp-1001-42x42-1b{--rom-w:42px;--rom-h:42px;--rom-src:url("svg/digitizer-tbmp-1001-42x42-1b.svg")}
+.palm .palm-rom-digitizer-tbmp-1001-84x84-1b{--rom-w:84px;--rom-h:84px;--rom-src:url("svg/digitizer-tbmp-1001-84x84-1b.svg")}
+.palm .palm-rom-digitizer-tbmp-1000-42x42-1b{--rom-w:42px;--rom-h:42px;--rom-src:url("svg/digitizer-tbmp-1000-42x42-1b.svg")}
+.palm .palm-rom-digitizer-tbmp-1000-84x84-1b{--rom-w:84px;--rom-h:84px;--rom-src:url("svg/digitizer-tbmp-1000-84x84-1b.svg")}
+.palm .palm-rom-general-tbmp-1001-12x17-1b{--rom-w:12px;--rom-h:17px;--rom-src:url("svg/general-tbmp-1001-12x17-1b.svg")}
+.palm .palm-rom-general-tbmp-1001-12x17-8b{--rom-w:12px;--rom-h:17px;--rom-src:url("svg/general-tbmp-1001-12x17-8b.svg")}
+.palm .palm-rom-date-time-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/date-time-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-date-time-taib-1001-15x9-8b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/date-time-taib-1001-15x9-8b.svg")}
+.palm .palm-rom-date-time-taib-1001-30x18-1b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/date-time-taib-1001-30x18-1b.svg")}
+.palm .palm-rom-date-time-taib-1001-30x18-8b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/date-time-taib-1001-30x18-8b.svg")}
+.palm .palm-rom-buttons-tbmp-6001-64x44-8b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/buttons-tbmp-6001-64x44-8b.svg")}
+.palm .palm-rom-buttons-tbmp-1100-76x86-1b{--rom-w:76px;--rom-h:86px;--rom-src:url("svg/buttons-tbmp-1100-76x86-1b.svg")}
+.palm .palm-rom-buttons-tbmp-5001-42x42-8b{--rom-w:42px;--rom-h:42px;--rom-src:url("svg/buttons-tbmp-5001-42x42-8b.svg")}
+.palm .palm-rom-buttons-tbmp-4001-42x42-8b{--rom-w:42px;--rom-h:42px;--rom-src:url("svg/buttons-tbmp-4001-42x42-8b.svg")}
+.palm .palm-rom-buttons-tbmp-3001-42x42-8b{--rom-w:42px;--rom-h:42px;--rom-src:url("svg/buttons-tbmp-3001-42x42-8b.svg")}
+.palm .palm-rom-buttons-tbmp-2001-42x42-8b{--rom-w:42px;--rom-h:42px;--rom-src:url("svg/buttons-tbmp-2001-42x42-8b.svg")}
+.palm .palm-rom-buttons-tbmp-1001-42x42-8b{--rom-w:42px;--rom-h:42px;--rom-src:url("svg/buttons-tbmp-1001-42x42-8b.svg")}
+.palm .palm-rom-buttons-tbmp-1051-22x22-1b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/buttons-tbmp-1051-22x22-1b.svg")}
+.palm .palm-rom-card-info-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/card-info-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-card-info-taib-1001-15x9-2b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/card-info-taib-1001-15x9-2b.svg")}
+.palm .palm-rom-card-info-taib-1001-15x9-8b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/card-info-taib-1001-15x9-8b.svg")}
+.palm .palm-rom-card-info-taib-1001-30x18-1b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/card-info-taib-1001-30x18-1b.svg")}
+.palm .palm-rom-card-info-taib-1001-30x18-2b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/card-info-taib-1001-30x18-2b.svg")}
+.palm .palm-rom-card-info-list,.palm .palm-rom.palm-icon-card-info-list,.palm .palm-list .palm-rom.palm-icon-card-info{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/card-info-list.svg")}
+.palm .palm-rom-card-info-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/card-info-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-card-info-taib-1000-32x22-2b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/card-info-taib-1000-32x22-2b.svg")}
+.palm .palm-rom-card-info-taib-1000-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/card-info-taib-1000-32x22-8b.svg")}
+.palm .palm-rom-card-info-taib-1000-64x44-1b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/card-info-taib-1000-64x44-1b.svg")}
+.palm .palm-rom-card-info-taib-1000-64x44-2b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/card-info-taib-1000-64x44-2b.svg")}
+.palm .palm-rom-card-info,.palm .palm-rom.palm-icon-card-info{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/card-info.svg")}
+.palm .palm-rom-clock-pclk-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/clock-pclk-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-clock-pclk-taib-1001-15x9-2b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/clock-pclk-taib-1001-15x9-2b.svg")}
+.palm .palm-rom-clock-pclk-taib-1001-15x9-8b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/clock-pclk-taib-1001-15x9-8b.svg")}
+.palm .palm-rom-clock-pclk-taib-1001-30x18-1b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/clock-pclk-taib-1001-30x18-1b.svg")}
+.palm .palm-rom-clock-pclk-taib-1001-30x18-2b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/clock-pclk-taib-1001-30x18-2b.svg")}
+.palm .palm-rom-world-clock-list,.palm .palm-rom.palm-icon-world-clock-list,.palm .palm-list .palm-rom.palm-icon-world-clock{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/world-clock-list.svg")}
+.palm .palm-rom-clock-pclk-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/clock-pclk-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-clock-pclk-taib-1000-32x22-2b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/clock-pclk-taib-1000-32x22-2b.svg")}
+.palm .palm-rom-clock-pclk-taib-1000-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/clock-pclk-taib-1000-32x22-8b.svg")}
+.palm .palm-rom-clock-pclk-taib-1000-64x44-1b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/clock-pclk-taib-1000-64x44-1b.svg")}
+.palm .palm-rom-clock-pclk-taib-1000-64x44-2b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/clock-pclk-taib-1000-64x44-2b.svg")}
+.palm .palm-rom-world-clock,.palm .palm-rom.palm-icon-world-clock{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/world-clock.svg")}
+.palm .palm-rom-clock-pclk-tbmp-1100-28x18-1b{--rom-w:28px;--rom-h:18px;--rom-src:url("svg/clock-pclk-tbmp-1100-28x18-1b.svg")}
+.palm .palm-rom-clock-pclk-tbmp-1100-28x18-8b{--rom-w:28px;--rom-h:18px;--rom-src:url("svg/clock-pclk-tbmp-1100-28x18-8b.svg")}
+.palm .palm-rom-clock-pclk-tbmp-1100-56x36-1b{--rom-w:56px;--rom-h:36px;--rom-src:url("svg/clock-pclk-tbmp-1100-56x36-1b.svg")}
+.palm .palm-rom-clock-pclk-tbmp-1100-56x36-8b{--rom-w:56px;--rom-h:36px;--rom-src:url("svg/clock-pclk-tbmp-1100-56x36-8b.svg")}
+.palm .palm-rom-clock-pclk-tbmp-1000-7x10-1b{--rom-w:7px;--rom-h:10px;--rom-src:url("svg/clock-pclk-tbmp-1000-7x10-1b.svg")}
+.palm .palm-rom-clock-pclk-tbmp-1000-7x10-8b{--rom-w:7px;--rom-h:10px;--rom-src:url("svg/clock-pclk-tbmp-1000-7x10-8b.svg")}
+.palm .palm-rom-clock-pclk-tbmp-1000-14x20-1b{--rom-w:14px;--rom-h:20px;--rom-src:url("svg/clock-pclk-tbmp-1000-14x20-1b.svg")}
+.palm .palm-rom-clock-pclk-tbmp-1000-14x20-8b{--rom-w:14px;--rom-h:20px;--rom-src:url("svg/clock-pclk-tbmp-1000-14x20-8b.svg")}
+.palm .palm-rom-note-pad-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/note-pad-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-note-pad-taib-1001-15x9-2b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/note-pad-taib-1001-15x9-2b.svg")}
+.palm .palm-rom-note-pad-taib-1001-15x9-8b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/note-pad-taib-1001-15x9-8b.svg")}
+.palm .palm-rom-note-pad-taib-1001-30x18-1b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/note-pad-taib-1001-30x18-1b.svg")}
+.palm .palm-rom-note-pad-taib-1001-30x18-2b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/note-pad-taib-1001-30x18-2b.svg")}
+.palm .palm-rom-note-pad-list,.palm .palm-rom.palm-icon-note-pad-list,.palm .palm-list .palm-rom.palm-icon-note-pad{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/note-pad-list.svg")}
+.palm .palm-rom-note-pad-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/note-pad-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-note-pad-taib-1000-32x22-2b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/note-pad-taib-1000-32x22-2b.svg")}
+.palm .palm-rom-note-pad-taib-1000-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/note-pad-taib-1000-32x22-8b.svg")}
+.palm .palm-rom-note-pad-taib-1000-64x44-1b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/note-pad-taib-1000-64x44-1b.svg")}
+.palm .palm-rom-note-pad-taib-1000-64x44-2b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/note-pad-taib-1000-64x44-2b.svg")}
+.palm .palm-rom-note-pad,.palm .palm-rom.palm-icon-note-pad{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/note-pad.svg")}
+.palm .palm-rom-note-pad-tbmp-4000-7x10-1b{--rom-w:7px;--rom-h:10px;--rom-src:url("svg/note-pad-tbmp-4000-7x10-1b.svg")}
+.palm .palm-rom-note-pad-tbmp-4000-7x10-8b{--rom-w:7px;--rom-h:10px;--rom-src:url("svg/note-pad-tbmp-4000-7x10-8b.svg")}
+.palm .palm-rom-note-pad-tbmp-4000-14x20-1b{--rom-w:14px;--rom-h:20px;--rom-src:url("svg/note-pad-tbmp-4000-14x20-1b.svg")}
+.palm .palm-rom-note-pad-tbmp-4000-14x20-8b{--rom-w:14px;--rom-h:20px;--rom-src:url("svg/note-pad-tbmp-4000-14x20-8b.svg")}
+.palm .palm-rom-note-pad-tbmp-3000-28x18-1b{--rom-w:28px;--rom-h:18px;--rom-src:url("svg/note-pad-tbmp-3000-28x18-1b.svg")}
+.palm .palm-rom-note-pad-tbmp-3000-28x18-8b{--rom-w:28px;--rom-h:18px;--rom-src:url("svg/note-pad-tbmp-3000-28x18-8b.svg")}
+.palm .palm-rom-note-pad-tbmp-3000-56x36-1b{--rom-w:56px;--rom-h:36px;--rom-src:url("svg/note-pad-tbmp-3000-56x36-1b.svg")}
+.palm .palm-rom-note-pad-tbmp-3000-56x36-8b{--rom-w:56px;--rom-h:36px;--rom-src:url("svg/note-pad-tbmp-3000-56x36-8b.svg")}
+.palm .palm-rom-note-pad-tbmp-1425-29x26-1b{--rom-w:29px;--rom-h:26px;--rom-src:url("svg/note-pad-tbmp-1425-29x26-1b.svg")}
+.palm .palm-rom-note-pad-tbmp-1425-58x52-1b{--rom-w:58px;--rom-h:52px;--rom-src:url("svg/note-pad-tbmp-1425-58x52-1b.svg")}
+.palm .palm-rom-note-pad-tbmp-1424-29x26-1b{--rom-w:29px;--rom-h:26px;--rom-src:url("svg/note-pad-tbmp-1424-29x26-1b.svg")}
+.palm .palm-rom-note-pad-tbmp-1424-58x52-1b{--rom-w:58px;--rom-h:52px;--rom-src:url("svg/note-pad-tbmp-1424-58x52-1b.svg")}
+.palm .palm-rom-note-pad-tbmp-1423-29x26-1b{--rom-w:29px;--rom-h:26px;--rom-src:url("svg/note-pad-tbmp-1423-29x26-1b.svg")}
+.palm .palm-rom-note-pad-tbmp-1423-58x52-1b,.palm .palm-rom.palm-icon-draw{--rom-w:58px;--rom-h:52px;--rom-src:url("svg/note-pad-tbmp-1423-58x52-1b.svg")}
+.palm .palm-rom-note-pad-tbmp-1422-29x26-1b{--rom-w:29px;--rom-h:26px;--rom-src:url("svg/note-pad-tbmp-1422-29x26-1b.svg")}
+.palm .palm-rom-note-pad-tbmp-1422-58x52-1b,.palm .palm-rom.palm-icon-pen-inverse{--rom-w:58px;--rom-h:52px;--rom-src:url("svg/note-pad-tbmp-1422-58x52-1b.svg")}
+.palm .palm-rom-note-pad-tbmp-1421-29x26-8b{--rom-w:29px;--rom-h:26px;--rom-src:url("svg/note-pad-tbmp-1421-29x26-8b.svg")}
+.palm .palm-rom-note-pad-tbmp-1421-58x52-8b,.palm .palm-rom.palm-icon-erase{--rom-w:58px;--rom-h:52px;--rom-src:url("svg/note-pad-tbmp-1421-58x52-8b.svg")}
+.palm .palm-rom-note-pad-tbmp-1420-29x26-1b,.palm .palm-rom.palm-icon-pen{--rom-w:29px;--rom-h:26px;--rom-src:url("svg/note-pad-tbmp-1420-29x26-1b.svg")}
+.palm .palm-rom-note-pad-tbmp-1430-58x52-1b{--rom-w:58px;--rom-h:52px;--rom-src:url("svg/note-pad-tbmp-1430-58x52-1b.svg")}
+.palm .palm-rom-setup-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/setup-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-welcome-list,.palm .palm-rom.palm-icon-welcome-list,.palm .palm-list .palm-rom.palm-icon-welcome{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/welcome-list.svg")}
+.palm .palm-rom-setup-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/setup-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-welcome,.palm .palm-rom.palm-icon-welcome{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/welcome.svg")}
+.palm .palm-rom-setup-tbmp-1100-42x42-1b{--rom-w:42px;--rom-h:42px;--rom-src:url("svg/setup-tbmp-1100-42x42-1b.svg")}
+.palm .palm-rom-setup-tbmp-1100-84x84-1b{--rom-w:84px;--rom-h:84px;--rom-src:url("svg/setup-tbmp-1100-84x84-1b.svg")}
+.palm .palm-rom-tour-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/tour-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-quick-tour-list,.palm .palm-rom.palm-icon-quick-tour-list,.palm .palm-list .palm-rom.palm-icon-quick-tour{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/quick-tour-list.svg")}
+.palm .palm-rom-tour-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/tour-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-quick-tour,.palm .palm-rom.palm-icon-quick-tour{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/quick-tour.svg")}
+.palm .palm-rom-tour-tbmp-2003-32x36-8b{--rom-w:32px;--rom-h:36px;--rom-src:url("svg/tour-tbmp-2003-32x36-8b.svg")}
+.palm .palm-rom-tour-tbmp-2002-38x48-8b{--rom-w:38px;--rom-h:48px;--rom-src:url("svg/tour-tbmp-2002-38x48-8b.svg")}
+.palm .palm-rom-tour-tbmp-2001-36x48-8b{--rom-w:36px;--rom-h:48px;--rom-src:url("svg/tour-tbmp-2001-36x48-8b.svg")}
+.palm .palm-rom-tour-tbmp-2000-38x46-8b{--rom-w:38px;--rom-h:46px;--rom-src:url("svg/tour-tbmp-2000-38x46-8b.svg")}
+.palm .palm-rom-tour-tbmp-1401-26x22-8b{--rom-w:26px;--rom-h:22px;--rom-src:url("svg/tour-tbmp-1401-26x22-8b.svg")}
+.palm .palm-rom-tour-tbmp-1400-26x22-8b{--rom-w:26px;--rom-h:22px;--rom-src:url("svg/tour-tbmp-1400-26x22-8b.svg")}
+.palm .palm-rom-tour-tbmp-1300-64x44-8b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/tour-tbmp-1300-64x44-8b.svg")}
+.palm .palm-rom-slotdrvrpnpsapp-pnps-taib-1000-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/slotdrvrpnpsapp-pnps-taib-1000-32x32-1b.svg")}
+.palm .palm-rom-lcd-brightness-ext-tbmp-19100-11x20-1b{--rom-w:11px;--rom-h:20px;--rom-src:url("svg/lcd-brightness-ext-tbmp-19100-11x20-1b.svg")}
+.palm .palm-rom-mobile-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/mobile-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-mobile-list,.palm .palm-rom.palm-icon-mobile-list,.palm .palm-list .palm-rom.palm-icon-mobile{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/mobile-list.svg")}
+.palm .palm-rom-mobile-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/mobile-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-mobile,.palm .palm-rom.palm-icon-mobile{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/mobile.svg")}
+.palm .palm-rom-mobile-tbmp-20305-8x9-1b{--rom-w:8px;--rom-h:9px;--rom-src:url("svg/mobile-tbmp-20305-8x9-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20305-16x18-1b{--rom-w:16px;--rom-h:18px;--rom-src:url("svg/mobile-tbmp-20305-16x18-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20304-8x9-1b{--rom-w:8px;--rom-h:9px;--rom-src:url("svg/mobile-tbmp-20304-8x9-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20304-16x18-1b{--rom-w:16px;--rom-h:18px;--rom-src:url("svg/mobile-tbmp-20304-16x18-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20303-8x9-1b{--rom-w:8px;--rom-h:9px;--rom-src:url("svg/mobile-tbmp-20303-8x9-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20303-16x18-1b{--rom-w:16px;--rom-h:18px;--rom-src:url("svg/mobile-tbmp-20303-16x18-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20302-7x7-1b{--rom-w:7px;--rom-h:7px;--rom-src:url("svg/mobile-tbmp-20302-7x7-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20302-14x14-1b{--rom-w:14px;--rom-h:14px;--rom-src:url("svg/mobile-tbmp-20302-14x14-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20301-7x7-1b{--rom-w:7px;--rom-h:7px;--rom-src:url("svg/mobile-tbmp-20301-7x7-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20301-14x14-1b{--rom-w:14px;--rom-h:14px;--rom-src:url("svg/mobile-tbmp-20301-14x14-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20300-7x7-1b{--rom-w:7px;--rom-h:7px;--rom-src:url("svg/mobile-tbmp-20300-7x7-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20300-14x14-1b{--rom-w:14px;--rom-h:14px;--rom-src:url("svg/mobile-tbmp-20300-14x14-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20111-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/mobile-tbmp-20111-11x11-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20111-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/mobile-tbmp-20111-22x22-8b.svg")}
+.palm .palm-rom-mobile-tbmp-20110-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/mobile-tbmp-20110-11x11-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20110-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/mobile-tbmp-20110-22x22-8b.svg")}
+.palm .palm-rom-mobile-tbmp-20109-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/mobile-tbmp-20109-11x11-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20109-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/mobile-tbmp-20109-22x22-8b.svg")}
+.palm .palm-rom-mobile-tbmp-20107-18x13-1b{--rom-w:18px;--rom-h:13px;--rom-src:url("svg/mobile-tbmp-20107-18x13-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20107-36x26-8b{--rom-w:36px;--rom-h:26px;--rom-src:url("svg/mobile-tbmp-20107-36x26-8b.svg")}
+.palm .palm-rom-mobile-tbmp-20106-18x12-1b{--rom-w:18px;--rom-h:12px;--rom-src:url("svg/mobile-tbmp-20106-18x12-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20106-36x24-8b,.palm .palm-rom.palm-icon-mute{--rom-w:36px;--rom-h:24px;--rom-src:url("svg/mobile-tbmp-20106-36x24-8b.svg")}
+.palm .palm-rom-mobile-tbmp-20105-18x12-1b{--rom-w:18px;--rom-h:12px;--rom-src:url("svg/mobile-tbmp-20105-18x12-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20105-36x24-4b{--rom-w:36px;--rom-h:24px;--rom-src:url("svg/mobile-tbmp-20105-36x24-4b.svg")}
+.palm .palm-rom-mobile-tbmp-20104-18x13-1b{--rom-w:18px;--rom-h:13px;--rom-src:url("svg/mobile-tbmp-20104-18x13-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20104-36x26-8b{--rom-w:36px;--rom-h:26px;--rom-src:url("svg/mobile-tbmp-20104-36x26-8b.svg")}
+.palm .palm-rom-mobile-tbmp-20102-18x12-1b{--rom-w:18px;--rom-h:12px;--rom-src:url("svg/mobile-tbmp-20102-18x12-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20102-36x24-4b{--rom-w:36px;--rom-h:24px;--rom-src:url("svg/mobile-tbmp-20102-36x24-4b.svg")}
+.palm .palm-rom-mobile-tbmp-20210-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/mobile-tbmp-20210-18x18-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20210-36x36-8b,.palm .palm-rom.palm-icon-speaker-4{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/mobile-tbmp-20210-36x36-8b.svg")}
+.palm .palm-rom-mobile-tbmp-20209-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/mobile-tbmp-20209-18x18-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20209-36x36-8b,.palm .palm-rom.palm-icon-speaker-3{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/mobile-tbmp-20209-36x36-8b.svg")}
+.palm .palm-rom-mobile-tbmp-20208-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/mobile-tbmp-20208-18x18-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20208-36x36-8b,.palm .palm-rom.palm-icon-speaker-2{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/mobile-tbmp-20208-36x36-8b.svg")}
+.palm .palm-rom-mobile-tbmp-20207-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/mobile-tbmp-20207-18x18-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20207-36x36-8b,.palm .palm-rom.palm-icon-speaker-1{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/mobile-tbmp-20207-36x36-8b.svg")}
+.palm .palm-rom-mobile-tbmp-20206-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/mobile-tbmp-20206-18x18-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20206-36x36-4b,.palm .palm-rom.palm-icon-volume-4{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/mobile-tbmp-20206-36x36-4b.svg")}
+.palm .palm-rom-mobile-tbmp-20205-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/mobile-tbmp-20205-18x18-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20205-36x36-4b,.palm .palm-rom.palm-icon-volume-3{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/mobile-tbmp-20205-36x36-4b.svg")}
+.palm .palm-rom-mobile-tbmp-20204-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/mobile-tbmp-20204-18x18-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20204-36x36-4b,.palm .palm-rom.palm-icon-volume-2{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/mobile-tbmp-20204-36x36-4b.svg")}
+.palm .palm-rom-mobile-tbmp-20203-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/mobile-tbmp-20203-18x18-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20203-36x36-4b,.palm .palm-rom.palm-icon-volume-1{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/mobile-tbmp-20203-36x36-4b.svg")}
+.palm .palm-rom-mobile-tbmp-20202-18x18-2b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/mobile-tbmp-20202-18x18-2b.svg")}
+.palm .palm-rom-mobile-tbmp-20202-36x36-8b{--rom-w:36px;--rom-h:36px;--rom-src:url("svg/mobile-tbmp-20202-36x36-8b.svg")}
+.palm .palm-rom-mobile-tbmp-20201-7x7-1b{--rom-w:7px;--rom-h:7px;--rom-src:url("svg/mobile-tbmp-20201-7x7-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20201-14x14-1b{--rom-w:14px;--rom-h:14px;--rom-src:url("svg/mobile-tbmp-20201-14x14-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20200-7x7-1b{--rom-w:7px;--rom-h:7px;--rom-src:url("svg/mobile-tbmp-20200-7x7-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20200-14x14-1b{--rom-w:14px;--rom-h:14px;--rom-src:url("svg/mobile-tbmp-20200-14x14-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20012-13x12-1b{--rom-w:13px;--rom-h:12px;--rom-src:url("svg/mobile-tbmp-20012-13x12-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20012-26x24-4b{--rom-w:26px;--rom-h:24px;--rom-src:url("svg/mobile-tbmp-20012-26x24-4b.svg")}
+.palm .palm-rom-mobile-tbmp-20011-13x12-1b{--rom-w:13px;--rom-h:12px;--rom-src:url("svg/mobile-tbmp-20011-13x12-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20011-26x24-4b{--rom-w:26px;--rom-h:24px;--rom-src:url("svg/mobile-tbmp-20011-26x24-4b.svg")}
+.palm .palm-rom-mobile-tbmp-20010-13x12-1b{--rom-w:13px;--rom-h:12px;--rom-src:url("svg/mobile-tbmp-20010-13x12-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20010-26x24-4b{--rom-w:26px;--rom-h:24px;--rom-src:url("svg/mobile-tbmp-20010-26x24-4b.svg")}
+.palm .palm-rom-mobile-tbmp-20009-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/mobile-tbmp-20009-32x22-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20009-64x44-8b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/mobile-tbmp-20009-64x44-8b.svg")}
+.palm .palm-rom-mobile-tbmp-20008-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/mobile-tbmp-20008-16x13-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20008-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/mobile-tbmp-20008-32x26-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20007-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/mobile-tbmp-20007-16x13-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20007-32x26-1b,.palm .palm-rom.palm-icon-handset{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/mobile-tbmp-20007-32x26-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20005-13x12-1b{--rom-w:13px;--rom-h:12px;--rom-src:url("svg/mobile-tbmp-20005-13x12-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20005-26x24-4b,.palm .palm-rom.palm-icon-call{--rom-w:26px;--rom-h:24px;--rom-src:url("svg/mobile-tbmp-20005-26x24-4b.svg")}
+.palm .palm-rom-mobile-tbmp-20004-13x12-1b{--rom-w:13px;--rom-h:12px;--rom-src:url("svg/mobile-tbmp-20004-13x12-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20004-26x24-4b,.palm .palm-rom.palm-icon-switch-call{--rom-w:26px;--rom-h:24px;--rom-src:url("svg/mobile-tbmp-20004-26x24-4b.svg")}
+.palm .palm-rom-mobile-tbmp-20003-13x12-1b{--rom-w:13px;--rom-h:12px;--rom-src:url("svg/mobile-tbmp-20003-13x12-1b.svg")}
+.palm .palm-rom-mobile-tbmp-20003-26x24-4b,.palm .palm-rom.palm-icon-keypad{--rom-w:26px;--rom-h:24px;--rom-src:url("svg/mobile-tbmp-20003-26x24-4b.svg")}
+.palm .palm-rom-coupler-tbmp-1101-44x34-8b{--rom-w:44px;--rom-h:34px;--rom-src:url("svg/coupler-tbmp-1101-44x34-8b.svg")}
+.palm .palm-rom-coupler-tbmp-1100-30x18-8b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/coupler-tbmp-1100-30x18-8b.svg")}
+.palm .palm-rom-aboutboxlib-abxl-tbmp-9990-64x61-1b{--rom-w:64px;--rom-h:61px;--rom-src:url("svg/aboutboxlib-abxl-tbmp-9990-64x61-1b.svg")}
+.palm .palm-rom-aboutboxlib-abxl-tbmp-9990-64x61-8b{--rom-w:64px;--rom-h:61px;--rom-src:url("svg/aboutboxlib-abxl-tbmp-9990-64x61-8b.svg")}
+.palm .palm-rom-syskeyboarddialog-ext-tbmp-32000-11x8-1b,.palm .palm-rom.palm-icon-backspace{--rom-w:11px;--rom-h:8px;--rom-src:url("svg/syskeyboarddialog-ext-tbmp-32000-11x8-1b.svg")}
+.palm .palm-rom-syskeyboarddialog-ext-tbmp-32002-13x11-1b{--rom-w:13px;--rom-h:11px;--rom-src:url("svg/syskeyboarddialog-ext-tbmp-32002-13x11-1b.svg")}
+.palm .palm-rom-syskeyboarddialog-ext-tbmp-32001-9x7-1b{--rom-w:9px;--rom-h:7px;--rom-src:url("svg/syskeyboarddialog-ext-tbmp-32001-9x7-1b.svg")}
+.palm .palm-rom-keyboardset-taib-1000-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/keyboardset-taib-1000-32x32-1b.svg")}
+.palm .palm-rom-keyboarddemo-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/keyboarddemo-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-keyboard-list,.palm .palm-rom.palm-icon-keyboard-list,.palm .palm-list .palm-rom.palm-icon-keyboard{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/keyboard-list.svg")}
+.palm .palm-rom-keyboarddemo-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/keyboarddemo-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-keyboard,.palm .palm-rom.palm-icon-keyboard{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/keyboard.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-5800-60x34-8b{--rom-w:60px;--rom-h:34px;--rom-src:url("svg/keyboarddemo-tbmp-5800-60x34-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-5600-60x34-8b{--rom-w:60px;--rom-h:34px;--rom-src:url("svg/keyboarddemo-tbmp-5600-60x34-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-5500-60x34-8b{--rom-w:60px;--rom-h:34px;--rom-src:url("svg/keyboarddemo-tbmp-5500-60x34-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-5400-60x34-8b{--rom-w:60px;--rom-h:34px;--rom-src:url("svg/keyboarddemo-tbmp-5400-60x34-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-5200-16x20-1b{--rom-w:16px;--rom-h:20px;--rom-src:url("svg/keyboarddemo-tbmp-5200-16x20-1b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-5100-16x20-1b{--rom-w:16px;--rom-h:20px;--rom-src:url("svg/keyboarddemo-tbmp-5100-16x20-1b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-5000-16x20-1b{--rom-w:16px;--rom-h:20px;--rom-src:url("svg/keyboarddemo-tbmp-5000-16x20-1b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-4500-64x44-8b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-4500-64x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-4200-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-4200-38x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-4100-60x34-8b{--rom-w:60px;--rom-h:34px;--rom-src:url("svg/keyboarddemo-tbmp-4100-60x34-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-4000-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-4000-38x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-3900-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-3900-38x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-3800-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-3800-38x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-3700-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-3700-38x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-3600-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-3600-38x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-3500-60x34-8b{--rom-w:60px;--rom-h:34px;--rom-src:url("svg/keyboarddemo-tbmp-3500-60x34-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-3400-60x34-8b{--rom-w:60px;--rom-h:34px;--rom-src:url("svg/keyboarddemo-tbmp-3400-60x34-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-3300-60x34-8b{--rom-w:60px;--rom-h:34px;--rom-src:url("svg/keyboarddemo-tbmp-3300-60x34-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-3200-72x90-8b{--rom-w:72px;--rom-h:90px;--rom-src:url("svg/keyboarddemo-tbmp-3200-72x90-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-3100-26x30-8b{--rom-w:26px;--rom-h:30px;--rom-src:url("svg/keyboarddemo-tbmp-3100-26x30-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-3000-26x32-8b{--rom-w:26px;--rom-h:32px;--rom-src:url("svg/keyboarddemo-tbmp-3000-26x32-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-2800-44x26-8b{--rom-w:44px;--rom-h:26px;--rom-src:url("svg/keyboarddemo-tbmp-2800-44x26-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-2700-40x14-1b{--rom-w:40px;--rom-h:14px;--rom-src:url("svg/keyboarddemo-tbmp-2700-40x14-1b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-2600-60x34-8b{--rom-w:60px;--rom-h:34px;--rom-src:url("svg/keyboarddemo-tbmp-2600-60x34-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-2500-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-2500-38x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-2300-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-2300-38x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-2200-72x72-8b{--rom-w:72px;--rom-h:72px;--rom-src:url("svg/keyboarddemo-tbmp-2200-72x72-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-2000-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-2000-38x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-1900-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-1900-38x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-1800-26x32-8b{--rom-w:26px;--rom-h:32px;--rom-src:url("svg/keyboarddemo-tbmp-1800-26x32-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-1700-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-1700-38x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-1600-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-1600-38x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-1500-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-1500-38x44-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-1400-46x26-8b{--rom-w:46px;--rom-h:26px;--rom-src:url("svg/keyboarddemo-tbmp-1400-46x26-8b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-1200-32x18-1b{--rom-w:32px;--rom-h:18px;--rom-src:url("svg/keyboarddemo-tbmp-1200-32x18-1b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-1100-40x14-1b{--rom-w:40px;--rom-h:14px;--rom-src:url("svg/keyboarddemo-tbmp-1100-40x14-1b.svg")}
+.palm .palm-rom-keyboarddemo-tbmp-1000-38x44-8b{--rom-w:38px;--rom-h:44px;--rom-src:url("svg/keyboarddemo-tbmp-1000-38x44-8b.svg")}
+.palm .palm-rom-keymap-taib-1000-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/keymap-taib-1000-32x32-1b.svg")}
+.palm .palm-rom-keymap-tbmp-4100-82x63-1b{--rom-w:82px;--rom-h:63px;--rom-src:url("svg/keymap-tbmp-4100-82x63-1b.svg")}
+.palm .palm-rom-keymap-tbmp-4000-82x63-1b{--rom-w:82px;--rom-h:63px;--rom-src:url("svg/keymap-tbmp-4000-82x63-1b.svg")}
+.palm .palm-rom-mmhtmlplugin-taib-1000-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/mmhtmlplugin-taib-1000-32x32-1b.svg")}
+.palm .palm-rom-versamail-mailto-taib-1000-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/versamail-mailto-taib-1000-32x32-1b.svg")}
+.palm .palm-rom-mmprcplugin-taib-1000-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/mmprcplugin-taib-1000-32x32-1b.svg")}
+.palm .palm-rom-mmtextplugin-taib-1000-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/mmtextplugin-taib-1000-32x32-1b.svg")}
+.palm .palm-rom-mmvcardplugin-taib-1000-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/mmvcardplugin-taib-1000-32x32-1b.svg")}
+.palm .palm-rom-mmwizard-taib-1000-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/mmwizard-taib-1000-32x32-1b.svg")}
+.palm .palm-rom-mmwordplugin-taib-1000-32x32-1b{--rom-w:32px;--rom-h:32px;--rom-src:url("svg/mmwordplugin-taib-1000-32x32-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1010-64x64-1b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/multimail-tbmp-1010-64x64-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1010-64x64-2b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/multimail-tbmp-1010-64x64-2b.svg")}
+.palm .palm-rom-multimail-tbmp-1010-64x64-8b{--rom-w:64px;--rom-h:64px;--rom-src:url("svg/multimail-tbmp-1010-64x64-8b.svg")}
+.palm .palm-rom-multimail-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/multimail-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-multimail-taib-1000-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/multimail-taib-1000-32x22-8b.svg")}
+.palm .palm-rom-multimail-taib-1000-64x44-1b{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/multimail-taib-1000-64x44-1b.svg")}
+.palm .palm-rom-versamail,.palm .palm-rom.palm-icon-versamail,.palm .palm-rom.palm-icon-versa-mail{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/versamail.svg")}
+.palm .palm-rom-multimail-tbmp-6150-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6150-16x13-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6150-16x13-2b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6150-16x13-2b.svg")}
+.palm .palm-rom-multimail-tbmp-6150-16x13-8b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6150-16x13-8b.svg")}
+.palm .palm-rom-multimail-tbmp-6150-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6150-32x26-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6150-32x26-2b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6150-32x26-2b.svg")}
+.palm .palm-rom-multimail-tbmp-6150-32x26-8b,.palm .palm-rom.palm-icon-trash{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6150-32x26-8b.svg")}
+.palm .palm-rom-multimail-tbmp-6100-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6100-16x13-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6100-16x13-2b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6100-16x13-2b.svg")}
+.palm .palm-rom-multimail-tbmp-6100-16x13-8b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6100-16x13-8b.svg")}
+.palm .palm-rom-multimail-tbmp-6100-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6100-32x26-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6100-32x26-2b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6100-32x26-2b.svg")}
+.palm .palm-rom-multimail-tbmp-6100-32x26-8b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6100-32x26-8b.svg")}
+.palm .palm-rom-multimail-tbmp-5900-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-5900-16x13-1b.svg")}
+.palm .palm-rom-multimail-tbmp-5900-16x13-2b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-5900-16x13-2b.svg")}
+.palm .palm-rom-multimail-tbmp-5900-16x13-8b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-5900-16x13-8b.svg")}
+.palm .palm-rom-multimail-tbmp-5900-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-5900-32x26-1b.svg")}
+.palm .palm-rom-multimail-tbmp-5900-32x26-2b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-5900-32x26-2b.svg")}
+.palm .palm-rom-multimail-tbmp-5900-32x26-8b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-5900-32x26-8b.svg")}
+.palm .palm-rom-multimail-tbmp-1300-12x13-1b{--rom-w:12px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-1300-12x13-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1300-12x13-2b{--rom-w:12px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-1300-12x13-2b.svg")}
+.palm .palm-rom-multimail-tbmp-1300-12x13-8b{--rom-w:12px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-1300-12x13-8b.svg")}
+.palm .palm-rom-multimail-tbmp-1300-24x26-1b{--rom-w:24px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-1300-24x26-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1300-24x26-2b{--rom-w:24px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-1300-24x26-2b.svg")}
+.palm .palm-rom-multimail-tbmp-1300-24x26-8b,.palm .palm-rom.palm-icon-folder{--rom-w:24px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-1300-24x26-8b.svg")}
+.palm .palm-rom-multimail-tbmp-6500-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6500-16x13-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6500-16x13-2b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6500-16x13-2b.svg")}
+.palm .palm-rom-multimail-tbmp-6500-16x13-8b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6500-16x13-8b.svg")}
+.palm .palm-rom-multimail-tbmp-6500-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6500-32x26-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6500-32x26-2b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6500-32x26-2b.svg")}
+.palm .palm-rom-multimail-tbmp-6500-32x26-8b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6500-32x26-8b.svg")}
+.palm .palm-rom-multimail-tbmp-6400-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6400-16x13-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6400-16x13-2b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6400-16x13-2b.svg")}
+.palm .palm-rom-multimail-tbmp-6400-16x13-8b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6400-16x13-8b.svg")}
+.palm .palm-rom-multimail-tbmp-6400-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6400-32x26-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6400-32x26-2b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6400-32x26-2b.svg")}
+.palm .palm-rom-multimail-tbmp-6400-32x26-8b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6400-32x26-8b.svg")}
+.palm .palm-rom-multimail-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/multimail-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-multimail-taib-1001-15x9-8b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/multimail-taib-1001-15x9-8b.svg")}
+.palm .palm-rom-multimail-taib-1001-30x18-1b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/multimail-taib-1001-30x18-1b.svg")}
+.palm .palm-rom-versamail-list,.palm .palm-rom.palm-icon-versamail-list,.palm .palm-list .palm-rom.palm-icon-versamail,.palm .palm-list .palm-rom.palm-icon-versa-mail{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/versamail-list.svg")}
+.palm .palm-rom-multimail-tbmp-2400-7x13-1b{--rom-w:7px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-2400-7x13-1b.svg")}
+.palm .palm-rom-multimail-tbmp-2400-7x13-2b{--rom-w:7px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-2400-7x13-2b.svg")}
+.palm .palm-rom-multimail-tbmp-2400-7x13-8b{--rom-w:7px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-2400-7x13-8b.svg")}
+.palm .palm-rom-multimail-tbmp-2400-14x26-1b{--rom-w:14px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-2400-14x26-1b.svg")}
+.palm .palm-rom-multimail-tbmp-2400-14x26-2b{--rom-w:14px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-2400-14x26-2b.svg")}
+.palm .palm-rom-multimail-tbmp-2400-14x26-8b,.palm .palm-rom.palm-icon-paperclip{--rom-w:14px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-2400-14x26-8b.svg")}
+.palm .palm-rom-multimail-tbmp-1301-12x13-1b{--rom-w:12px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-1301-12x13-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1301-12x13-2b{--rom-w:12px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-1301-12x13-2b.svg")}
+.palm .palm-rom-multimail-tbmp-1301-12x13-8b{--rom-w:12px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-1301-12x13-8b.svg")}
+.palm .palm-rom-multimail-tbmp-1301-24x26-1b{--rom-w:24px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-1301-24x26-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1301-24x26-2b{--rom-w:24px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-1301-24x26-2b.svg")}
+.palm .palm-rom-multimail-tbmp-1301-24x26-8b{--rom-w:24px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-1301-24x26-8b.svg")}
+.palm .palm-rom-multimail-tbmp-5400-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-5400-9x9-1b.svg")}
+.palm .palm-rom-multimail-tbmp-5400-9x9-2b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-5400-9x9-2b.svg")}
+.palm .palm-rom-multimail-tbmp-5400-9x9-8b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-5400-9x9-8b.svg")}
+.palm .palm-rom-multimail-tbmp-5400-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-5400-18x18-1b.svg")}
+.palm .palm-rom-multimail-tbmp-5400-18x18-2b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-5400-18x18-2b.svg")}
+.palm .palm-rom-multimail-tbmp-5400-18x18-8b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-5400-18x18-8b.svg")}
+.palm .palm-rom-multimail-tbmp-5300-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-5300-9x9-1b.svg")}
+.palm .palm-rom-multimail-tbmp-5300-9x9-2b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-5300-9x9-2b.svg")}
+.palm .palm-rom-multimail-tbmp-5300-9x9-8b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-5300-9x9-8b.svg")}
+.palm .palm-rom-multimail-tbmp-5300-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-5300-18x18-1b.svg")}
+.palm .palm-rom-multimail-tbmp-5300-18x18-2b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-5300-18x18-2b.svg")}
+.palm .palm-rom-multimail-tbmp-5300-18x18-8b,.palm .palm-rom.palm-icon-envelope{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-5300-18x18-8b.svg")}
+.palm .palm-rom-multimail-tbmp-5800-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-5800-9x9-1b.svg")}
+.palm .palm-rom-multimail-tbmp-5800-9x9-2b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-5800-9x9-2b.svg")}
+.palm .palm-rom-multimail-tbmp-5800-9x9-8b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-5800-9x9-8b.svg")}
+.palm .palm-rom-multimail-tbmp-5800-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-5800-18x18-1b.svg")}
+.palm .palm-rom-multimail-tbmp-5800-18x18-2b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-5800-18x18-2b.svg")}
+.palm .palm-rom-multimail-tbmp-5800-18x18-8b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-5800-18x18-8b.svg")}
+.palm .palm-rom-multimail-tbmp-5700-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-5700-9x9-1b.svg")}
+.palm .palm-rom-multimail-tbmp-5700-9x9-2b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-5700-9x9-2b.svg")}
+.palm .palm-rom-multimail-tbmp-5700-9x9-8b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-5700-9x9-8b.svg")}
+.palm .palm-rom-multimail-tbmp-5700-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-5700-18x18-1b.svg")}
+.palm .palm-rom-multimail-tbmp-5700-18x18-2b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-5700-18x18-2b.svg")}
+.palm .palm-rom-multimail-tbmp-5700-18x18-8b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-5700-18x18-8b.svg")}
+.palm .palm-rom-multimail-tbmp-5000-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/multimail-tbmp-5000-11x11-1b.svg")}
+.palm .palm-rom-multimail-tbmp-5000-11x11-8b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/multimail-tbmp-5000-11x11-8b.svg")}
+.palm .palm-rom-multimail-tbmp-5000-22x22-1b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/multimail-tbmp-5000-22x22-1b.svg")}
+.palm .palm-rom-multimail-tbmp-5000-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/multimail-tbmp-5000-22x22-8b.svg")}
+.palm .palm-rom-multimail-tbmp-2000-14x14-1b{--rom-w:14px;--rom-h:14px;--rom-src:url("svg/multimail-tbmp-2000-14x14-1b.svg")}
+.palm .palm-rom-multimail-tbmp-2000-28x28-8b{--rom-w:28px;--rom-h:28px;--rom-src:url("svg/multimail-tbmp-2000-28x28-8b.svg")}
+.palm .palm-rom-multimail-tbmp-3200-16x15-1b{--rom-w:16px;--rom-h:15px;--rom-src:url("svg/multimail-tbmp-3200-16x15-1b.svg")}
+.palm .palm-rom-multimail-tbmp-3200-32x30-8b{--rom-w:32px;--rom-h:30px;--rom-src:url("svg/multimail-tbmp-3200-32x30-8b.svg")}
+.palm .palm-rom-multimail-tbmp-6300-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6300-16x13-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6300-16x13-2b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6300-16x13-2b.svg")}
+.palm .palm-rom-multimail-tbmp-6300-16x13-8b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6300-16x13-8b.svg")}
+.palm .palm-rom-multimail-tbmp-6300-32x26-1b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6300-32x26-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6300-32x26-2b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6300-32x26-2b.svg")}
+.palm .palm-rom-multimail-tbmp-6300-32x26-8b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6300-32x26-8b.svg")}
+.palm .palm-rom-multimail-tbmp-4900-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/multimail-tbmp-4900-11x11-1b.svg")}
+.palm .palm-rom-multimail-tbmp-4900-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/multimail-tbmp-4900-22x22-8b.svg")}
+.palm .palm-rom-multimail-tbmp-4000-8x7-1b{--rom-w:8px;--rom-h:7px;--rom-src:url("svg/multimail-tbmp-4000-8x7-1b.svg")}
+.palm .palm-rom-multimail-tbmp-4000-8x7-2b{--rom-w:8px;--rom-h:7px;--rom-src:url("svg/multimail-tbmp-4000-8x7-2b.svg")}
+.palm .palm-rom-multimail-tbmp-4000-8x7-8b{--rom-w:8px;--rom-h:7px;--rom-src:url("svg/multimail-tbmp-4000-8x7-8b.svg")}
+.palm .palm-rom-multimail-tbmp-4000-16x14-1b{--rom-w:16px;--rom-h:14px;--rom-src:url("svg/multimail-tbmp-4000-16x14-1b.svg")}
+.palm .palm-rom-multimail-tbmp-4000-16x14-2b{--rom-w:16px;--rom-h:14px;--rom-src:url("svg/multimail-tbmp-4000-16x14-2b.svg")}
+.palm .palm-rom-multimail-tbmp-4000-16x14-8b{--rom-w:16px;--rom-h:14px;--rom-src:url("svg/multimail-tbmp-4000-16x14-8b.svg")}
+.palm .palm-rom-multimail-tbmp-1100-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-1100-9x9-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1100-9x9-2b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-1100-9x9-2b.svg")}
+.palm .palm-rom-multimail-tbmp-1100-9x9-8b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-1100-9x9-8b.svg")}
+.palm .palm-rom-multimail-tbmp-1100-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-1100-18x18-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1100-18x18-2b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-1100-18x18-2b.svg")}
+.palm .palm-rom-multimail-tbmp-1100-18x18-8b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-1100-18x18-8b.svg")}
+.palm .palm-rom-multimail-tbmp-3300-16x14-1b{--rom-w:16px;--rom-h:14px;--rom-src:url("svg/multimail-tbmp-3300-16x14-1b.svg")}
+.palm .palm-rom-multimail-tbmp-3300-32x28-8b{--rom-w:32px;--rom-h:28px;--rom-src:url("svg/multimail-tbmp-3300-32x28-8b.svg")}
+.palm .palm-rom-multimail-tbmp-2700-7x13-1b{--rom-w:7px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-2700-7x13-1b.svg")}
+.palm .palm-rom-multimail-tbmp-2700-7x13-2b{--rom-w:7px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-2700-7x13-2b.svg")}
+.palm .palm-rom-multimail-tbmp-2700-7x13-8b{--rom-w:7px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-2700-7x13-8b.svg")}
+.palm .palm-rom-multimail-tbmp-2700-14x26-1b{--rom-w:14px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-2700-14x26-1b.svg")}
+.palm .palm-rom-multimail-tbmp-2700-14x26-2b{--rom-w:14px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-2700-14x26-2b.svg")}
+.palm .palm-rom-multimail-tbmp-2700-14x26-8b{--rom-w:14px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-2700-14x26-8b.svg")}
+.palm .palm-rom-multimail-tbmp-1400-5x9-1b{--rom-w:5px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-1400-5x9-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1400-5x9-2b{--rom-w:5px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-1400-5x9-2b.svg")}
+.palm .palm-rom-multimail-tbmp-1400-5x9-8b{--rom-w:5px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-1400-5x9-8b.svg")}
+.palm .palm-rom-multimail-tbmp-1400-10x18-1b{--rom-w:10px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-1400-10x18-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1400-10x18-2b{--rom-w:10px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-1400-10x18-2b.svg")}
+.palm .palm-rom-multimail-tbmp-1400-10x18-8b{--rom-w:10px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-1400-10x18-8b.svg")}
+.palm .palm-rom-multimail-tbmp-1200-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-1200-9x9-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1200-9x9-2b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-1200-9x9-2b.svg")}
+.palm .palm-rom-multimail-tbmp-1200-9x9-8b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-1200-9x9-8b.svg")}
+.palm .palm-rom-multimail-tbmp-1200-18x18-1b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-1200-18x18-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1200-18x18-2b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-1200-18x18-2b.svg")}
+.palm .palm-rom-multimail-tbmp-1200-18x18-8b{--rom-w:18px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-1200-18x18-8b.svg")}
+.palm .palm-rom-multimail-tbmp-6000-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6000-16x13-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6000-32x26-8b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6000-32x26-8b.svg")}
+.palm .palm-rom-multimail-tbmp-3900-8x7-1b{--rom-w:8px;--rom-h:7px;--rom-src:url("svg/multimail-tbmp-3900-8x7-1b.svg")}
+.palm .palm-rom-multimail-tbmp-3900-8x7-2b{--rom-w:8px;--rom-h:7px;--rom-src:url("svg/multimail-tbmp-3900-8x7-2b.svg")}
+.palm .palm-rom-multimail-tbmp-3900-8x7-8b{--rom-w:8px;--rom-h:7px;--rom-src:url("svg/multimail-tbmp-3900-8x7-8b.svg")}
+.palm .palm-rom-multimail-tbmp-3900-16x14-1b{--rom-w:16px;--rom-h:14px;--rom-src:url("svg/multimail-tbmp-3900-16x14-1b.svg")}
+.palm .palm-rom-multimail-tbmp-3900-16x14-2b{--rom-w:16px;--rom-h:14px;--rom-src:url("svg/multimail-tbmp-3900-16x14-2b.svg")}
+.palm .palm-rom-multimail-tbmp-3900-16x14-8b{--rom-w:16px;--rom-h:14px;--rom-src:url("svg/multimail-tbmp-3900-16x14-8b.svg")}
+.palm .palm-rom-multimail-tbmp-5200-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/multimail-tbmp-5200-11x11-1b.svg")}
+.palm .palm-rom-multimail-tbmp-5200-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/multimail-tbmp-5200-22x22-8b.svg")}
+.palm .palm-rom-multimail-tbmp-4800-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/multimail-tbmp-4800-11x11-1b.svg")}
+.palm .palm-rom-multimail-tbmp-4800-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/multimail-tbmp-4800-22x22-8b.svg")}
+.palm .palm-rom-multimail-tbmp-4600-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/multimail-tbmp-4600-11x11-1b.svg")}
+.palm .palm-rom-multimail-tbmp-4600-22x22-8b{--rom-w:22px;--rom-h:22px;--rom-src:url("svg/multimail-tbmp-4600-22x22-8b.svg")}
+.palm .palm-rom-multimail-tbmp-1900-5x10-1b{--rom-w:5px;--rom-h:10px;--rom-src:url("svg/multimail-tbmp-1900-5x10-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1900-10x20-8b{--rom-w:10px;--rom-h:20px;--rom-src:url("svg/multimail-tbmp-1900-10x20-8b.svg")}
+.palm .palm-rom-multimail-tbmp-6200-16x13-1b{--rom-w:16px;--rom-h:13px;--rom-src:url("svg/multimail-tbmp-6200-16x13-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6200-32x26-8b{--rom-w:32px;--rom-h:26px;--rom-src:url("svg/multimail-tbmp-6200-32x26-8b.svg")}
+.palm .palm-rom-multimail-tbmp-2500-7x7-1b{--rom-w:7px;--rom-h:7px;--rom-src:url("svg/multimail-tbmp-2500-7x7-1b.svg")}
+.palm .palm-rom-multimail-tbmp-2500-14x14-8b{--rom-w:14px;--rom-h:14px;--rom-src:url("svg/multimail-tbmp-2500-14x14-8b.svg")}
+.palm .palm-rom-multimail-tbmp-2600-7x7-1b{--rom-w:7px;--rom-h:7px;--rom-src:url("svg/multimail-tbmp-2600-7x7-1b.svg")}
+.palm .palm-rom-multimail-tbmp-2600-14x14-8b{--rom-w:14px;--rom-h:14px;--rom-src:url("svg/multimail-tbmp-2600-14x14-8b.svg")}
+.palm .palm-rom-multimail-tbmp-6600-5x2-1b{--rom-w:5px;--rom-h:2px;--rom-src:url("svg/multimail-tbmp-6600-5x2-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6600-5x2-4b{--rom-w:5px;--rom-h:2px;--rom-src:url("svg/multimail-tbmp-6600-5x2-4b.svg")}
+.palm .palm-rom-multimail-tbmp-6600-10x4-8b{--rom-w:10px;--rom-h:4px;--rom-src:url("svg/multimail-tbmp-6600-10x4-8b.svg")}
+.palm .palm-rom-multimail-tbmp-1019-30x18-1b{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/multimail-tbmp-1019-30x18-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6700-6x2-1b{--rom-w:6px;--rom-h:2px;--rom-src:url("svg/multimail-tbmp-6700-6x2-1b.svg")}
+.palm .palm-rom-multimail-tbmp-6700-12x4-8b{--rom-w:12px;--rom-h:4px;--rom-src:url("svg/multimail-tbmp-6700-12x4-8b.svg")}
+.palm .palm-rom-multimail-tbmp-1011-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-1011-15x9-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1012-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-1012-15x9-1b.svg")}
+.palm .palm-rom-multimail-tbmp-1018-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/multimail-tbmp-1018-15x9-1b.svg")}
+.palm .palm-rom-wap-tbmp-2151-79x42-2b{--rom-w:79px;--rom-h:42px;--rom-src:url("svg/wap-tbmp-2151-79x42-2b.svg")}
+.palm .palm-rom-wap-tbmp-2151-79x42-8b{--rom-w:79px;--rom-h:42px;--rom-src:url("svg/wap-tbmp-2151-79x42-8b.svg")}
+.palm .palm-rom-wap-taib-1000-32x22-1b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/wap-taib-1000-32x22-1b.svg")}
+.palm .palm-rom-wap-taib-1000-32x22-8b{--rom-w:32px;--rom-h:22px;--rom-src:url("svg/wap-taib-1000-32x22-8b.svg")}
+.palm .palm-rom-wap,.palm .palm-rom.palm-icon-wap{--rom-w:64px;--rom-h:44px;--rom-src:url("svg/wap.svg")}
+.palm .palm-rom-wap-tbmp-2150-42x41-2b{--rom-w:42px;--rom-h:41px;--rom-src:url("svg/wap-tbmp-2150-42x41-2b.svg")}
+.palm .palm-rom-wap-tbmp-2150-42x41-8b{--rom-w:42px;--rom-h:41px;--rom-src:url("svg/wap-tbmp-2150-42x41-8b.svg")}
+.palm .palm-rom-wap-taib-1003-37x22-1b{--rom-w:37px;--rom-h:22px;--rom-src:url("svg/wap-taib-1003-37x22-1b.svg")}
+.palm .palm-rom-wap-taib-1003-37x22-2b{--rom-w:37px;--rom-h:22px;--rom-src:url("svg/wap-taib-1003-37x22-2b.svg")}
+.palm .palm-rom-wap-taib-1003-37x22-8b{--rom-w:37px;--rom-h:22px;--rom-src:url("svg/wap-taib-1003-37x22-8b.svg")}
+.palm .palm-rom-wap-taib-1001-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/wap-taib-1001-15x9-1b.svg")}
+.palm .palm-rom-wap-taib-1001-15x9-8b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/wap-taib-1001-15x9-8b.svg")}
+.palm .palm-rom-wap-list,.palm .palm-rom.palm-icon-wap-list,.palm .palm-list .palm-rom.palm-icon-wap{--rom-w:30px;--rom-h:18px;--rom-src:url("svg/wap-list.svg")}
+.palm .palm-rom-wap-taib-1002-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/wap-taib-1002-15x9-1b.svg")}
+.palm .palm-rom-wap-taib-1002-15x9-2b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/wap-taib-1002-15x9-2b.svg")}
+.palm .palm-rom-wap-taib-1002-15x9-8b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/wap-taib-1002-15x9-8b.svg")}
+.palm .palm-rom-wap-tbmp-2010-70x33-1b{--rom-w:70px;--rom-h:33px;--rom-src:url("svg/wap-tbmp-2010-70x33-1b.svg")}
+.palm .palm-rom-wap-tbmp-2016-37x22-1b{--rom-w:37px;--rom-h:22px;--rom-src:url("svg/wap-tbmp-2016-37x22-1b.svg")}
+.palm .palm-rom-wap-tbmp-3102-21x21-1b{--rom-w:21px;--rom-h:21px;--rom-src:url("svg/wap-tbmp-3102-21x21-1b.svg")}
+.palm .palm-rom-wap-tbmp-3100-21x21-1b{--rom-w:21px;--rom-h:21px;--rom-src:url("svg/wap-tbmp-3100-21x21-1b.svg")}
+.palm .palm-rom-wap-tbmp-3000-24x23-1b{--rom-w:24px;--rom-h:23px;--rom-src:url("svg/wap-tbmp-3000-24x23-1b.svg")}
+.palm .palm-rom-wap-tbmp-3101-21x21-1b{--rom-w:21px;--rom-h:21px;--rom-src:url("svg/wap-tbmp-3101-21x21-1b.svg")}
+.palm .palm-rom-wap-tbmp-2045-14x14-2b{--rom-w:14px;--rom-h:14px;--rom-src:url("svg/wap-tbmp-2045-14x14-2b.svg")}
+.palm .palm-rom-wap-tbmp-2044-14x14-2b{--rom-w:14px;--rom-h:14px;--rom-src:url("svg/wap-tbmp-2044-14x14-2b.svg")}
+.palm .palm-rom-wap-tbmp-2024-12x11-2b{--rom-w:12px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2024-12x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2025-12x11-2b{--rom-w:12px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2025-12x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2026-11x11-2b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2026-11x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2027-11x11-2b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2027-11x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2037-11x11-2b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2037-11x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2038-11x11-2b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2038-11x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2028-11x11-2b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2028-11x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2033-11x11-2b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2033-11x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2034-11x11-2b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2034-11x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2029-11x11-2b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2029-11x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2031-11x11-2b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2031-11x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2032-11x11-2b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2032-11x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2035-11x11-2b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2035-11x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2036-11x11-2b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2036-11x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2201-15x15-1b{--rom-w:15px;--rom-h:15px;--rom-src:url("svg/wap-tbmp-2201-15x15-1b.svg")}
+.palm .palm-rom-wap-tbmp-2200-16x16-1b{--rom-w:16px;--rom-h:16px;--rom-src:url("svg/wap-tbmp-2200-16x16-1b.svg")}
+.palm .palm-rom-wap-tbmp-2300-16x16-1b{--rom-w:16px;--rom-h:16px;--rom-src:url("svg/wap-tbmp-2300-16x16-1b.svg")}
+.palm .palm-rom-wap-tbmp-2049-11x8-2b{--rom-w:11px;--rom-h:8px;--rom-src:url("svg/wap-tbmp-2049-11x8-2b.svg")}
+.palm .palm-rom-wap-tbmp-2014-15x15-1b{--rom-w:15px;--rom-h:15px;--rom-src:url("svg/wap-tbmp-2014-15x15-1b.svg")}
+.palm .palm-rom-wap-tbmp-2043-4x11-2b{--rom-w:4px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2043-4x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2030-1x11-2b{--rom-w:1px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2030-1x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2042-4x11-2b{--rom-w:4px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2042-4x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2041-4x11-2b{--rom-w:4px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2041-4x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2040-4x11-2b{--rom-w:4px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2040-4x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-2039-4x11-2b{--rom-w:4px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2039-4x11-2b.svg")}
+.palm .palm-rom-wap-tbmp-1100-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-1100-11x11-1b.svg")}
+.palm .palm-rom-wap-tbmp-2000-10x11-1b{--rom-w:10px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2000-10x11-1b.svg")}
+.palm .palm-rom-wap-tbmp-1101-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-1101-11x11-1b.svg")}
+.palm .palm-rom-wap-tbmp-1102-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-1102-11x11-1b.svg")}
+.palm .palm-rom-wap-tbmp-2001-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2001-11x11-1b.svg")}
+.palm .palm-rom-wap-tbmp-1103-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-1103-11x11-1b.svg")}
+.palm .palm-rom-wap-tbmp-2018-11x11-1b{--rom-w:11px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2018-11x11-1b.svg")}
+.palm .palm-rom-wap-tbmp-2015-9x11-1b{--rom-w:9px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2015-9x11-1b.svg")}
+.palm .palm-rom-wap-tbmp-2021-13x11-1b{--rom-w:13px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2021-13x11-1b.svg")}
+.palm .palm-rom-wap-tbmp-2022-12x11-1b{--rom-w:12px;--rom-h:11px;--rom-src:url("svg/wap-tbmp-2022-12x11-1b.svg")}
+.palm .palm-rom-wap-tbmp-2050-8x9-2b{--rom-w:8px;--rom-h:9px;--rom-src:url("svg/wap-tbmp-2050-8x9-2b.svg")}
+.palm .palm-rom-wap-tbmp-3202-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/wap-tbmp-3202-9x9-1b.svg")}
+.palm .palm-rom-wap-tbmp-3201-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/wap-tbmp-3201-9x9-1b.svg")}
+.palm .palm-rom-wap-tbmp-3200-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/wap-tbmp-3200-9x9-1b.svg")}
+.palm .palm-rom-wap-tbmp-2003-10x10-1b{--rom-w:10px;--rom-h:10px;--rom-src:url("svg/wap-tbmp-2003-10x10-1b.svg")}
+.palm .palm-rom-wap-tbmp-2004-13x10-1b{--rom-w:13px;--rom-h:10px;--rom-src:url("svg/wap-tbmp-2004-13x10-1b.svg")}
+.palm .palm-rom-wap-tbmp-2005-10x10-1b{--rom-w:10px;--rom-h:10px;--rom-src:url("svg/wap-tbmp-2005-10x10-1b.svg")}
+.palm .palm-rom-wap-tbmp-2007-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/wap-tbmp-2007-9x9-1b.svg")}
+.palm .palm-rom-wap-tbmp-2006-9x9-1b{--rom-w:9px;--rom-h:9px;--rom-src:url("svg/wap-tbmp-2006-9x9-1b.svg")}
+.palm .palm-rom-wap-tbmp-2009-10x9-1b{--rom-w:10px;--rom-h:9px;--rom-src:url("svg/wap-tbmp-2009-10x9-1b.svg")}
+.palm .palm-rom-wap-tbmp-2008-10x9-1b{--rom-w:10px;--rom-h:9px;--rom-src:url("svg/wap-tbmp-2008-10x9-1b.svg")}
+.palm .palm-rom-wap-tbmp-2017-15x9-1b{--rom-w:15px;--rom-h:9px;--rom-src:url("svg/wap-tbmp-2017-15x9-1b.svg")}

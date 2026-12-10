@@ -1,62 +1,47 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:#f7f6ee;color:#21281e;scroll-padding:1.5rem}
-body{width:min(1120px,92%);margin:auto;font:1.0625rem/1.55 system-ui,sans-serif}
-a{color:inherit;text-underline-offset:.2em}
-.mast,.mast nav,.brand,.intro,.bar,.status,.end-links,.index{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.mast{padding:1.1rem 0;border-bottom:1px solid #a1a595}
-.mast nav,.end,.status,.index{font-size:.92rem}
-.mast nav{gap:1.7rem}
-.mast a,.index a{text-decoration:none}
-.mast a:hover,.index a:hover{text-decoration:underline}
-.brand{font:700 1.65rem/1 "palmOS.css Grid",monospace;gap:.5rem}
-.intro{padding:2.4rem 0 2rem;flex-wrap:nowrap}
-.intro img{transform:rotate(10deg);margin-right:5%}
-h1,.chapter>h2,.bar h2{font:700 clamp(2.15rem,5.4vw,4.5rem)/1.15 "palmOS.css Grid",monospace;margin:0}
-.intro p{max-width:35em;font-size:clamp(1rem,2vw,1.28rem);line-height:1.4;margin:.7rem 0 0}
-.bar{margin-bottom:.7rem}
-.bar h2{font-size:1.5rem}
+html{scroll-padding:1.25rem;background:#fafaf7;color:#222321}
+body{margin:0 auto;width:min(1120px,94%);display:grid;grid-template-columns:215px minmax(0,1fr);gap:0 clamp(2rem,5vw,5rem);font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main,.end{grid-column:2;min-width:0}
+main{padding-top:2rem}
+a{color:#300098;text-underline-offset:.16em}
+.contents{grid-row:1/3;position:sticky;top:0;align-self:start;max-height:100dvh;overflow:auto;border-right:1px solid #c5c7c0;padding:1.5rem .9rem 1.5rem 0;font-size:.89rem}
+.contents a{display:block;text-decoration:none;color:inherit;padding:.16rem 0}
+.contents a:hover,.contents a:focus-visible{text-decoration:underline;color:#300098}
+.contents .brand{display:flex;align-items:center;gap:.5rem;font:700 1.4rem "palmOS.css Grid",monospace;margin-bottom:.85rem}
+.contents details>a{font-weight:600}
+.contents summary{display:none}
+.index{border-left:1px solid #bfc1bc;margin:.1em 0 .3em .4em;padding-left:.8rem}
+h1,main h2,.example>h3{font:700 2rem/1.15 "palmOS.css Grid",monospace;margin:0}
+h1{font-size:clamp(2.5rem,6vw,4rem);color:#300098}
+main h2{margin-top:1.4rem}
+main p{margin:.6rem 0 1rem}
+main>section+section,.example:not(#launcher),#credits{border-top:1px solid #c5c7c0;margin-top:1.5rem;padding-top:1.3rem}
+main>section+section>h2,.bar h2{margin-top:0}
+.example>h3{font-size:1.5rem}
+.example>p,#status,.end{font-size:.9rem}
+.example>p{margin:0;color:#50524c}
+.specimen,.screen{padding:1rem;border:1px solid #272922;border-radius:4px;margin-top:.75rem}
+#launcher .specimen{padding:.45rem;max-width:30rem}
+#launcher .palm-launcher{gap:0;padding:0}
+#launcher .palm-launcher a{padding:.35rem 0;gap:0}
+#launcher .palm-launcher img{max-width:100%;object-fit:contain}
+#launcher .palm-launcher a:focus-visible{outline-offset:0}
+summary{cursor:pointer}
+.example>details>summary,.recipe summary,#credits>summary,#type>details>summary{padding:.5rem 0;font-size:.93rem}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:.86rem/1.5 ui-monospace,monospace;padding:1rem}
+.source{border:1px solid #d3d4cc;background:#efefe9;display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:space-between}
+.source pre{min-width:0}
+.bar,.end-links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem}
 #themes{display:flex;border:1px solid;border-radius:7px;overflow:hidden}
 #themes button,.copy{font:600 .88rem system-ui;color:inherit;background:none;cursor:pointer;padding:.55rem .85rem;border:none}
 #themes button+button{border-left:1px solid}
 #themes [aria-pressed=true],.copy{background:#21281e;color:#f7f6ee}
 #themes button:focus-visible{outline:2px dotted;outline-offset:-4px}
-.screen{padding:1.1rem;border:2px solid #20271d;border-radius:17px;box-shadow:0 4px #20271d,inset 0 0 0 4px #20271d12}
-.desk{display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:1rem}
-.desk aside{border-right:1px solid var(--palm-rule);padding-right:1rem}
-.desk .palm-launcher{grid-template-columns:repeat(2,1fr)}
-.desk .palm-launcher .palm-icon{width:2.5rem;height:2.5rem}
 #records,#note{margin-top:.45rem;height:15rem;flex:1 1 15rem}
 #empty{margin:.8em 0}
 #editor .palm-tools{gap:0}
 #editor .palm-tools button{padding:0 .3em;border:none;border-radius:0;min-width:2rem}
-.status{padding:1rem .15rem 0;gap:.5rem}
-.status a{font-weight:bold}
-.chapter{border-top:1px solid #a1a595;margin-top:3rem;padding:2.25rem 0}
-.chapter>h2{font-size:2.25rem}
-.chapter>p{max-width:68ch}
-pre{margin:0;padding:1.1em;white-space:pre-wrap;overflow-wrap:anywhere;font: .9rem/1.55 monospace}
-.source{border:1px solid #a1a595;background:#edede3;position:relative}
-.copy{display:block;margin-left:auto}
-.index{justify-content:flex-start;margin:1.5rem 0;gap:.45rem 1.2rem}
-.index a{text-decoration:underline}
-.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
-.example>h3{margin:0 0 .5rem;font-size:1.1rem}
-.specimen{padding:1rem;border:1px solid;border-radius:7px}
-.example>details>summary{cursor:pointer;padding:.6rem 0;font-size:.94rem}
-.example>p{font-size:.94rem}
-.end{padding:0 0 2rem}
-@media(max-width:65rem){.desk{display:block}.desk aside{display:none}}
-@media(max-width:45rem){
- .mast{gap:.5rem}.mast nav{gap:.8rem;font-size:.85rem}
- .brand{font-size:1.25rem}.intro{padding:1.7rem 0}.intro img{display:none}
- h1{font-size:clamp(1.5rem,7vw,3rem)}
- .bar{gap:.5rem}.bar h2{font-size:1.25rem}#themes button{font-size:.79rem;padding:.55rem .5rem;min-height:44px}
- .screen{padding:.65rem;border-radius:12px}.examples{grid-template-columns:1fr}
- .status{font-size:.8rem}.chapter{margin-top:2rem;padding:1.5rem 0}.chapter>h2{font-size:1.65rem}
- #editor .palm-tools button{min-width:44px}
- #editor .palm-titlebar{row-gap:.3rem}
-}
 /* Keep all six sample rows visible when touch targets grow. */
 @media (pointer:coarse),(max-width:44rem) {
   #records{flex-basis:calc(6 * var(--palm-hit));height:calc(6 * var(--palm-hit));max-height:max(55dvh,calc(6 * var(--palm-hit)))}
@@ -66,8 +51,6 @@ pre{margin:0;padding:1.1em;white-space:pre-wrap;overflow-wrap:anywhere;font: .9r
 .font-switch select { color:inherit; background:transparent; border:1px solid; border-radius:6px; padding:.5rem; font:inherit }
 @media (max-width:45rem){.font-switch select{min-height:44px;font-size:1rem}}
 
-.version{display:inline-block;font:700 .94rem/1.2 "palmOS.css Grid",monospace;margin-bottom:.9rem;text-decoration:none;border:1px solid;border-radius:5px;padding:.23em .45em}
-.version:hover{text-decoration:underline}
 .lab{display:grid;grid-template-columns:minmax(15rem,1fr) minmax(0,2fr);gap:1.5rem;align-items:start}
 .lab:has(form[hidden]){grid-template-columns:1fr}
 #tune{display:grid;gap:.7rem;font-size:.9rem;font-weight:600}
@@ -87,40 +70,39 @@ pre{margin:0;padding:1.1em;white-space:pre-wrap;overflow-wrap:anywhere;font: .9r
  #tune select{width:100%;min-width:0;font-size:1rem}
  #scale>div{grid-template-columns:minmax(0,1fr) auto}
  #scale code{grid-row:2;grid-column:1/-1}
- .mast nav{flex-wrap:wrap}
- .mast nav a:nth-child(3){display:none}
 }
-@media(max-width:25rem){.mast nav{width:100%}}
-
-/* A narrow column must accommodate long attribute names and native selects. */
-body{overflow-wrap:anywhere}
-.mast>*,.intro>*,.bar>*,.end>*,.lab>*,#tune>*,.examples>*,.status>*,#scale>div>*{min-inline-size:0}
-#themes,.font-switch,#tune select{max-inline-size:100%}
-#themes button{min-inline-size:0;overflow-wrap:anywhere}
-@media(max-width:25rem){
- .lab{grid-template-columns:minmax(0,1fr)}
- #tune{grid-template-columns:minmax(0,1fr)}
- .examples{grid-template-columns:minmax(0,1fr)}
-}
-
-.send{display:flex;align-items:center;gap:1.6rem;padding:clamp(1rem,3vw,2rem);border:2px solid #20271d;border-radius:16px;box-shadow:0 4px #20271d}
-.send-main{flex:1}
-.send h2,.send h3{margin-bottom:.5rem}
-.send .palm-actions{padding:.95rem 0 0;gap:.7rem 1rem}
-.send :is(a,button){min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
-.send-download{background:var(--palm-accent);color:var(--palm-paper);padding:.4em .8em;border-radius:.6em;text-decoration:none}
-.send-download:hover{text-decoration:underline}
-.send-share{border-inline-start:1px dotted;padding-inline-start:1.6rem;flex:0 0 17rem}
-.send-share .palm-actions{padding:.65rem 0}
-.send-share input{width:100%;margin-bottom:.6rem}
+.end{padding:1rem 0 2rem}
+.send{display:flex;gap:1rem;flex-wrap:wrap;padding:1rem;border:1px solid #20271d;border-radius:4px;align-items:center}
+.send-main{flex:1 1 18rem}
+.send-share{flex:1 1 14rem}
+.send-share input{width:100%}
+.send .palm-actions{gap:1rem}
 .end-links{margin-top:1.8rem;gap:.5rem 1rem}
 .end-links p{margin:0}
 .end-links nav{display:flex;flex-wrap:wrap;gap:0 1.2rem}
 .end-links a{display:inline-flex;align-items:center;min-height:44px}
 .end small{display:block;margin-top:.35rem}
-@media(max-width:65rem){.send img{display:none}}
-@media(max-width:49rem){
- .send{align-items:stretch;flex-direction:column;gap:1rem}
- .send-share{flex:auto;padding:1rem 0 0;border:0;border-top:1px dotted}
- .send-main .palm-actions{gap:.25rem 1rem}
+
+#themes,.font-switch,#tune select{max-width:100%}
+#themes button,.lab>*,#tune>*,.bar>*,.send>*{min-width:0}
+@media(max-width:60rem){
+ body{display:block;width:min(92%,50rem)}
+ main{padding-top:1rem}
+ .contents{position:static;border:0;border-bottom:1px solid #c5c7c0;padding:.75rem 0;max-height:none}
+ .contents .brand{display:none}
+ .contents summary{display:list-item;font-weight:bold}
+ .contents a{padding:.35rem 0}
+ .index{columns:2}
 }
+@media(max-width:45rem){
+ .bar{gap:.5rem}#themes button{font-size:.8rem;padding:.5rem;min-height:44px}
+ .specimen,.screen{padding:.6rem}
+ #editor .palm-tools button{min-width:44px}
+ #editor .palm-titlebar{row-gap:.3rem}
+ .font-switch{margin:0}
+ .source{display:block}.copy{display:block;margin-left:auto}
+ .source pre{padding:.7rem}
+ .lab{grid-template-columns:minmax(0,1fr)}
+ main h2{font-size:1.65rem}
+}
+@media(max-width:25rem){#tune{grid-template-columns:minmax(0,1fr)}}

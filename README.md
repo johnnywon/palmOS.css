@@ -2,7 +2,7 @@
 
 A typography-integrated Palm OS design system for ordinary HTML. Try [Memo Pad and the component gallery](https://johnnywon.github.io/palmOS.css/).
 
-![Classic LCD theme with a launcher, memo list and editor](docs/preview.png)
+![Tungsten W launcher and Memo Pad](docs/preview.png)
 
 [Download palmOS.css](https://johnnywon.github.io/palmOS.css/palmOS.css) or [the minified stylesheet](https://johnnywon.github.io/palmOS.css/palmOS.min.css). Save it next to your page.
 
@@ -20,7 +20,7 @@ The demo uses JavaScript for editing, navigation and local storage. Saved memos 
 
 ## Tungsten W controls in v1.7
 
-[Try the pickers and controls](https://johnnywon.github.io/palmOS.css/?theme=tungsten#pickers). The examples follow screens observed while running the English Tungsten W ROM. See the [design notes](https://johnnywon.github.io/palmOS.css/references.html) for the source of each pattern and the web adaptations.
+[Try the pickers and controls](https://johnnywon.github.io/palmOS.css/?theme=tungsten#pickers). The examples follow screens observed while running the English Tungsten W ROM. See the [design notes](https://johnnywon.github.io/palmOS.css/#credits) for the source of each pattern and the web adaptations.
 
 - Use `.palm-picker` on a dialog with `.palm-months`, `.palm-days` or `.palm-clock`. The Preferences example shows date and time selection.
 - Use `.palm-tabs` for segmented views, `.palm-tree` for nested categories and `.palm-scroll` for scrollable content. Checkboxes, radio buttons, ranges and progress bars use native HTML.
@@ -74,4 +74,4 @@ Run `npx playwright install chromium firefox webkit` and `npm test`. Browser scr
 
 ## Credits
 
-Inspired by [98.css](https://jdan.github.io/98.css/) and the [Palm OS User Interface Guidelines](https://cs.uml.edu/~fredm/courses/91.308-spr05/files/palmdocs/uiguidelines.pdf). See [design notes and font credits](https://johnnywon.github.io/palmOS.css/references.html). Original code and artwork are MIT licensed. [palmOS.css Grid](type/) is licensed under the [SIL OFL 1.1](type/OFL.txt). Independent project, unaffiliated with Palm.
+Inspired by [98.css](https://jdan.github.io/98.css/) and the [Palm OS User Interface Guidelines](https://cs.uml.edu/~fredm/courses/91.308-spr05/files/palmdocs/uiguidelines.pdf). See [design notes and font credits](https://johnnywon.github.io/palmOS.css/#credits). Original code is MIT licensed. The [artwork notice](icons/NOTICE.txt) covers the launcher artwork. [palmOS.css Grid](type/) is licensed under the [SIL OFL 1.1](type/OFL.txt). Independent project, unaffiliated with Palm.
