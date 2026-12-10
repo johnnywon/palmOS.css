@@ -248,7 +248,7 @@ function applyType(){
   for(const device of document.querySelectorAll('.devices .specimen'))configure(device,null,null,{font})
   $('setupLabel').textContent=['theme','font'].map(name=>fields[name].selectedOptions[0].textContent).join(' · ')
   $('manualLink').hidden=true
-  $('copyStatus').textContent='Your memos stay private.'
+  $('copyStatus').textContent='Links exclude memos.'
   configure($('demo'),null,null,settings)
   configure($('scale'),null,null,settings)
   configure($('typePreview'),recipe,originalRecipe,settings)

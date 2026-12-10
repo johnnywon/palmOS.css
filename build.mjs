@@ -90,13 +90,13 @@ const examples=[
   <p data-palm-optical="small"><strong>Small</strong> · The ferry leaves at 8:15. Meet by the clock on the lower deck.</p>
   <p data-palm-optical="text"><strong>Text</strong> · The ferry leaves at 8:15. Meet by the clock on the lower deck.</p>
   <p data-palm-optical="display"><strong>Display</strong> · The ferry leaves at 8:15. Meet by the clock on the lower deck.</p>
-</article>`,'All three lines use the same font size. Smooth adjusts stroke weight and spacing for each optical size.'],
-['calculator','Calculator display',`<output class="palm-digits" aria-label="Total">8,192.75</output>`,'The seven-segment font uses equal-width digits so the readout stays aligned when values change.'],
+</article>`,'Smooth changes stroke weight and spacing at a fixed font size.'],
+['calculator','Calculator display',`<output class="palm-digits" aria-label="Total">8,192.75</output>`,'Seven-segment digits have a fixed width.'],
 ['symbols','Organizer symbols',`<p class="palm-symbols" aria-label="Organizer symbol samples">
   ☐ ☑ ☒ ✓ ✕ ✎ ⌂ ⌕ ⌫ ↵ ⇧ ⇩ ⇥ ↔<br>
   ◉ ○ ● ■ ★ ☆ ◆ ◇ ☰ ⋮ ⓘ ⚠ ⌚ ↻<br>
   √ ∞ ≠ ≤ ≥ ← → ↑ ↓ ◀ ▶ ▼ ▲
-</p>`,'These are Unicode characters. Use native controls for interaction and give icon-only buttons an accessible name.'],
+</p>`,'Give icon-only buttons an accessible name.'],
 ['organizer','List and detail',organizer,'At 44rem the panes sit side by side. Set data-view on palm-panes to list or editor to show one pane at narrower widths.'],
 ['todo','To Do List',`<div data-tasks>
   <header class="palm-titlebar"><h3>To Do</h3>
@@ -146,7 +146,7 @@ const examples=[
 <dialog id="about" aria-labelledby="about-title">
   <header id="about-title">About</header>
   <form method="dialog"><p>palmOS.css 1.8</p><button>OK</button></form>
-</dialog>`,'Modern browsers support commandfor. For older browsers, call showModal() on the dialog and restore focus to its trigger on close.'],
+</dialog>`,'For browsers without commandfor, use showModal() and restore focus on close.'],
 ['ledger','Expense report',`<header class="palm-titlebar"><h3>Expenses</h3></header>
 <table aria-label="Travel expenses">
   <thead><tr><th scope="col">Item</th><th scope="col" class="palm-number">USD</th></tr></thead>

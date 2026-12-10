@@ -1,7 +1,7 @@
 {
   "name": "palmos.css",
   "version": "1.8.0",
-  "description": "A design system for faithfully recreating PalmOS for modern devices.",
+  "description": "Palm OS components, themes, and fonts in CSS. No runtime dependencies.",
   "license": "MIT",
   "repository": {
     "type": "git",

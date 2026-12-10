@@ -66,7 +66,7 @@ async function run(engine){
   assert(await p.locator('#classicDevice .palm-app-icon').evaluateAll(icons=>icons.length===18&&icons.every(icon=>
     getComputedStyle(icon).maskImage.includes('-mono.svg') && getComputedStyle(icon.firstChild).visibility==='hidden')))
   assert(await p.locator('#classicDevice img').evaluateAll(images=>images.every(img=>img.naturalWidth===64&&img.naturalHeight===44)))
-  assert.equal(await p.textContent('#intro p'),'A design system for faithfully recreating PalmOS for modern devices.')
+  assert.equal(await p.textContent('#intro p'),'Palm OS components, themes, and fonts in CSS. No runtime dependencies.')
   assert.equal(await p.locator('.tree a[aria-current=location]').getAttribute('href'),'#intro')
   assert.equal(await p.locator('.tree li li a').count(),24)
   assert.equal(await p.locator('select:not([hidden])').count(),0)

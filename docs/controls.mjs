@@ -23,7 +23,7 @@ ${dialog('set-time','Set Time',`<div class="palm-clock">
       <div>${arrow('Increase','▲')}<br>${arrow('Decrease','▼')}</div>
       <div class="palm-segments"><label><input type="radio" name="period" value="am">AM</label><label><input type="radio" name="period" value="pm" checked>PM</label></div>
     </div>`,'<button value="save">OK</button><button>Cancel</button>')}`,
-'Choose a day to commit it. In Set Time, select a digit and use the arrows. Changes stay in this example.'],
+'Set Time edits one digit at a time.'],
 ['repeat','Change Repeat',`<div class="palm-tabs" role="tablist" aria-label="Repeat">
   ${tabs.map(t=>'<button id="repeat-'+t+'" role="tab" aria-controls="schedule" aria-selected="'+(t==='Week')+'" tabindex="'+(t==='Week'?0:-1)+'">'+t+'</button>').join('\n  ')}
 </div>
@@ -39,21 +39,21 @@ ${dialog('set-time','Set Time',`<div class="palm-clock">
 <label for="brightness">Brightness</label>
 <input type="range" id="brightness" value="70">
 <label for="contrast">Contrast</label>
-<input type="range" id="contrast" value="40">`,'Native inputs. The sliders illustrate display settings and leave your screen unchanged.'],
+<input type="range" id="contrast" value="40">`,'Native range inputs.'],
 ['connection','HotSync progress',`<div data-sync>
   <header class="palm-titlebar"><h3>HotSync</h3></header>
   <p role="status">Ready to sync using Cradle/Cable.</p>
   <div class="palm-steps" aria-hidden="true"><span>⇧</span><span>⇄</span><span>⇩</span></div>
   <progress aria-label="Sync progress" max="3" value="0"></progress>
   <div class="palm-actions"><button>HotSync</button></div>
-</div>`,'A local simulation with three connection stages. No data leaves the page.'],
+</div>`,'Simulated locally.'],
 ['categories','Expandable categories',`<div class="palm-tree">
   <details open><summary>Personal</summary>
     <details><summary>Errands</summary><p>Pick up film</p><p>Return books</p></details>
     <details><summary>Travel</summary><p>Train tickets</p></details>
   </details>
   <details><summary>Business</summary><p>Studio visit</p></details>
-</div>`,'A web extension of Palm categories using nested details and summary.'],
+</div>`,'Nested details and summary elements.'],
 ['scrolling','Memo scrollbar',`<header class="palm-titlebar"><h3>Memo</h3><span>Personal</span></header>
 <div class="palm-scroll">
   <div tabindex="0" role="region" aria-label="Packing list">
@@ -61,7 +61,7 @@ ${dialog('set-time','Set Time',`<div class="palm-clock">
     ${'Camera|Film|Tripod|Field guide|Notebook|Pencils|Binoculars|Map|Compass|Water bottle|Rain jacket|Lunch|Sunglasses|Hat|Sunscreen|Train tickets|House keys'.split('|').map(t=>'<p>'+t+'</p>').join('\n    ')}
   </div>
   <div class="palm-rail" hidden>${arrow('Scroll up','▲')}<div class="palm-track"><span></span></div>${arrow('Scroll down','▼')}</div>
-</div>`,'Scroll with touch, a wheel, the keyboard or the arrows. The native scrollbar remains available without the demo script.'],
+</div>`,'Falls back to native scrolling without JavaScript.'],
 ['messages','Alerts &amp; Tips',`<div class="palm-actions">
   <button data-open="category-alert">Warning</button>
   <button data-open="discard-alert">Confirm</button>
@@ -79,7 +79,7 @@ ${dialog('alarm-panel','<span>12:45 pm</span> Reminder','<div class="palm-alert"
   <p>12:45 pm · Studio visit</p>
   <p><strong>12:50 pm · Library</strong></p>
   <p>1:50 pm · End</p>
-</div>`,'Preview a reminder. Snooze runs for five seconds in this demo.'],
+</div>`,'Demo snooze interval is five seconds.'],
 ['no-results','Empty search',`<header class="palm-titlebar"><h3>Find</h3></header>
 <div class="palm-empty">
   <strong>No matches for “lagoon”</strong>
