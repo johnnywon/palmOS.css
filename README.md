@@ -1,10 +1,12 @@
 # palmOS.css
 
-Palm OS components, themes, and fonts in CSS. No runtime dependencies.
+Palm OS components for the web. The CSS includes embedded fonts and three themes — Classic LCD, Paper, and Tungsten.
 
-[Docs](https://johnnywon.github.io/palmOS.css/) · [iPhone Duo demo](https://johnnywon.github.io/palmOS.css/duo/) · [npm](https://www.npmjs.com/package/palmos.css) · [Minified CSS](https://johnnywon.github.io/palmOS.css/palmOS.min.css)
+| [Docs](https://johnnywon.github.io/palmOS.css/) | [iPhone Duo demo](https://johnnywon.github.io/palmOS.css/duo/) |
+| --- | --- |
+| [![Classic LCD and Tungsten launchers](docs/preview.png)](https://johnnywon.github.io/palmOS.css/) | [![Tungsten launcher across both screens of the unfolded iPhone Duo](duo/preview.png)](https://johnnywon.github.io/palmOS.css/duo/) |
 
-[![Classic LCD and Tungsten launchers](docs/preview.png)](https://johnnywon.github.io/palmOS.css/)
+[npm](https://www.npmjs.com/package/palmos.css) · [Minified CSS](https://johnnywon.github.io/palmOS.css/palmOS.min.css)
 
 ## Install
 
