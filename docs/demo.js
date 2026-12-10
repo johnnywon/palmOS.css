@@ -279,17 +279,38 @@ revealCredits()
 
 // Use ordinary anchor links so the tree works with keyboard navigation and deep links.
 const treeLinks=[...contents.querySelectorAll('.tree a')]
-function markSection(){
-  const active=treeLinks.find(link=>link.hash===(location.hash||'#intro'))
+const sections=treeLinks.map(link=>$(link.hash.slice(1)))
+function markSection(active=treeLinks.find(link=>link.hash===(location.hash||'#intro'))){
   for(const link of treeLinks){
     if(link===active)link.setAttribute('aria-current','location')
     else link.removeAttribute('aria-current')
   }
+  $('position').textContent=active?(treeLinks.indexOf(active)+1)+' of '+treeLinks.length:''
   if(active && !compactNav.matches){
-    const pane=contents.parentElement
+    const pane=contents.querySelector('.tree')
+    const bounds=pane.getBoundingClientRect()
     const box=active.getBoundingClientRect()
-    if(box.top<8 || box.bottom>innerHeight-8)pane.scrollTop+=box.top-pane.clientHeight/2
+    if(box.top<bounds.top || box.bottom>bounds.bottom)pane.scrollTop+=box.top-bounds.top-pane.clientHeight/2
   }
 }
-window.addEventListener('hashchange',markSection)
+window.addEventListener('hashchange',()=>markSection())
+// Keep the index in step with reading without adding history entries.
+let pendingIndex=false
+window.addEventListener('scroll',()=>{
+  if(pendingIndex)return
+  pendingIndex=true
+  requestAnimationFrame(()=>{
+    pendingIndex=false
+    const line=Math.min(100,innerHeight*.15)
+    let index=0,top=-Infinity
+    for(const [i,section] of sections.entries()){
+      const y=section.getBoundingClientRect().top
+      if(y<=line && (y>top || (y===top && treeLinks[i].hash===location.hash))){
+        index=i;top=y
+      }
+    }
+    if(scrollY+innerHeight>=document.documentElement.scrollHeight-1)index=treeLinks.length-1
+    if(!treeLinks[index].hasAttribute('aria-current'))markSection(treeLinks[index])
+  })
+},{passive:true})
 markSection()

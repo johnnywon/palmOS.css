@@ -162,7 +162,7 @@ const specimens=items=>items.map(([id,title,markup,note])=>{
   return `<section class="example" id="${id}"><h3>${title}</h3><div class="palm specimen"${attrs}>${markup}</div><details><summary>View HTML</summary>${source(wrap(markup,attrs))}</details>${note?'<p>'+note+'</p>':''}</section>`
 }).join('')
 const parts={
-npmInstall:source('npm install github:johnnywon/palmOS.css#v1.8.0'),
+npmInstall:source('npm install palmos.css'),
 npmImport:source('import "palmos.css/dist/palmOS.css"'),
 cdn:source('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/johnnywon/palmOS.css@v1.8.0/dist/palmOS.min.css">'),
 menus,pad,launcher,launcherCode:source(wrap(launcher.replaceAll('src="','src="https://johnnywon.github.io/palmOS.css/').replaceAll('url(','url(https://johnnywon.github.io/palmOS.css/'))),organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),

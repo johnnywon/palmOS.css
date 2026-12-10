@@ -73,6 +73,10 @@ async function run(engine){
   await checkOrganizer(p,width,engine===chromium)
   if(width===1440)await checkMemoHistory(p)
   if(width===1440){
+    await click('[aria-label="Scroll contents down"]')
+    await p.waitForFunction(()=>document.querySelector('.tree').scrollTop>0)
+    await click('[aria-label="Scroll contents up"]')
+    await p.waitForFunction(()=>document.querySelector('.tree').scrollTop===0)
     await click('.tree a[href="#pickers"]')
     await p.waitForSelector('.tree a[aria-current=location][href="#pickers"]')
     assert(await p.locator('#pickers').evaluate(el=>el.getBoundingClientRect().top<60))
