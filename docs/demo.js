@@ -204,7 +204,7 @@ if(typeof navigator.share==='function'){
   $('shareSetup').hidden=false
   $('shareSetup').onclick=async()=>{
     const url=setupLink()
-    try{await navigator.share({title:'palmOS.css',text:'Try my Palm OS setup in your browser.',url})}
+    try{await navigator.share({title:'palmOS.css',text:'Try my PalmOS setup in your browser.',url})}
     catch(error){if(error.name!=='AbortError')manualCopy(url)}
   }
 }
@@ -262,3 +262,20 @@ contents.addEventListener('click',event=>{
 function revealCredits(){if(location.hash==='#credits')$('credits').open=true}
 window.addEventListener('hashchange',revealCredits)
 revealCredits()
+
+// Use ordinary anchor links so the tree works with keyboard navigation and deep links.
+const treeLinks=[...contents.querySelectorAll('.tree a')]
+function markSection(){
+  const active=treeLinks.find(link=>link.hash===(location.hash||'#intro'))
+  for(const link of treeLinks){
+    if(link===active)link.setAttribute('aria-current','location')
+    else link.removeAttribute('aria-current')
+  }
+  if(active && !compactNav.matches){
+    const pane=contents.parentElement
+    const box=active.getBoundingClientRect()
+    if(box.top<8 || box.bottom>innerHeight-8)pane.scrollTop+=box.top-pane.clientHeight/2
+  }
+}
+window.addEventListener('hashchange',markSection)
+markSection()

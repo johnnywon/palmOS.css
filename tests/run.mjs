@@ -62,7 +62,17 @@ async function run(engine){
   assert.deepEqual(await loadedWeights(p),['400:loaded','700:loaded'])
   assert.equal(await p.locator('#launcher img').count(),6)
   assert(await p.locator('#launcher img').evaluateAll(images=>images.every(img=>img.naturalWidth===64&&img.naturalHeight===44)))
+  assert.equal(await p.textContent('#intro p'),'A design system for faithfully recreating PalmOS for modern devices.')
+  assert.equal(await p.locator('.tree a[aria-current=location]').getAttribute('href'),'#intro')
+  assert.equal(await p.locator('.tree li li a').count(),24)
   await shot('list')
+  if(width===1440){
+    await click('.tree a[href="#pickers"]')
+    await p.waitForSelector('.tree a[aria-current=location][href="#pickers"]')
+    assert(await p.locator('#pickers').evaluate(el=>el.getBoundingClientRect().top<60))
+    await click('.tree a[href="#intro"]')
+    await p.waitForSelector('.tree a[aria-current=location][href="#intro"]')
+  }
   if(width===320){
     await click('.contents summary')
     await click('.contents a[href="#launcher"]')

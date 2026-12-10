@@ -1,26 +1,36 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-padding:1.25rem;background:#fafaf7;color:#222321}
-body{margin:0 auto;width:min(1120px,94%);display:grid;grid-template-columns:215px minmax(0,1fr);gap:0 clamp(2rem,5vw,5rem);font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
-main,.end{grid-column:2;min-width:0}
-main{padding-top:2rem}
-a{color:#300098;text-underline-offset:.16em}
-.contents{grid-row:1/3;position:sticky;top:0;align-self:start;max-height:100dvh;overflow:auto;border-right:1px solid #c5c7c0;padding:1.5rem .9rem 1.5rem 0;font-size:.89rem}
-.contents a{display:block;text-decoration:none;color:inherit;padding:.16rem 0}
-.contents a:hover,.contents a:focus-visible{text-decoration:underline;color:#300098}
-.contents .brand{display:flex;align-items:center;gap:.5rem;font:700 1.4rem "palmOS.css Grid",monospace;margin-bottom:.85rem}
-.contents details>a{font-weight:600}
+html{scroll-padding:1rem;background:#c0c0c0;color:#202020}
+body{margin:8px;display:grid;grid-template-columns:14rem minmax(0,52rem);column-gap:2rem;font:14px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+main,.end{grid-column:2;min-width:0;margin-right:1rem}
+main{padding-top:.35rem}
+a{color:#0000ac;text-underline-offset:.12em}
+.contents,.source{background:white;border:1px solid;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #121212,inset -1px -1px #dfdfdf}
+.contents{grid-row:1/3;position:sticky;top:8px;align-self:start;height:calc(100dvh - 16px);overflow:auto;padding:.4rem .3rem;font:16px/1.25 "palmOS.css Grid",Arial,sans-serif;color:#111}
 .contents summary{display:none}
-.index{border-left:1px solid #bfc1bc;margin:.1em 0 .3em .4em;padding-left:.8rem}
-h1,main h2,.example>h3{font:700 2rem/1.15 "palmOS.css Grid",monospace;margin:0}
-h1{font-size:clamp(2.5rem,6vw,4rem);color:#300098}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:.85rem}
+.tree ul>li{position:relative;padding-left:1rem}
+.tree ul>li::before,.tree ul>li::after{content:"";position:absolute;left:0;pointer-events:none}
+.tree ul>li::before{top:0;bottom:0;border-left:1px dotted #555}
+.tree ul>li:last-child::before{height:.625em}
+.tree ul>li::after{top:.625em;width:.95rem;border-top:1px dotted #555}
+.tree a{display:inline-block;vertical-align:top;color:inherit;padding:0 .18rem;text-decoration:none}
+.tree a:hover{text-decoration:underline}
+.tree a[aria-current],.tree a:focus-visible{background:#300098;color:white}
+.tree a:focus-visible{outline:1px dotted white;outline-offset:-2px}
+h1,main h2,.example>h3{font:700 2.5rem/1.15 "palmOS.css Grid",monospace;margin:0}
+h1{font-size:clamp(3rem,7vw,5rem);letter-spacing:-.025em}
+h1::after{content:"";display:block;width:min(100%,25rem);height:2px;margin:1rem 0 .7rem;background:linear-gradient(to right,#bd4141,#da962f,#d4c446,#469c50,#317bc2,#66339d)}
+#intro{margin-bottom:3.25rem}
+#intro p{font-size:1rem}
 main h2{margin-top:1.4rem}
 main p{margin:.6rem 0 1rem}
-main>section+section,.example:not(#launcher),#credits{border-top:1px solid #c5c7c0;margin-top:1.5rem;padding-top:1.3rem}
+main>section+section,.example:not(#launcher),#credits{margin-top:2.4rem;padding-top:.1rem}
 main>section+section>h2,.bar h2{margin-top:0}
 .example>h3{font-size:1.5rem}
 .example>p,#status,.end{font-size:.9rem}
-.example>p{margin:0;color:#50524c}
+.example>p{margin:0;color:#292929}
 .specimen,.screen{padding:1rem;border:1px solid #272922;border-radius:4px;margin-top:.75rem}
 #launcher .specimen{padding:.45rem;max-width:30rem}
 #launcher .palm-launcher{gap:0;padding:0}
@@ -30,7 +40,7 @@ main>section+section>h2,.bar h2{margin-top:0}
 summary{cursor:pointer}
 .example>details>summary,.recipe summary,#credits>summary,#type>details>summary{padding:.5rem 0;font-size:.93rem}
 pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:.86rem/1.5 ui-monospace,monospace;padding:1rem}
-.source{border:1px solid #d3d4cc;background:#efefe9;display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:space-between}
+.source{max-width:40rem;display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:space-between}
 .source pre{min-width:0}
 .bar,.end-links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem}
 #themes{display:flex;border:1px solid;border-radius:7px;overflow:hidden}
@@ -86,13 +96,17 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:.86rem/1.5 ui-mono
 #themes,.font-switch,#tune select{max-width:100%}
 #themes button,.lab>*,#tune>*,.bar>*,.send>*{min-width:0}
 @media(max-width:60rem){
- body{display:block;width:min(92%,50rem)}
- main{padding-top:1rem}
- .contents{position:static;border:0;border-bottom:1px solid #c5c7c0;padding:.75rem 0;max-height:none}
- .contents .brand{display:none}
- .contents summary{display:list-item;font-weight:bold}
- .contents a{padding:.35rem 0}
- .index{columns:2}
+ body{display:block;margin:10px auto;width:min(94%,50rem)}
+ main,.end{margin-right:0}
+ main{padding-top:1.25rem}
+ .contents{position:static;height:auto;padding:.1rem .5rem;max-height:70dvh}
+ .contents summary{display:list-item;font-weight:bold;line-height:44px}
+ .tree{padding-bottom:.5rem}
+ .tree a{padding-block:.45rem}
+ .tree ul>li:last-child::before{height:calc(.625em + .45rem)}
+ .tree ul>li::after{top:calc(.625em + .45rem)}
+ #intro{margin-bottom:2rem}
+ h1{font-size:clamp(2.35rem,11vw,4rem)}
 }
 @media(max-width:45rem){
  .bar{gap:.5rem}#themes button{font-size:.8rem;padding:.5rem;min-height:44px}

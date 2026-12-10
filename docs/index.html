@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>palmOS.css — Palm OS for the web</title>
-<meta name="description" content="A standalone CSS library inspired by Palm OS. Try Memo Pad, switch themes, and copy working HTML.">
+<title>palmOS.css — PalmOS for modern devices</title>
+<meta name="description" content="A design system for faithfully recreating PalmOS for modern devices.">
 <link rel="canonical" href="https://johnnywon.github.io/palmOS.css/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://johnnywon.github.io/palmOS.css/">
-<meta property="og:title" content="palmOS.css — Palm OS for the web">
-<meta property="og:description" content="Try a working Memo Pad, pick a theme and take the whole design system home in one CSS file.">
+<meta property="og:title" content="palmOS.css — PalmOS for modern devices">
+<meta property="og:description" content="A design system for faithfully recreating PalmOS for modern devices.">
 <meta property="og:image" content="https://johnnywon.github.io/palmOS.css/preview.png">
 <meta property="og:image:alt" content="palmOS.css with a Tungsten W launcher and Memo Pad">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,18 +21,28 @@
 </head>
 <body>
 <nav class="contents" aria-label="Contents">
-<a href="#start" class="brand"><img src="device.svg" width="22" height="28" alt="">palmOS.css</a>
 <details open><summary>Contents</summary>
-<a href="#start">Get started</a><a href="#launcher">Launcher</a><a href="#memo">Memo Pad</a>
-<a href="#components">Components</a>
-<div class="index"><!--links--></div>
-<a href="#type">Typography</a><a href="#themes-doc">Preferences</a><a href="#credits">Credits</a>
+<ul class="tree">
+  <li><a href="#intro">Intro</a>
+    <ul><li><a href="#start">Get started</a></li>
+    <li><a href="#launcher">Launcher</a></li>
+    <li><a href="#memo">Memo Pad</a></li></ul>
+  </li>
+  <li><a href="#components">Components</a><ul><!--links--></ul></li>
+  <li><a href="#type">Typography</a><ul><!--typeLinks--></ul></li>
+  <li><a href="#themes-doc">Preferences</a></li>
+  <li><a href="#credits">Design notes &amp; credits</a></li>
+  <li><a href="#send">Download &amp; share</a></li>
+</ul>
 </details></nav>
 <main>
-<section id="start">
+<header id="intro">
 <h1>palmOS.css</h1>
-<p>Build Palm OS interfaces with plain HTML and one stylesheet. <a href="https://github.com/johnnywon/palmOS.css">GitHub</a> · <a href="https://github.com/johnnywon/palmOS.css/releases/tag/v1.7.0">v1.7.0</a></p>
+<p>A design system for faithfully recreating PalmOS for modern devices.</p>
+</header>
+<section id="start">
 <h2>Get started</h2>
+<p>Use plain HTML and one stylesheet to build a PalmOS interface. <a href="https://github.com/johnnywon/palmOS.css">View on GitHub</a> · <a href="https://github.com/johnnywon/palmOS.css/releases/tag/v1.7.0">v1.7.0</a></p>
 <p>Save <a href="palmOS.css" download>palmOS.css</a> or <a href="palmOS.min.css" download>palmOS.min.css</a> beside your page. Wrap your HTML in <code>.palm</code>.</p>
 <!--install-->
 </section>
@@ -98,7 +108,8 @@
 <div><span class="palm-caption">Caption</span><code>small · .palm-caption</code></div>
 </div>
 <p>Use <code>.palm-prose</code> to space articles, <code>.palm-field</code> for a form label and hint, and <code>.palm-number</code> to align numeric columns. Title bars stay compact even when they contain a heading.</p>
-</details></section>
+</details>
+<div class="examples"><!--typeExamples--></div></section>
 <section class="chapter" id="themes-doc"><h2>Preferences</h2>
 <p>Set <code>data-palm-theme="paper"</code> or <code>data-palm-theme="tungsten"</code> on the wrapper. Leave it off for Classic LCD. Set <code>data-palm-size="small"</code> or <code>data-palm-size="large"</code> to scale the interface. Add <code>data-palm-density="compact"</code> for smaller desktop controls.</p>
 <!--custom-->

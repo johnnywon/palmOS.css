@@ -142,13 +142,18 @@ examples.sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0]))
 const source=s=>'<div class="source"><pre><code>'+s.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</code></pre></div>'
 const wrap=(s,attrs='')=>'<div class="palm"'+attrs+'>\n'+s+'\n</div>'
 let html=read('docs/index.html','utf8')
-const parts={launcher,launcherCode:source(wrap(launcher.replaceAll('src="','src="https://johnnywon.github.io/palmOS.css/'))),organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
-custom:source('.palm {\n  --palm-paper: #c7d0ae;\n  --palm-ink: #192219;\n  --palm-accent: var(--palm-ink);\n  --palm-rule: #717c60;\n  --palm-font: "palmOS.css Grid", Geneva, Arial, sans-serif;\n  --palm-size: 1.125rem;\n  --palm-leading: 1.5em;\n  --palm-measure: 60ch;\n  --palm-gap: .5rem;\n}'),
-links:examples.map(([id,title])=>'<a href="#'+id+'">'+title+'</a>').join(''),
-examples:examples.map(([id,title,markup,note])=>{
+const typeIds=new Set(['typography','smooth','optical','calculator','symbols'])
+const componentExamples=examples.filter(([id])=>!typeIds.has(id))
+const typeExamples=examples.filter(([id])=>typeIds.has(id))
+const treeLinks=items=>items.map(([id,title])=>'<li><a href="#'+id+'">'+title+'</a></li>').join('\n')
+const specimens=items=>items.map(([id,title,markup,note])=>{
   const attrs=['smooth','optical'].includes(id)?' data-palm-font="smooth"':''
   return `<section class="example" id="${id}"><h3>${title}</h3><div class="palm specimen"${attrs}>${markup}</div><details><summary>View HTML</summary>${source(wrap(markup,attrs))}</details>${note?'<p>'+note+'</p>':''}</section>`
-}).join('')}
+}).join('')
+const parts={launcher,launcherCode:source(wrap(launcher.replaceAll('src="','src="https://johnnywon.github.io/palmOS.css/'))),organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
+custom:source('.palm {\n  --palm-paper: #c7d0ae;\n  --palm-ink: #192219;\n  --palm-accent: var(--palm-ink);\n  --palm-rule: #717c60;\n  --palm-font: "palmOS.css Grid", Geneva, Arial, sans-serif;\n  --palm-size: 1.125rem;\n  --palm-leading: 1.5em;\n  --palm-measure: 60ch;\n  --palm-gap: .5rem;\n}'),
+links:treeLinks(componentExamples),typeLinks:treeLinks(typeExamples),
+examples:specimens(componentExamples),typeExamples:specimens(typeExamples)}
 for(const [key,value] of Object.entries(parts))html=html.replace('<!--'+key+'-->',value)
 const preview=read('docs/specimen.html','utf8').trim()
 html=html.replace('<!--preview-->',preview).replace('<!--recipe-->',source(wrap(preview)))

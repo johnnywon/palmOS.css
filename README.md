@@ -1,6 +1,6 @@
 # palmOS.css
 
-A typography-integrated Palm OS design system for ordinary HTML. Try [Memo Pad and the component gallery](https://johnnywon.github.io/palmOS.css/).
+A design system for faithfully recreating PalmOS for modern devices. Try [Memo Pad and the component gallery](https://johnnywon.github.io/palmOS.css/).
 
 ![Tungsten W launcher and Memo Pad](docs/preview.png)
 
