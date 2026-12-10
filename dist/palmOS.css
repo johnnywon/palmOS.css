@@ -313,11 +313,36 @@
   .palm .palm-track > span { background:ButtonText }
 }
 
+/* Optional controls.js pop-up lists. The invoker and list share the screen palette. */
+.palm .palm-choice.palm-category {
+  border:0; border-radius:0; padding-inline:1.16em .25em; font-weight:var(--palm-regular)
+}
+.palm .palm-choice[aria-expanded=true] { background-color:var(--palm-accent); color:var(--palm-paper) }
+.palm-choices {
+  position:fixed; inset:auto; margin:0; padding:0; box-sizing:border-box;
+  width:max-content; max-width:calc(100vw - 12px); max-height:calc(100dvh - 12px);
+  border:2px solid; border-radius:0; box-shadow:2px 2px currentColor;
+  color:var(--palm-ink,var(--ink)); background:var(--palm-paper,var(--page));
+  font:inherit; font-weight:400; overscroll-behavior:contain; overflow:auto
+}
+.palm-choices [role=option] {
+  cursor:pointer; display:flex; align-items:center; gap:.35em; padding:.12em .55em .12em .3em;
+  min-height:var(--palm-hit,2.25rem); white-space:nowrap
+}
+.palm-choices [role=option]::before { content:""; width:1em }
+.palm-choices [aria-selected=true]::before { content:"✓" }
+.palm-choices .highlight {
+  color:var(--palm-paper,var(--page)); background:var(--palm-accent,var(--accent))
+}
+@media (pointer:coarse),(max-width:44rem) {
+  .palm-choices [role=option] { min-height:44px }
+}
+
 /* Launcher, silk-screen input area and organizer pull-down menus */
 .palm .palm-device { width:min(100%,22rem); border:2px solid var(--palm-ink); background:var(--palm-paper) }
 .palm .palm-device .palm-titlebar { justify-content:flex-start; gap:.5em }
 .palm .palm-device .palm-category { margin-left:auto; max-width:42% }
-.palm .palm-device .palm-titlebar button { border:0; border-radius:0 .4em 0 0; padding-inline:.4em }
+.palm .palm-device .palm-titlebar button:not(.palm-choice) { border:0; border-radius:0 .4em 0 0; padding-inline:.4em }
 .palm .palm-battery { position:relative; width:3.3em; height:1em; border:2px solid; border-radius:.22em; background:linear-gradient(var(--palm-paper),var(--palm-rule) 24%,var(--palm-paper) 43%,var(--palm-accent) 78%,var(--palm-ink)) }
 .palm .palm-battery::after { content:"";position:absolute;left:100%;top:20%;height:60%;width:.22em;background:currentColor }
 .palm .palm-device .palm-scroll { --palm-row:calc(52px + 1.2em);height:calc(4 * var(--palm-row)) }

@@ -173,7 +173,11 @@
    switch(key){
      case 'home': {
        const category=device.querySelector('select')
-       category.value='All';category.onchange();go('launcher');category.focus({preventScroll:true});break
+       category.value='All'
+       category.dispatchEvent(new Event('change',{bubbles:true}))
+       go('launcher')
+       device.querySelector('.palm-choice,select:not([hidden])').focus({preventScroll:true})
+       break
      }
      case 'menu':
        if(fromMemo){menus[0].open=true;menus[0].querySelector('summary').focus();return}

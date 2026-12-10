@@ -1,5 +1,21 @@
 // Optional behavior for the v1.7 examples. Load once with defer.
 ;(()=>{
+  for(const tasks of document.querySelectorAll('[data-tasks]')){
+    const category=tasks.querySelector('select')
+    category.onchange=()=>{
+      for(const task of tasks.querySelectorAll('[data-group]'))task.hidden=category.value!=='All'&&task.dataset.group!==category.value
+    }
+    category.onchange()
+  }
+  for(const calendar of document.querySelectorAll('[data-calendar]')){
+    const [day,week]=calendar.querySelectorAll('table')
+    calendar.onchange=()=>{
+      day.hidden=calendar.querySelector('[value=week]').checked
+      week.hidden=!day.hidden
+      calendar.querySelector('h3').textContent=day.hidden?'May 4–10':'May 7'
+    }
+    calendar.onchange()
+  }
   for(const trigger of document.querySelectorAll('.palm [data-open]')){
     const dialog=document.getElementById(trigger.dataset.open)
     if(!dialog)continue
@@ -156,5 +172,125 @@
     observer.observe(view)
     for(const child of view.children)observer.observe(child)
     update()
+  }
+})()
+// Enhance single-choice fields while keeping the select as the form value.
+;(()=>{
+  if(!HTMLElement.prototype.showPopover)return
+  const fields=document.querySelectorAll('.palm select.palm-category, #fontChoice, #tune select')
+  for(const [index,field] of fields.entries()){
+    const label=field.labels[0]
+    const name=field.getAttribute('aria-label')||label?.firstChild.textContent.trim()
+    if(!name||field.multiple||field.disabled||field.hidden||field.querySelector(':disabled,optgroup'))continue
+    const trigger=document.createElement('button'),list=document.createElement('div')
+    trigger.type='button'
+    trigger.id='palm-choice-'+index
+    trigger.className='palm-choice '+field.className
+    trigger.setAttribute('role','combobox')
+    trigger.setAttribute('aria-label',name)
+    trigger.setAttribute('aria-expanded','false')
+    list.id=trigger.id+'-list'
+    list.className='palm-choices'
+    list.popover='auto'
+    list.setAttribute('role','listbox')
+    list.setAttribute('aria-label',name)
+    trigger.setAttribute('aria-controls',list.id)
+    const rows=Array.from(field.options,(option,i)=>{
+      const row=document.createElement('div')
+      row.id=list.id+'-'+i
+      row.setAttribute('role','option')
+      row.textContent=option.label
+      if(field.name==='font'||field.id==='fontChoice')row.dataset.face=option.value
+      row.onclick=()=>commit(i)
+      list.append(row)
+      return row
+    })
+    field.hidden=true
+    field.after(trigger)
+    if(label)label.htmlFor=trigger.id
+    ;(field.closest('dialog,.palm')||document.body).append(list)
+    let active=0,search='',timer,anchor
+    function sync(){
+      trigger.textContent=field.selectedOptions[0].label
+      rows.forEach((row,i)=>row.setAttribute('aria-selected',String(i===field.selectedIndex)))
+    }
+    function highlight(i){
+      active=(i+rows.length)%rows.length
+      rows.forEach((row,n)=>row.classList.toggle('highlight',n===active))
+      trigger.setAttribute('aria-activedescendant',rows[active].id)
+      rows[active].scrollIntoView({block:'nearest'})
+    }
+    function commit(i){
+      list.hidePopover()
+      trigger.focus({preventScroll:true})
+      if(field.selectedIndex===i)return
+      field.selectedIndex=i
+      sync()
+      for(const type of ['input','change'])field.dispatchEvent(new Event(type,{bubbles:true}))
+    }
+    function open(){
+      sync()
+      trigger.focus({preventScroll:true})
+      const box=anchor=trigger.getBoundingClientRect()
+      list.style.minWidth=box.width+'px'
+      list.showPopover()
+      const x=field.classList.contains('palm-category')?box.right-list.offsetWidth:box.left
+      list.style.left=Math.max(5,Math.min(x,document.documentElement.clientWidth-list.offsetWidth-5))+'px'
+      const y=box.bottom+list.offsetHeight+5<=innerHeight?box.bottom:box.top-list.offsetHeight
+      list.style.top=Math.max(5,y)+'px'
+      trigger.setAttribute('aria-expanded','true')
+      highlight(field.selectedIndex)
+    }
+    const isOpen=()=>list.matches(':popover-open')
+    function close(){if(isOpen())list.hidePopover()}
+    list.addEventListener('beforetoggle',e=>{
+      if(e.newState==='closed'){
+        trigger.setAttribute('aria-expanded','false')
+        trigger.removeAttribute('aria-activedescendant')
+        search=''
+      }
+    })
+    // Keep the trigger inside the popover's light-dismiss boundary.
+    trigger.popoverTargetElement=list
+    trigger.onclick=e=>{e.preventDefault();isOpen()?close():open()}
+    trigger.onkeydown=e=>{
+      if(e.ctrlKey||e.metaKey)return
+      const key=e.key
+      if(key==='Tab'){close();return}
+      if(key==='Escape'){
+        if(!isOpen())return
+        close()
+      }else if(key==='Enter'||key===' '){
+        if(isOpen())commit(active)
+        else open()
+      }else if(['ArrowDown','ArrowUp','Home','End'].includes(key)){
+        if(!isOpen())open()
+        highlight(key==='Home'?0:key==='End'?rows.length-1:active+(key==='ArrowDown'?1:-1))
+      }else if(key.length===1){
+        if(!isOpen())open()
+        clearTimeout(timer)
+        search+=key.toLowerCase()
+        timer=setTimeout(()=>{search=''},650)
+        const match=rows.findIndex(row=>row.textContent.toLowerCase().startsWith(search))
+        if(match!==-1)highlight(match)
+      }else return
+      e.preventDefault()
+      e.stopPropagation()
+    }
+    list.onpointermove=e=>{
+      const i=rows.indexOf(e.target)
+      if(e.pointerType==='mouse'&&i!==-1&&active!==i)highlight(i)
+    }
+    list.onpointerdown=e=>{if(e.pointerType==='mouse')e.preventDefault()}
+    field.addEventListener('change',sync)
+    field.addEventListener('palm-refresh',sync)
+    field.form?.addEventListener('reset',()=>setTimeout(sync,0))
+    window.addEventListener('resize',close)
+    document.addEventListener('scroll',e=>{
+      if(!isOpen()||!e.target.contains(trigger))return
+      const box=trigger.getBoundingClientRect()
+      if(box.x!==anchor.x||box.y!==anchor.y)close()
+    },{capture:true,passive:true})
+    sync()
   }
 })()

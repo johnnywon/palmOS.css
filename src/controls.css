@@ -99,3 +99,28 @@
   .palm .palm-tabs [aria-selected=true] { outline:2px solid Highlight; outline-offset:-2px }
   .palm .palm-track > span { background:ButtonText }
 }
+
+/* Optional controls.js pop-up lists. The invoker and list share the screen palette. */
+.palm .palm-choice.palm-category {
+  border:0; border-radius:0; padding-inline:1.16em .25em; font-weight:var(--palm-regular)
+}
+.palm .palm-choice[aria-expanded=true] { background-color:var(--palm-accent); color:var(--palm-paper) }
+.palm-choices {
+  position:fixed; inset:auto; margin:0; padding:0; box-sizing:border-box;
+  width:max-content; max-width:calc(100vw - 12px); max-height:calc(100dvh - 12px);
+  border:2px solid; border-radius:0; box-shadow:2px 2px currentColor;
+  color:var(--palm-ink,var(--ink)); background:var(--palm-paper,var(--page));
+  font:inherit; font-weight:400; overscroll-behavior:contain; overflow:auto
+}
+.palm-choices [role=option] {
+  cursor:pointer; display:flex; align-items:center; gap:.35em; padding:.12em .55em .12em .3em;
+  min-height:var(--palm-hit,2.25rem); white-space:nowrap
+}
+.palm-choices [role=option]::before { content:""; width:1em }
+.palm-choices [aria-selected=true]::before { content:"✓" }
+.palm-choices .highlight {
+  color:var(--palm-paper,var(--page)); background:var(--palm-accent,var(--accent))
+}
+@media (pointer:coarse),(max-width:44rem) {
+  .palm-choices [role=option] { min-height:44px }
+}

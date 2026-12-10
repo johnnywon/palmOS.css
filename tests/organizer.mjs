@@ -1,13 +1,21 @@
 import assert from 'node:assert/strict'
+export async function choose(p,selector,value){
+  const button=p.locator(selector+' + .palm-choice')
+  const option=await p.locator(selector).evaluate((select,v)=>[...select.options].find(o=>o.value===v).label,value)
+  await button.click()
+  await p.locator('[role=listbox]:visible').getByText(option,{exact:true}).click()
+  assert.equal(await p.inputValue(selector),value)
+  assert.equal(await button.textContent(),option)
+}
 export async function checkOrganizer(p,width,capture){
   const grid=p.locator('#classicDevice .palm-launcher')
   assert(await grid.evaluate(nav=>[...nav.children].every(el=>el.scrollHeight<=el.clientHeight+1)),'launcher labels overlap')
   if(capture)await p.locator('#classicDevice .palm-device').screenshot({path:'artifacts/home-'+width+'.png'})
-  await p.selectOption('#colorDevice select','System')
+  await choose(p,'#colorDevice select','System')
   assert.equal(await p.locator('#colorDevice .palm-launcher > :visible').count(),7)
   assert.equal(await grid.locator(':scope > :visible').count(),18)
   await p.click('#colorDevice [data-pad=home]')
-  await p.selectOption('#classicDevice select','Main')
+  await choose(p,'#classicDevice select','Main')
   assert.equal(await grid.locator(':scope > :visible').count(),6)
   await p.click('#classicDevice [data-pad=home]')
   assert.equal(await grid.locator(':scope > :visible').count(),18)

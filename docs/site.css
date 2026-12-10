@@ -95,8 +95,8 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:.86rem/1.5 ui-mono
 }
 
 .font-switch { font-size:.88rem; font-weight:bold }
-.font-switch select { color:inherit; background:transparent; border:1px solid; border-radius:6px; padding:.5rem; font:inherit }
-@media (max-width:45rem){.font-switch select{min-height:44px;font-size:1rem}}
+.font-switch :is(select,.palm-choice) { color:inherit; background:transparent; border:1px solid; border-radius:6px; padding:.5rem; font:inherit }
+@media (max-width:45rem){.font-switch :is(select,.palm-choice){min-height:44px;font-size:1rem}}
 
 .lab{display:grid;grid-template-columns:minmax(15rem,1fr) minmax(0,2fr);gap:1.5rem;align-items:start}
 .lab:has(form[hidden]){grid-template-columns:1fr}
@@ -196,3 +196,15 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:.86rem/1.5 ui-mono
 #utilityBody button { text-align:center }
 .recipe-install summary { padding-block:.6rem }
 .recipe-install .source + .source { margin-top:.5rem }
+
+#tune .palm-choice,.font-switch .palm-choice{display:inline-flex;align-items:center;gap:.55em;justify-content:space-between;min-height:2.25rem;cursor:pointer;padding:.3em .55em;border:1px solid;color:inherit;background:transparent;border-radius:.3em}
+#tune .palm-choice{width:100%;min-height:44px;text-align:left}
+.site-settings .palm-choice::after,#tune .palm-choice::after{content:"";border-inline:.35em solid transparent;border-top:.4em solid}
+#tune .palm-choice[aria-expanded=true],.font-switch .palm-choice[aria-expanded=true]{background:var(--accent);color:var(--page)}
+@media(max-width:45rem){.font-switch .palm-choice{min-height:44px}}
+
+.palm-choices [data-face=grid]{font-family:"palmOS.css Grid",sans-serif}
+.palm-choices [data-face=smooth]{font-family:"palmOS.css Smooth",sans-serif}
+.palm-choices [data-face=system]{font-family:system-ui,sans-serif}
+#typography>h3{font-family:"palmOS.css Grid",sans-serif}
+:is(#smooth,#optical)>h3{font-family:"palmOS.css Smooth",sans-serif}

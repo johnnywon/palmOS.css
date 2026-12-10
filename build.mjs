@@ -73,19 +73,23 @@ const organizer=`<div class="palm-organizer">
     </section>
   </div>
 </div>`
+const typeSample=`<article class="palm-prose">
+  <p class="palm-display" style="font-size:clamp(2rem,6vw,5rem);font-weight:400;line-height:1.2">Aa Gg Rr 08</p>
+  <p class="palm-caption">Saturday, May 7 · 8:15 am</p>
+  <p>The first ferry out of Portland was nearly empty. Jo found a seat by the window and spread the map across our knees. We had just enough time to trace the route before the fog closed in.</p>
+  <p><strong>At the next stop, look for the red boathouse.</strong> Follow the path behind it to the café. If the tide is low, we can walk back along the beach.</p>
+  <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 · £12.50 · €20 · ₹50</p>
+  <p>Łódź · Žilina · İstanbul · Café</p>
+</article>`
 const examples=[
 ...controls,
-['typography','palmOS.css Grid',`<header class="palm-titlebar"><h3>Memo Details</h3></header>
-<p>Łódź · Žilina · İstanbul · Café</p>
-<p><strong>Saturday, May 7</strong></p>
-<p>0123456789 · £12.50 · €20 · ₹50</p>`,'Regular and bold are embedded in the CSS. Set data-palm-font="system" on the wrapper to use the system font.'],
-['smooth','palmOS.css Smooth',`<header class="palm-titlebar"><h3>Memo Details</h3></header>
-  <p>Łódź · Žilina · İstanbul · Café</p>
-  <p><strong>Saturday, May 7</strong></p>
-  <p>0123456789 · £12.50 · €20 · ₹50</p>`,'Smooth keeps the pixel steps of Grid and rounds just the corners. The type setting is independent of the theme.'],
-['optical','Optical sizes',`<p data-palm-optical="small">Small · Field notes 0123</p>
-  <p data-palm-optical="text">Text · Field notes 0123</p>
-  <p data-palm-optical="display">Display · Field notes 0123</p>`,'Smooth selects small, text or display cuts automatically. Compare all three at one size here, or set data-palm-optical to override the browser.'],
+['typography','palmOS.css Grid',typeSample,'Grid uses square corners. Look at the steps on the lowercase a and the inside corners of the 8.'],
+['smooth','palmOS.css Smooth',typeSample,'Smooth rounds the same corners. Compare the enlarged letters above, then the regular and bold text at reading size.'],
+['optical','Optical sizes',`<article class="palm-prose">
+  <p data-palm-optical="small"><strong>Small</strong> · The ferry leaves at 8:15. Meet by the clock on the lower deck.</p>
+  <p data-palm-optical="text"><strong>Text</strong> · The ferry leaves at 8:15. Meet by the clock on the lower deck.</p>
+  <p data-palm-optical="display"><strong>Display</strong> · The ferry leaves at 8:15. Meet by the clock on the lower deck.</p>
+</article>`,'All three lines use the same font size. Smooth adjusts stroke weight and spacing for each optical size.'],
 ['calculator','Calculator display',`<output class="palm-digits" aria-label="Total">8,192.75</output>`,'The seven-segment font uses equal-width digits so the readout stays aligned when values change.'],
 ['symbols','Organizer symbols',`<p class="palm-symbols" aria-label="Organizer symbol samples">
   ☐ ☑ ☒ ✓ ✕ ✎ ⌂ ⌕ ⌫ ↵ ⇧ ⇩ ⇥ ↔<br>
@@ -93,20 +97,32 @@ const examples=[
   √ ∞ ≠ ≤ ≥ ← → ↑ ↓ ◀ ▶ ▼ ▲
 </p>`,'These are Unicode characters. Use native controls for interaction and give icon-only buttons an accessible name.'],
 ['organizer','List and detail',organizer,'At 44rem the panes sit side by side. Set data-view on palm-panes to list or editor to show one pane at narrower widths.'],
-['todo','To Do List',`<header class="palm-titlebar"><h3>To Do</h3>
-  <select aria-label="Task category" class="palm-category"><option>All</option><option>Personal</option></select>
-</header>
-<label><input type="checkbox" checked>Buy stamps</label><br>
-<label><input type="checkbox">Mail the postcards</label>`],
-['date','Date Book',`<header class="palm-titlebar"><h3>May 7</h3>
-<fieldset class="palm-segments" aria-label="Calendar view">
-  <label><input type="radio" name="period" checked>Day</label>
-  <label><input type="radio" name="period">Week</label>
-</fieldset></header>
-<table aria-label="Appointments"><tbody>
-  <tr><th scope="row">9:00</th><td>Studio visit</td></tr>
-  <tr><th scope="row">11:30</th><td>Lunch with Jo</td></tr>
-</tbody></table>`,'These controls demonstrate selection. Connect them to application data to filter tasks or change the calendar.'],
+['todo','To Do List',`<div data-tasks>
+  <header class="palm-titlebar"><h3>To Do</h3>
+    <select aria-label="Task category" class="palm-category"><option>All</option><option>Personal</option><option>Business</option></select>
+  </header>
+  <div data-group="Personal"><label><input type="checkbox" checked>Buy stamps</label></div>
+  <div data-group="Personal"><label><input type="checkbox">Mail the postcards</label></div>
+  <div data-group="Business"><label><input type="checkbox">Review the print proofs</label></div>
+</div>`],
+['date','Date Book',`<div data-calendar>
+  <header class="palm-titlebar"><h3>May 7</h3>
+    <fieldset class="palm-segments" aria-label="Calendar view">
+      <label><input type="radio" name="view" value="day" checked>Day</label>
+      <label><input type="radio" name="view" value="week">Week</label>
+    </fieldset>
+  </header>
+  <table aria-label="Appointments"><tbody>
+    <tr><th scope="row">9:00</th><td>Studio visit</td></tr>
+    <tr><th scope="row">11:30</th><td>Lunch with Jo</td></tr>
+  </tbody></table>
+  <table hidden aria-label="Week of May 4"><tbody>
+    <tr><th scope="row">Mon 4</th><td>Call the printer</td></tr>
+    <tr><th scope="row">Wed 6</th><td>Review proofs</td></tr>
+    <tr><th scope="row">Thu 7</th><td>Studio visit<br>Lunch with Jo</td></tr>
+    <tr><th scope="row">Sat 9</th><td>Farmers’ market</td></tr>
+  </tbody></table>
+</div>`],
 ['controls','Fields and commands',`<form>
 <div class="palm-field">
   <label for="subject">Subject</label>
@@ -143,7 +159,8 @@ const examples=[
 ['article','Reading view',`<article class="palm-prose">
   <h3 class="palm-heading">Along the salt marsh</h3>
   <p class="palm-caption">Field notes · May 7</p>
-  <p>At the bend in the trail, a pair of herons lifted out of the reeds.</p>
+  <p>At the bend in the trail, a pair of herons lifted out of the reeds. Their feet skimmed the water for a few yards before they cleared the bank. In the stillness that followed, we could hear the tide moving under the boards.</p>
+  <p>The trail ends at an old gate. Someone had tucked a handwritten note between the slats, just high enough to stay dry.</p>
   <blockquote>Follow the tide back to the footbridge.</blockquote>
   <h4 class="palm-subhead">For next time</h4>
   <ul><li>Check the tide chart.</li><li>Bring binoculars.</li></ul>

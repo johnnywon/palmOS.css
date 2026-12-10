@@ -56,6 +56,7 @@ function render(){
   const value=drafts.get(current?.id)||current
   $('note').value=value?.text||''
   $('category').value=value?.category||'Unfiled'
+  for(const id of ['category','filter'])$(id).dispatchEvent(new Event('palm-refresh'))
   $('note').scrollTop=0
   report(drafts.has(current?.id)?'Draft restored in this tab':'Stored in this browser')
 }
@@ -125,6 +126,7 @@ $('done').onclick=()=>{
 }
 $('details').onclick=()=>{
   $('detailCategory').value=$('category').value
+  $('detailCategory').dispatchEvent(new Event('palm-refresh'))
   $('info').returnValue=''
   $('info').showModal()
 }
@@ -135,6 +137,7 @@ function confirmDelete(){
 $('removeMenu').onclick=confirmDelete
 $('info').onclose=()=>{
   if($('info').returnValue==='ok') $('category').value=$('detailCategory').value
+  $('category').dispatchEvent(new Event('palm-refresh'))
   if($('info').returnValue==='delete') confirmDelete()
   else $('details').focus()
 }
@@ -225,6 +228,7 @@ document.querySelector('.send-share').hidden=false
 function applyType(){
   const {font,size,theme,density,optical}=Object.fromEntries(new FormData(tune))
   $('fontChoice').value=font
+  for(const el of [$('fontChoice'),...tune.querySelectorAll('select')])el.dispatchEvent(new Event('palm-refresh'))
   $('opticalControl').hidden=font!=='smooth'
   for(const button of $('themes').children)button.setAttribute('aria-pressed',String(button.dataset.theme===theme))
   const settings={font,size,theme,density,optical:font==='smooth'?optical:'auto'}
