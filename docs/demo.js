@@ -237,8 +237,11 @@ function applyType(){
     }
     if(code)code.textContent=markup.replace(/^<div class="palm"[^>]*>/,'<div class="palm"'+attrs+'>')
   }
-  $('send').dataset.palmTheme=theme
-  $('utility').dataset.palmTheme=theme
+  for(const el of [document.documentElement,document.querySelector('.contents .palm'),document.querySelector('.sample'),$('send'),$('utility')]){
+    configure(el,null,null,{theme,font})
+  }
+  // Compare hardware palettes even when the surrounding site changes theme.
+  for(const device of document.querySelectorAll('.devices .specimen'))configure(device,null,null,{font})
   $('setupLabel').textContent=['theme','font'].map(name=>fields[name].selectedOptions[0].textContent).join(' · ')
   $('manualLink').hidden=true
   $('copyStatus').textContent='Your memos stay private.'
@@ -246,6 +249,10 @@ function applyType(){
   configure($('scale'),null,null,settings)
   configure($('typePreview'),recipe,originalRecipe,settings)
   for(const {id,code,markup} of examples){
+    if(id==='launcher'){
+      configure($('classicDevice'),code,markup,{font})
+      continue
+    }
     const el=$(id).querySelector('.specimen')
     // Reference specimens stay pinned to their named faces.
     const fixed={typography:'grid',smooth:'smooth',optical:'smooth'}[id]

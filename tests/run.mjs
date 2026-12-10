@@ -62,10 +62,10 @@ async function run(engine){
   await p.waitForSelector('#demo')
   await p.evaluate(()=>document.fonts.ready)
   assert.deepEqual(await loadedWeights(p),['400:loaded','700:loaded'])
-  assert.equal(await p.locator('#launcher img').count(),18)
-  assert(await p.locator('#launcher .palm-app-icon').evaluateAll(icons=>icons.length===18&&icons.every(icon=>
+  assert.equal(await p.locator('#classicDevice img').count(),18)
+  assert(await p.locator('#classicDevice .palm-app-icon').evaluateAll(icons=>icons.length===18&&icons.every(icon=>
     getComputedStyle(icon).maskImage.includes('-mono.svg') && getComputedStyle(icon.firstChild).visibility==='hidden')))
-  assert(await p.locator('#launcher img').evaluateAll(images=>images.every(img=>img.naturalWidth===64&&img.naturalHeight===44)))
+  assert(await p.locator('#classicDevice img').evaluateAll(images=>images.every(img=>img.naturalWidth===64&&img.naturalHeight===44)))
   assert.equal(await p.textContent('#intro p'),'A design system for faithfully recreating PalmOS for modern devices.')
   assert.equal(await p.locator('.tree a[aria-current=location]').getAttribute('href'),'#intro')
   assert.equal(await p.locator('.tree li li a').count(),24)
@@ -94,6 +94,7 @@ async function run(engine){
   if(engine===chromium)await p.locator('.end').screenshot({path:'artifacts/footer-'+width+'.png'})
   await p.selectOption('#fontChoice','smooth')
   await fits()
+  assert(await p.locator('.tree a').first().evaluate(a=>getComputedStyle(a).fontFamily.includes('Smooth')))
   await shot('smooth')
   await p.selectOption('#tune [name=size]','large')
   await p.selectOption('#tune [name=theme]','tungsten')
@@ -143,7 +144,9 @@ async function run(engine){
     assert(await p.evaluate(()=>[...document.links].filter(a=>a.hash).every(a=>document.getElementById(a.hash.slice(1)))))
   }
   await click('[data-theme=tungsten]')
-  assert(await p.locator('#launcher img').evaluateAll(images=>images.every(img=>getComputedStyle(img).visibility==='visible'&&getComputedStyle(img.parentElement).maskImage==='none')))
+  assert(await p.locator('#colorDevice img').evaluateAll(images=>images.length===18&&images.every(img=>getComputedStyle(img).visibility==='visible'&&getComputedStyle(img.parentElement).maskImage==='none')))
+  assert(await p.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor===getComputedStyle(document.querySelector('.contents .palm')).backgroundColor))
+  assert(await p.locator('#classicDevice img').first().evaluate(i=>getComputedStyle(i).visibility==='hidden'))
   await click('[data-open=set-date]')
   if(engine===chromium)await p.locator('#set-date').screenshot({path:'artifacts/date-picker-'+width+'.png'})
   await click('#set-date [aria-label="Next year"]')

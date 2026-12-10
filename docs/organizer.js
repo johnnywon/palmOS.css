@@ -1,9 +1,21 @@
 // Optional behavior for the documentation's simulated handheld.
 ;(()=>{
- const home=$('launcher'),device=home.querySelector('.palm-device'),grid=device.querySelector('nav')
+ const devices=[...$('launcher').querySelectorAll('.palm-device')]
+ let device=devices[0]
+ const strip=$('launcher').querySelector('.devices'),compare=$('launcher').querySelector('.compare')
+ const [previous,next]=compare.children
+ function updateComparison(){
+   previous.disabled=strip.scrollLeft<1
+   next.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-1
+ }
+ previous.onclick=()=>strip.scrollLeft=0
+ next.onclick=()=>strip.scrollLeft=strip.scrollWidth
+ strip.addEventListener('scroll',updateComparison)
+ new ResizeObserver(updateComparison).observe(strip)
+ compare.hidden=false
+ updateComparison()
  const bar=document.querySelector('.palm-menubar'),menus=[...bar.querySelectorAll('details')]
  const panel=$('utility').querySelector('dialog'),body=$('utilityBody'),note=$('note')
- const category=device.querySelector('select')
  const writing=$('demo').querySelector('.palm-silk'),toggle=$('toggleWriting')
  const showWriting=$('showWriting')
  showWriting.parentElement.hidden=false
@@ -24,14 +36,16 @@
    toggle.closest('details').querySelector('summary').focus()
  }
  const clock=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'})
- function tick(){device.querySelector('time').textContent=clock.format(new Date()).toLowerCase()}
+ function tick(){for(const el of devices)el.querySelector('time').textContent=clock.format(new Date()).toLowerCase()}
  tick()
  setInterval(tick,15000)
- function filter(){
+ for(const el of devices){
+  const category=el.querySelector('select'),grid=el.querySelector('nav')
+  category.onchange=()=>{
    for(const item of grid.children)item.hidden=category.value!=='All'&&item.dataset.group!==category.value
    grid.scrollTop=0
  }
- category.onchange=filter
+ }
  const canvases=[...document.querySelectorAll('.palm-writing canvas')]
  function clear(){for(const canvas of canvases)canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height)}
  for(const canvas of canvases){
@@ -116,7 +130,7 @@
      results.replaceChildren()
      const q=field.value.toLowerCase().trim()
      if(!q)return
-     for(const app of grid.children)if(app.textContent.toLowerCase().includes(q)){
+     for(const app of device.querySelector('nav').children)if(app.textContent.toLowerCase().includes(q)){
        button(app.textContent,()=>{panel.close();app.click()},results)
      }
      for(const record of notes)if(record.text.toLowerCase().includes(q)){
@@ -157,7 +171,10 @@
  function action(key,fromMemo){
    closeMenus()
    switch(key){
-     case 'home': category.value='All';filter();go('launcher');category.focus({preventScroll:true});break
+     case 'home': {
+       const category=device.querySelector('select')
+       category.value='All';category.onchange();go('launcher');category.focus({preventScroll:true});break
+     }
      case 'menu':
        if(fromMemo){menus[0].open=true;menus[0].querySelector('summary').focus();return}
        show('Applications')
@@ -173,7 +190,7 @@
        show('Graffiti Help')
        add('p','Draw on the pad with your finger, mouse or stylus. Tap abc or 123 to enter text. The pad keeps your strokes until you clear it or reload. It does not recognize handwriting.')
        break
-     case 'note-pad':canvases[0].scrollIntoView({block:'center'});canvases[0].parentElement.animate([{background:'var(--palm-rule)'},{background:'transparent'}],550);break
+     case 'note-pad':device.querySelector('canvas').scrollIntoView({block:'center'});device.querySelector('.palm-writing').animate([{background:'var(--palm-rule)'},{background:'transparent'}],550);break
      case 'quick-tour':show('Quick Tour');add('p','Open Memo Pad to write a note. Tap Menu to see commands. Home returns you to Applications.');button('Try Memo Pad',()=>go('memo'));break
      case 'world-clock':
        show('World Clock')
@@ -193,6 +210,7 @@
  }
  document.addEventListener('click',e=>{
    const control=e.target.closest('[data-pad]')
+   if(control)device=control.closest('.palm-device')||devices[0]
    if(control)action(control.dataset.pad,!!control.closest('#demo'))
    if(!control&&(!bar.contains(e.target)||e.target.closest('button')))closeMenus()
  })

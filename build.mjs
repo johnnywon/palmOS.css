@@ -2,6 +2,7 @@ import {apps,launcher as home,menus,pad} from './docs/home.mjs'
 import {buildIcons} from "./build-icons.mjs"
 import {controls} from './docs/controls.mjs'
 import {readFileSync as read,writeFileSync as write,mkdirSync,rmSync,copyFileSync as copy} from 'node:fs'
+import {createHash} from 'node:crypto'
 import CleanCSS from 'clean-css'
 // Start with a clean deployment so retired pages cannot survive a local build.
 rmSync('_site',{recursive:true,force:true})
@@ -165,11 +166,16 @@ const parts={
 npmInstall:source('npm install palmos.css'),
 npmImport:source('import "palmos.css/dist/palmOS.css"'),
 cdn:source('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/johnnywon/palmOS.css@v1.8.0/dist/palmOS.min.css">'),
-menus,pad,launcher,launcherCode:source(wrap(launcher.replaceAll('src="','src="https://johnnywon.github.io/palmOS.css/').replaceAll('url(','url(https://johnnywon.github.io/palmOS.css/'))),organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
+menus,pad,launcher,colorLauncher:launcher.replace('aria-label="Applications"','aria-label="Tungsten applications"'),launcherCode:source(wrap(launcher.replaceAll('src="','src="https://johnnywon.github.io/palmOS.css/').replaceAll('url(','url(https://johnnywon.github.io/palmOS.css/'))),organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
 custom:source('.palm {\n  --palm-paper: #c7d0ae;\n  --palm-ink: #192219;\n  --palm-accent: var(--palm-ink);\n  --palm-rule: #717c60;\n  --palm-font: "palmOS.css Grid", Geneva, Arial, sans-serif;\n  --palm-size: 1.125rem;\n  --palm-leading: 1.5em;\n  --palm-measure: 60ch;\n  --palm-gap: .5rem;\n}'),
 links:treeLinks(componentExamples),typeLinks:treeLinks(typeExamples),
 examples:specimens(componentExamples),typeExamples:specimens(typeExamples)}
 for(const [key,value] of Object.entries(parts))html=html.replace('<!--'+key+'-->',value)
 const preview=read('docs/specimen.html','utf8').trim()
 html=html.replace('<!--preview-->',preview).replace('<!--recipe-->',source(wrap(preview)))
+// Keep the page and its styles/scripts in sync across cached Pages releases.
+html=html.replace(/(<(?:link|script) [^>]*?)(href|src)="([\w.-]+\.(?:css|js))"/g,(_,tag,attr,file)=>{
+  const hash=createHash('sha256').update(read('_site/'+file)).digest('hex').slice(0,12)
+  return tag+attr+'="'+file+'?v='+hash+'"'
+})
 write('_site/index.html',html)

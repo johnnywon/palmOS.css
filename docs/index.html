@@ -23,13 +23,13 @@
 <body>
 <nav class="contents" aria-label="Contents">
 <details open><summary>Contents</summary>
-<div class="palm" data-palm-theme="paper">
+<div class="palm">
 <div class="index-title"><strong>Contents</strong><span id="position"></span></div>
 <div class="palm-scroll">
 <ul class="tree">
   <li><a href="#intro">Intro</a>
-    <ul><li><a href="#start">Get started</a></li>
-    <li><a href="#launcher">Launcher</a></li>
+    <ul><li><a href="#launcher">Launcher</a></li>
+    <li><a href="#start">Get started</a></li>
     <li><a href="#memo">Memo Pad</a></li></ul>
   </li>
   <li><a href="#components">Components</a><ul><!--links--></ul></li>
@@ -50,13 +50,26 @@
 <a class="release" href="https://github.com/johnnywon/palmOS.css/tree/v1.8.0">v1.8.0</a>
 <a class="command" href="https://github.com/johnnywon/palmOS.css">GitHub</a></div>
 <p>A design system for faithfully recreating PalmOS for modern devices.</p>
+<div class="site-settings"><div class="font-switch" hidden><label for="fontChoice">Typeface</label> <select id="fontChoice"><option value="grid">Grid</option><option value="smooth">Smooth</option><option value="system">System</option></select></div>
+<div id="themes" hidden role="group" aria-label="Color theme"><button aria-pressed="true" data-theme="classic">Classic LCD</button><button aria-pressed="false" data-theme="paper">Paper</button><button aria-pressed="false" data-theme="tungsten">Tungsten</button></div></div>
 </header>
 <div class="first-look">
+<section id="launcher" class="example">
+<div class="launcher-heading"><h2><span>Launcher</span></h2>
+<div class="compare" hidden><button aria-label="Show Classic LCD" aria-controls="classicDevice">◀</button>
+<button aria-label="Show Tungsten" aria-controls="colorDevice">▶</button></div></div>
+<div class="devices">
+<div class="device-view"><h3>Classic LCD</h3><div id="classicDevice" class="palm specimen"><!--launcher--></div></div>
+<div class="device-view"><h3>Tungsten</h3><div id="colorDevice" class="palm specimen" data-palm-theme="tungsten"><!--colorLauncher--></div></div>
+</div>
+<p>Tap an app to open it. Draw on the pad or tap <strong>abc</strong> or <strong>123</strong> to type.</p>
+<details><summary>View HTML</summary><!--launcherCode--></details>
+</section>
 <section id="start">
 <h2><span>Get started</span></h2>
 <p>Save <a href="palmOS.css" download>palmOS.css</a> or <a href="palmOS.min.css" download>palmOS.min.css</a> beside your page. Link the stylesheet and wrap your HTML in <code>.palm</code>.</p>
 <!--install-->
-<div class="sample palm" data-palm-theme="paper"><label><input type="checkbox"> Pick up film</label></div>
+<div class="sample palm"><label><input type="checkbox"> Pick up film</label></div>
 <h3>Install with npm</h3>
 <!--npmInstall-->
 <details class="recipe-install"><summary>Import the CSS or use a CDN</summary>
@@ -66,17 +79,11 @@
 <!--cdn-->
 </details>
 </section>
-<section id="launcher" class="example">
-<h2><span>Launcher</span></h2>
-<div class="palm specimen"><!--launcher--></div>
-<p>Tap an app to open it. Draw on the pad or tap <strong>abc</strong> or <strong>123</strong> to type.</p>
-<details><summary>View HTML</summary><!--launcherCode--></details>
-</section>
+
 </div>
 <section id="memo">
 <div class="bar"><h2><span>Memo Pad</span></h2>
-<div class="font-switch" hidden><label for="fontChoice">Typeface</label> <select id="fontChoice"><option value="grid">Grid</option><option value="smooth">Smooth</option><option value="system">System</option></select></div>
-<div id="themes" hidden role="group" aria-label="Color theme"><button aria-pressed="true" data-theme="classic">Classic LCD</button><button aria-pressed="false" data-theme="paper">Paper</button><button aria-pressed="false" data-theme="tungsten">Tungsten</button></div></div>
+</div>
 <div class="palm screen" id="demo" hidden>
 
 <!--menus-->
@@ -149,7 +156,7 @@
 <p>General preferences supplied the overhanging check mark. Edit Categories supplied the warning panel. HotSync supplied the three-stage connection display and its Tips dialog. The demo uses original symbols, simulated transfers and a five-second snooze. Find supplied the ruled group headings in empty results.</p>
 <p>The brightness slider follows figure 5.23 of the guidelines. The contrast control uses the same treatment. The scroll rail combines the Memo editor with the guidelines on pages 151–155. Radio buttons, nested categories, the percentage bar, the hourglass and extra help text are web adaptations. The ROM and captured screens stay private.</p>
 <p>Inspired by <a href="https://jdan.github.io/98.css/">98.css</a>. palmOS.css Grid, Smooth and Calculator are original typefaces, distributed under the <a href="grid-license.txt">SIL Open Font License 1.1</a>. Independent project, unaffiliated with Palm.</p></details>
-<div class="palm" id="utility" data-palm-theme="tungsten">
+<div class="palm" id="utility">
 <dialog aria-labelledby="utilityTitle" class="palm-picker"><header id="utilityTitle"></header>
 <div id="utilityBody"></div>
 <form method="dialog" class="palm-actions"><button>Done</button></form>
