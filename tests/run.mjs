@@ -8,6 +8,23 @@ server.listen(0,'127.0.0.1')
 await once(server,'listening')
 const url=process.env.PALM_URL||'http://127.0.0.1:'+server.address().port+'/palm.css/'
 const errors=[]
+// A disabled page script environment may never settle a FontFaceSet promise.
+// Poll synchronous status from the test runner after layout instead.
+async function loadedWeights(page){
+ const end=Date.now()+6000
+ let states
+ do{
+  states=await page.evaluate(()=>{
+   document.body.getBoundingClientRect()
+   return Array.from(document.fonts)
+    .filter(face=>face.family.replace(/["']/g,'')==='Palm CSS Grid')
+    .map(face=>face.weight+':'+face.status).sort()
+  })
+  if(states.length===2 && states.every(s=>s.endsWith(':loaded')))return states
+  await new Promise(resolve=>setTimeout(resolve,50))
+ }while(Date.now()<end)
+ return states
+}
 async function run(engine){
  console.log(engine.name(),"launch"); const browser=await engine.launch({timeout:15000})
  try{
@@ -21,9 +38,7 @@ async function run(engine){
   await p.goto(url)
   await p.waitForSelector('#demo')
   await p.evaluate(()=>document.fonts.ready)
-  assert.deepEqual(await p.evaluate(()=>Array.from(document.fonts)
-    .filter(face=>face.family.replaceAll('"','')==='Palm CSS Grid')
-    .map(face=>face.weight+':'+face.status).sort()),['400:loaded','700:loaded'])
+  assert.deepEqual(await loadedWeights(p),['400:loaded','700:loaded'])
   await shot('list')
   await fits()
   if(width===1440 || width===320){
@@ -95,8 +110,8 @@ async function run(engine){
     <span class="palm-icon palm-icon-date"></span></div>`)
   assert.equal(await style(),before)
   assert.notEqual(await fixture.locator('#inner').evaluate(e=>getComputedStyle(e).borderRadius),before)
-  await fixture.evaluate(()=>document.fonts.ready)
-  assert.deepEqual(await fixture.evaluate(()=>Array.from(document.fonts,f=>f.weight+':'+f.status).sort()),['400:loaded','700:loaded'])
+  assert.deepEqual(await loadedWeights(fixture),['400:loaded','700:loaded'])
+  console.log(engine.name(),name,'offline fonts ok')
   assert.match(await fixture.locator('.palm-icon').evaluate(e=>getComputedStyle(e).maskImage),/data:image/)
  }
  assert.deepEqual(requests.filter(url=>/^https?:/.test(url)),[])
