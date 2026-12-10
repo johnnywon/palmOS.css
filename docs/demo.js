@@ -167,13 +167,54 @@ const examples=[...document.querySelectorAll('.example')].map(section=>({
 }))
 const recipe=document.querySelector('.recipe code')
 const originalRecipe=recipe.textContent
+// Share only settings represented by known selects. Never read notes, storage,
+// the current query string or the fragment when composing the outgoing URL.
+const publicDemo='https://johnnywon.github.io/palmOS.css/'
+const defaults={font:'grid',size:'normal',theme:'classic',density:'normal',optical:'auto'}
+const shareFields=Object.keys(defaults)
+const incoming=new URLSearchParams(location.search)
+for(const name of shareFields){
+  const value=incoming.get(name)
+  if([...fields[name].options].some(option=>option.value===value))fields[name].value=value
+}
+function setupLink(){
+  const url=new URL(publicDemo)
+  for(const name of shareFields){
+    if(name==='optical' && fields.font.value!=='smooth')continue
+    const value=fields[name].value
+    if(value!==defaults[name])url.searchParams.set(name,value)
+  }
+  return url.href
+}
+function manualCopy(url){
+  $('manualLink').value=url
+  $('manualLink').hidden=false
+  $('manualLink').select()
+  $('copyStatus').textContent='Select and copy the link above.'
+}
+$('copySetup').onclick=async()=>{
+  const url=setupLink()
+  try{
+    await navigator.clipboard.writeText(url)
+    $('manualLink').hidden=true
+    $('copyStatus').textContent='Link copied. No memos included.'
+  }catch{manualCopy(url)}
+}
+if(typeof navigator.share==='function'){
+  $('shareSetup').hidden=false
+  $('shareSetup').onclick=async()=>{
+    const url=setupLink()
+    try{await navigator.share({title:'palmOS.css',text:'Try my Palm OS setup in your browser.',url})}
+    catch(error){if(error.name!=='AbortError')manualCopy(url)}
+  }
+}
+document.querySelector('.send-share').hidden=false
 function applyType(){
   const {font,size,theme,density,optical}=Object.fromEntries(new FormData(tune))
   $('fontChoice').value=font
   $('opticalControl').hidden=font!=='smooth'
   for(const button of $('themes').children)button.setAttribute('aria-pressed',String(button.dataset.theme===theme))
   const settings={font,size,theme,density,optical:font==='smooth'?optical:'auto'}
-  const defaults={font:'grid',size:'normal',theme:'classic',density:'normal',optical:'auto'}
   function configure(el,code,markup,values){
     let attrs=''
     for(const [key,value] of Object.entries(values)){
@@ -183,6 +224,10 @@ function applyType(){
     }
     if(code)code.textContent=markup.replace(/^<div class="palm"[^>]*>/,'<div class="palm"'+attrs+'>')
   }
+  $('send').dataset.palmTheme=theme
+  $('setupLabel').textContent=['theme','font'].map(name=>fields[name].selectedOptions[0].textContent).join(' · ')
+  $('manualLink').hidden=true
+  $('copyStatus').textContent='Your memos stay private.'
   configure($('demo'),null,null,settings)
   configure($('scale'),null,null,settings)
   configure($('typePreview'),recipe,originalRecipe,settings)

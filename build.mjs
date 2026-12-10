@@ -28,7 +28,7 @@ for(const [name,content] of [['palmOS.css',css],['palmOS.min.css',min.styles]]){
   write('dist/'+name,content)
   copy('dist/'+name,'_site/'+name)
 }
-for(const file of ['demo.js','device.svg','site.css','references.html'])copy('docs/'+file,'_site/'+file)
+for(const file of ['demo.js','device.svg','site.css','references.html','preview.png'])copy('docs/'+file,'_site/'+file)
 copy('LICENSE','_site/LICENSE')
 copy('type/OFL.txt','_site/grid-license.txt')
 const launcher='<nav class="palm-launcher" aria-label="Applications">\n'+icons.map(([name,id])=>

@@ -7,7 +7,7 @@ export const server=http.createServer(async(req,res)=>{
   try{
     if(!/^[\w.-]+$/.test(name))throw Error()
     const data=await readFile('_site/'+name)
-    res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2'})[extname(name)]||'text/plain')
+    res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'})[extname(name)]||'text/plain')
     res.end(data)
   }catch{res.writeHead(404);res.end()}
 })

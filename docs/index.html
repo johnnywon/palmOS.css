@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>palmOS.css — Palm OS for the web</title>
 <meta name="description" content="A standalone CSS library inspired by Palm OS. Try Memo Pad, switch themes, and copy working HTML.">
+<link rel="canonical" href="https://johnnywon.github.io/palmOS.css/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://johnnywon.github.io/palmOS.css/">
+<meta property="og:title" content="palmOS.css — Palm OS for the web">
+<meta property="og:description" content="Try a working Memo Pad, pick a theme and take the whole design system home in one CSS file.">
+<meta property="og:image" content="https://johnnywon.github.io/palmOS.css/preview.png">
+<meta property="og:image:alt" content="The palmOS.css launcher and a working Memo Pad in the Classic LCD theme">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="device.svg">
 <link rel="stylesheet" href="palmOS.css">
 <link rel="stylesheet" href="site.css">
@@ -87,5 +95,37 @@
 <h3>Browser notes</h3><p>Use a current browser with container queries and <code>:has()</code>. Native select menus and checkboxes follow your operating system. Keep labels, keyboard focus and enough contrast when changing colors. Allow room for 44px controls on touchscreens.</p>
 <p>Memo Pad saves notes in this browser only. Clearing site data removes them. It has no account, sync or server storage.</p></section>
 </main>
-<footer class="end"><span>palmOS.css · Independent project, unaffiliated with Palm.</span><a href="references.html">Design notes &amp; credits</a><a href="LICENSE">MIT license</a></footer>
+<footer class="end">
+  <section class="palm send" id="send" aria-labelledby="sendHeading">
+    <img src="device.svg" width="104" height="119" alt="">
+    <div class="send-main">
+      <h2 id="sendHeading">Build your own Palm page.</h2>
+      <p>One stylesheet gives you the fonts, icons, and all three themes.</p>
+      <div class="palm-actions">
+        <a class="send-download" href="palmOS.css" download>↓ Download palmOS.css</a>
+        <a href="https://github.com/johnnywon/palmOS.css">☆ Star on GitHub</a>
+      </div>
+    </div>
+    <div class="send-share" hidden>
+      <h3>Share this setup</h3>
+      <p class="palm-caption" id="setupLabel"></p>
+      <div class="palm-actions">
+        <button type="button" id="copySetup">Copy link</button>
+        <button type="button" id="shareSetup" hidden>Share…</button>
+      </div>
+      <input id="manualLink" readonly hidden aria-label="Demo link to copy">
+      <p class="palm-caption" id="copyStatus" role="status">Your memos stay private.</p>
+    </div>
+  </section>
+  <div class="end-links">
+    <p>Made by <a href="https://github.com/johnnywon">@johnnywon</a></p>
+    <nav aria-label="Project">
+      <a href="https://github.com/johnnywon/palmOS.css/issues/new?title=Built%20with%20palmOS.css%3A%20&amp;body=Project%20URL%3A%20%0A%0AWhat%20I%20built%3A%20">Show what you built</a>
+      <a href="https://github.com/johnnywon/palmOS.css/releases">Releases</a>
+      <a href="references.html">Design notes &amp; credits</a>
+      <a href="LICENSE">MIT license</a>
+    </nav>
+  </div>
+  <small>palmOS.css is an independent project, unaffiliated with Palm.</small>
+</footer>
 </body></html>
