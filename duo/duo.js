@@ -686,11 +686,7 @@ function setup(screen,extension){
     surface.onpointermove=draw
   }
   bindDrawing(canvas)
-  return {layout,reset(){
-    open('all')
-    for(const side of screens)side.dataset.palmFont='grid'
-  }}
+  return {layout}
 }
 const app=setup(...screens)
-$('#reset').onclick=()=>{app.reset();move(180)}
 render(innerWidth<610?0:180)

@@ -34,3 +34,29 @@
   .project-links nav { gap: 0 .65rem }
   .project-legal { padding-top: .65rem }
 }
+
+.github-star {
+  margin-left: auto;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 2px solid;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink, #202622);
+  font: 700 15px/1.2 var(--grid, "palmOS.css Grid", sans-serif);
+}
+.github-star:hover, .github-star:focus-visible {
+  border-color: var(--accent, #300098);
+  background: var(--accent, #300098);
+  color: var(--page, white);
+}
+.github-star:hover svg { fill: currentColor }
+@media (max-width: 32rem) {
+  .github-star { width: 40px; padding: 0 }
+  .github-star span { display: none }
+}

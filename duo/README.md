@@ -8,8 +8,7 @@ Run `node duo/check.mjs` with the server running and Playwright Chromium install
 
 One Tungsten launcher spans both halves. Fold it shut to fit the same apps
 above the writing area on the cover. The filter, active app, draft and drawing
-survive folding. Small screens start closed. Reset view returns to the open
-launcher without deleting saved notes or tasks.
+survive folding. Small screens start closed.
 
 This is an interactive prototype. The applications are small demos, with
 editable memos and a task list in local storage. No phone or network services

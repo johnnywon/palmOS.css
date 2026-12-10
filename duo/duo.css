@@ -3,15 +3,15 @@
 body{margin:0;min-height:100dvh;display:grid;grid-template-rows:70px 1fr auto;background:radial-gradient(ellipse at 50% 32%,#fff,#efeff5 80%)}
 button,input{font:inherit;cursor:pointer}
 button{color:inherit;border:0;background:none}
-.top,.brand,.dock,.poses,.top button,.poses button{display:flex;align-items:center}
+.top,.brand,.dock,.poses,.poses button{display:flex;align-items:center}
 .top{padding:0 clamp(16px,3vw,54px);gap:16px}
 .brand{font:700 23px "palmOS.css Grid",monospace;gap:9px}
+.brand{color:inherit;text-decoration:none;min-height:44px}
+.brand:hover{color:#300098}
 .slash{color:#b6b9b2;font-size:20px}
 h1{font-size:16px;font-weight:550;letter-spacing:-.4px}
-.top button{margin-left:auto}
-.top button,.poses button{font-weight:550;gap:7px;border-radius:9px;padding:10px 13px}
-.top button{border:1px solid #cdd1cb;background:#ffffff85}
-.top svg,.dock svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.poses button{font-weight:550;gap:7px;border-radius:9px;padding:10px 13px}
+.dock svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 footer{
   padding:12px clamp(16px,3vw,54px) max(14px,env(safe-area-inset-bottom));
 }
@@ -21,7 +21,14 @@ footer .project-footer{
 footer .project-links{display:contents}
 footer .project-links nav{justify-content:flex-start}
 footer .project-links nav:last-child{justify-content:flex-end}
-footer .project-legal,.skin-credit{font-size:.9rem;line-height:1.4;border:0;padding:0}
+footer .project-legal,.skin-credit{font:12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#606071;border:0;padding:0}
+footer .project-legal a,.skin-credit a{color:#393948}
+footer .project-links nav:first-child a{border-radius:7px}
+footer .project-links nav:first-child a[aria-current]{background:#30009810;color:#300098}
+footer .project-links nav:first-child{margin-left:-.6rem}
+footer .project-links nav:first-child a[aria-current]:hover{background:#300098;color:white}
+footer .project-links nav:first-child a{min-height:34px}
+footer .project-links nav{min-height:44px}
 footer .project-legal{display:block}
 footer .project-legal a{display:inline;white-space:nowrap;margin-left:.35rem}
 .skin-credit{text-align:right;text-wrap:balance}
@@ -36,6 +43,7 @@ footer .project-legal a{display:inline;white-space:nowrap;margin-left:.35rem}
 }
 @media(max-width:670px){
   footer .project-footer{grid-template-columns:1fr;justify-items:center}
+  footer .project-links nav:first-child{margin-left:0}
   footer .project-links nav:last-child{justify-content:center}
   footer .project-legal,.skin-credit{text-align:center;text-wrap:balance}
   .skin-credit{margin-top:6px}
@@ -88,13 +96,13 @@ main{min-width:0;display:grid;grid-template-rows:1fr auto;justify-items:center;g
 .dock{background:#fffffff2;padding:6px;border:1px solid #d5dad2;border-radius:16px;box-shadow:0 2px 4px #14342309,0 9px 28px #1434230a;gap:12px}
 .poses{gap:3px}
 .poses button[aria-pressed=true]{background:#300098;color:white}
-.poses button[aria-pressed=false]:hover,.top button:hover{background:#ebe7fa}
+.poses button[aria-pressed=false]:hover{background:#ebe7fa}
 .dock label{border-left:1px solid #d6dbd5;padding:6px 0 6px 17px;font-size:13px}
 .dock input{accent-color:#300098;width:132px}
 .dock output{width:43px;font:500 13px ui-monospace,monospace}
 @media(max-width:670px){
  body{grid-template-rows:60px 1fr auto}
- .top{gap:8px}.top button{font-size:0;gap:0;padding:9px}
+ .top{gap:8px}
  .brand{font-size:20px}.brand img{width:22px}h1{font-size:14px}
  .dock{display:grid;grid-template-columns:auto 1fr auto;row-gap:6px}
  .poses{grid-column:1/-1;justify-content:space-between}.poses button{font-size:13px;padding:10px 9px}
