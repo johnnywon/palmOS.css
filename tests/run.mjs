@@ -8,7 +8,7 @@ import {once} from 'node:events'
 mkdirSync('artifacts',{recursive:true})
 const pages=readdirSync('_site')
 assert.deepEqual(pages.filter(file=>file.endsWith('.html')),['index.html'])
-assert.deepEqual(pages.filter(file=>file.endsWith('.svg')).sort(),['address','calc','card-info','date-book','device','hotsync','keyboard','memo-pad','mobile','note-pad','prefs','quick-tour','services','sms','to-do-list','versamail','wap','welcome','world-clock'].map(id=>id+'.svg'))
+assert.deepEqual(pages.filter(file=>file.endsWith('.svg')).sort(),['address','calc','card-info','date-book','device','hotsync','keyboard','memo-pad','mobile','note-pad','prefs','quick-tour','services','sms','to-do-list','versamail','wap','welcome','world-clock'].flatMap(id=>id==='device'?['device.svg']:[id+'.svg',id+'-mono.svg']).sort())
 assert(!pages.some(file=>/icons|gallery|manifest|\.zip$|\.rom$/i.test(file)))
 const variants=JSON.parse(readFileSync('icons/manifest.json','utf8'))
 assert.equal(variants.length,959)
@@ -63,6 +63,8 @@ async function run(engine){
   await p.evaluate(()=>document.fonts.ready)
   assert.deepEqual(await loadedWeights(p),['400:loaded','700:loaded'])
   assert.equal(await p.locator('#launcher img').count(),18)
+  assert(await p.locator('#launcher .palm-app-icon').evaluateAll(icons=>icons.length===18&&icons.every(icon=>
+    getComputedStyle(icon).maskImage.includes('-mono.svg') && getComputedStyle(icon.firstChild).visibility==='hidden')))
   assert(await p.locator('#launcher img').evaluateAll(images=>images.every(img=>img.naturalWidth===64&&img.naturalHeight===44)))
   assert.equal(await p.textContent('#intro p'),'A design system for faithfully recreating PalmOS for modern devices.')
   assert.equal(await p.locator('.tree a[aria-current=location]').getAttribute('href'),'#intro')
@@ -137,6 +139,7 @@ async function run(engine){
     assert(await p.evaluate(()=>[...document.links].filter(a=>a.hash).every(a=>document.getElementById(a.hash.slice(1)))))
   }
   await click('[data-theme=tungsten]')
+  assert(await p.locator('#launcher img').evaluateAll(images=>images.every(img=>getComputedStyle(img).visibility==='visible'&&getComputedStyle(img.parentElement).maskImage==='none')))
   await click('[data-open=set-date]')
   if(engine===chromium)await p.locator('#set-date').screenshot({path:'artifacts/date-picker-'+width+'.png'})
   await click('#set-date [aria-label="Next year"]')

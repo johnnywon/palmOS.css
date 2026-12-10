@@ -117,7 +117,11 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:.86rem/1.5 ui-mono
 }
 @media(max-width:25rem){#tune{grid-template-columns:minmax(0,1fr)}}
 #launcher .specimen { width:22rem;max-width:100%;padding:0;border:0 }
-#demo>.palm-silk { max-width:22rem;margin-top:.6em }
+#demo>.palm-silk { max-width:22rem;margin:.6em auto 0 0 }
+@container palm-book (width < 23rem) {
+ #editor .palm-tools { order:1;flex-basis:100%;justify-content:center }
+ #editor .palm-titlebar { row-gap:0 }
+}
 #utilityBody { display:grid;gap:.5em }
 #utilityBody .keys { display:grid;gap:3px;grid-template-columns:repeat(4,1fr) }
 #utilityBody .letters { grid-template-columns:repeat(7,1fr) }

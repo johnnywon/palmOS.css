@@ -35,7 +35,7 @@ export function launcher(){
     <nav class="palm-launcher" aria-label="Applications">
 ${apps.map(([name,file,category,id])=>{
  const tag=id?'a':'button'
- return '      <'+tag+' '+(id?'href="#'+id+'"':'type="button" data-pad="'+file+'"')+' data-group="'+category+'"><img alt="" src="'+file+'.svg" width="64" height="44">'+name+'</'+tag+'>'
+ return '      <'+tag+' '+(id?'href="#'+id+'"':'type="button" data-pad="'+file+'"')+' data-group="'+category+'"><span class="palm-app-icon" style="--palm-mask:url('+file+'-mono.svg)"><img alt="" src="'+file+'.svg" width="64" height="44"></span>'+name+'</'+tag+'>'
 }).join('\n')}
     </nav>
     <div class="palm-rail" hidden><button class="palm-arrow" aria-label="Previous applications">▲</button><div class="palm-track"><span></span></div><button class="palm-arrow" aria-label="More applications">▼</button></div>
@@ -67,6 +67,7 @@ export const menus=`<nav class="palm-menubar" aria-label="Memo commands">
     <div>
       <button id="resetFilter">Show All</button>
       <button data-pad="find">Find…</button>
+      <button id="toggleWriting">Hide Writing Area</button>
       <button data-pad="clear">Clear Writing Area</button>
       <button data-pad="home" class="palm-separator">Applications</button>
     </div>

@@ -4,6 +4,18 @@
  const bar=document.querySelector('.palm-menubar'),menus=[...bar.querySelectorAll('details')]
  const panel=$('utility').querySelector('dialog'),body=$('utilityBody'),note=$('note')
  const category=device.querySelector('select')
+ const writing=$('demo').querySelector('.palm-silk'),toggle=$('toggleWriting')
+ const writingKey='palmOS.css.memo.hideWriting'
+ function setWritingHidden(hidden){
+   writing.hidden=hidden
+   toggle.textContent=hidden?'Show Writing Area':'Hide Writing Area'
+ }
+ try { setWritingHidden(localStorage.getItem(writingKey)==='true') } catch { /* Visible by default */ }
+ toggle.onclick=()=>{
+   setWritingHidden(!writing.hidden)
+   try { localStorage.setItem(writingKey,String(writing.hidden)) } catch { /* Session only */ }
+   toggle.closest('details').querySelector('summary').focus()
+ }
  const clock=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'})
  function tick(){device.querySelector('time').textContent=clock.format(new Date()).toLowerCase()}
  tick()

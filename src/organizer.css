@@ -14,6 +14,11 @@
 }
 .palm .palm-device .palm-launcher img { width:64px;height:44px;max-width:100%;object-fit:contain }
 .palm .palm-device .palm-launcher :is(a,button):hover { color:var(--palm-paper);background:var(--palm-accent);text-decoration:none }
+.palm .palm-app-icon { display:grid;width:64px;max-width:100%;height:44px }
+.palm:not([data-palm-theme=tungsten]) .palm-app-icon {
+ background:currentColor;mask:var(--palm-mask) center / contain no-repeat
+}
+.palm:not([data-palm-theme=tungsten]) .palm-app-icon img { visibility:hidden }
 .palm .palm-device .palm-arrow { min-width:25px;min-height:28px }
 .palm .palm-silk {
  width:100%;margin-inline:auto;display:grid;grid-template-columns:clamp(45px,16%,62px) 1fr clamp(45px,16%,62px);

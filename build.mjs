@@ -38,7 +38,23 @@ for(const file of ['demo.js','controls.js','organizer.js','device.svg','site.css
 copy('LICENSE','_site/LICENSE')
 copy('type/OFL.txt','_site/grid-license.txt')
 // Only the images used by the documentation belong in the Pages artifact.
-for(const [,file] of apps)copy('icons/svg/'+file+'.svg','_site/'+file+'.svg')
+const variants=JSON.parse(read('icons/manifest.json','utf8'))
+for(const [,file] of apps){
+  copy('icons/svg/'+file+'.svg','_site/'+file+'.svg')
+  const color=variants.find(icon=>icon.id===file)
+  const mono=variants.find(icon=>icon.app===color.app && icon.resource===color.resource &&
+    icon.number===color.number && icon.bits===1 && icon.width===32 && icon.height===22)
+  if(!mono)throw Error('Missing monochrome icon for '+file)
+  // Only ink pixels belong in the mask. Unlit pixels reveal the display.
+  // Tour's 1-bit resource is a placeholder X. Retain the signpost and
+  // shadow from its color artwork, with the same two display states.
+  const tour=file==='quick-tour'
+  const svg=read('icons/svg/'+(tour?file:mono.id)+'.svg','utf8')
+    .replace(/<path fill="(#[a-f0-9]+)"[^>]*\/>/g,(path,fill)=>
+      fill==='#000000'||(tour&&['#646464','#6498cc','#306498','#003098','#003064'].includes(fill))
+        ?path.replace(fill,'#000000'):'')
+  write('_site/'+file+'-mono.svg',svg)
+}
 const launcher=home()
 const organizer=`<div class="palm-organizer">
   <div class="palm-panes">
@@ -149,7 +165,7 @@ const parts={
 npmInstall:source('npm install github:johnnywon/palmOS.css#v1.8.0'),
 npmImport:source('import "palmos.css/dist/palmOS.css"'),
 cdn:source('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/johnnywon/palmOS.css@v1.8.0/dist/palmOS.min.css">'),
-menus,pad,launcher,launcherCode:source(wrap(launcher.replaceAll('src="','src="https://johnnywon.github.io/palmOS.css/'))),organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
+menus,pad,launcher,launcherCode:source(wrap(launcher.replaceAll('src="','src="https://johnnywon.github.io/palmOS.css/').replaceAll('url(','url(https://johnnywon.github.io/palmOS.css/'))),organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
 custom:source('.palm {\n  --palm-paper: #c7d0ae;\n  --palm-ink: #192219;\n  --palm-accent: var(--palm-ink);\n  --palm-rule: #717c60;\n  --palm-font: "palmOS.css Grid", Geneva, Arial, sans-serif;\n  --palm-size: 1.125rem;\n  --palm-leading: 1.5em;\n  --palm-measure: 60ch;\n  --palm-gap: .5rem;\n}'),
 links:treeLinks(componentExamples),typeLinks:treeLinks(typeExamples),
 examples:specimens(componentExamples),typeExamples:specimens(typeExamples)}

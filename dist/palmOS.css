@@ -149,7 +149,22 @@
   border-radius:.42em .42em 0 0; list-style:none
 }
 .palm summary::-webkit-details-marker { display:none }
-.palm .palm-category { border:0; direction:rtl; font-weight:var(--palm-regular); padding:0 .2em }
+/* Palm category triggers put a stepped arrow immediately before the label. */
+.palm .palm-category {
+  appearance:none; field-sizing:content; border:0; font-weight:var(--palm-regular);
+  padding-inline:1.05em .25em; min-inline-size:2.75rem;
+  background:
+    linear-gradient(currentColor 0 0) .15em calc(50% - .15em)/.7em .1em,
+    linear-gradient(currentColor 0 0) .25em calc(50% - .05em)/.5em .1em,
+    linear-gradient(currentColor 0 0) .35em calc(50% + .05em)/.3em .1em,
+    linear-gradient(currentColor 0 0) .45em calc(50% + .15em)/.1em .1em;
+  background-repeat:no-repeat
+}
+.palm .palm-category:enabled:is(:active,:open) { color:var(--palm-paper); background-color:var(--palm-accent) }
+.palm .palm-category option { color:var(--palm-ink); background:var(--palm-paper) }
+@media (forced-colors:active) {
+  .palm .palm-category { appearance:auto; background:none; padding-inline:.2em }
+}
 .palm .palm-menu { position:relative }
 .palm .palm-menu > :last-child {
   position:absolute; z-index:3; top:100%; left:0; background:var(--palm-paper); border:2px solid;
@@ -314,6 +329,11 @@
 }
 .palm .palm-device .palm-launcher img { width:64px;height:44px;max-width:100%;object-fit:contain }
 .palm .palm-device .palm-launcher :is(a,button):hover { color:var(--palm-paper);background:var(--palm-accent);text-decoration:none }
+.palm .palm-app-icon { display:grid;width:64px;max-width:100%;height:44px }
+.palm:not([data-palm-theme=tungsten]) .palm-app-icon {
+ background:currentColor;mask:var(--palm-mask) center / contain no-repeat
+}
+.palm:not([data-palm-theme=tungsten]) .palm-app-icon img { visibility:hidden }
 .palm .palm-device .palm-arrow { min-width:25px;min-height:28px }
 .palm .palm-silk {
  width:100%;margin-inline:auto;display:grid;grid-template-columns:clamp(45px,16%,62px) 1fr clamp(45px,16%,62px);

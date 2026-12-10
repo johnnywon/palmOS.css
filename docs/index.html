@@ -55,8 +55,8 @@
 </section>
 <section id="launcher" class="example">
 <h2>Launcher</h2>
-<div class="palm specimen" data-palm-theme="tungsten"><!--launcher--></div>
-<p>Scroll for more apps. Draw below the screen, or tap <strong>abc</strong> or <strong>123</strong> to type. Use Menu to clear the pad. The screen follows the Tungsten W. The writing area follows the earlier Palm organizer layout.</p>
+<div class="palm specimen"><!--launcher--></div>
+<p>Scroll for more apps. Draw below the screen, or tap <strong>abc</strong> or <strong>123</strong> to type. Use Menu to clear the pad. Classic LCD and Paper use the original 1-bit icons. Choose Tungsten for color. The writing area follows the earlier Palm organizer layout.</p>
 <details><summary>View HTML</summary><!--launcherCode--></details>
 </section>
 <section id="memo">
@@ -78,12 +78,12 @@
 <section class="palm-pane" id="editor">
 <header class="palm-titlebar"><h3>Record</h3>
 <div class="palm-tools"><button aria-label="Previous memo" id="prev">◀</button><span id="count"></span><button aria-label="Next memo" id="next">▶</button></div>
-<select aria-label="Memo category" id="category"><option>Personal</option><option>Business</option><option>Unfiled</option></select></header>
+<select class="palm-category" aria-label="Memo category" id="category"><option>Personal</option><option>Business</option><option>Unfiled</option></select></header>
 <textarea class="palm-ruled" id="note" aria-label="Memo text" rows="8" placeholder="Write a memo…"></textarea>
 <footer class="palm-actions"><button class="palm-default" id="done">Done</button><button id="details">Details</button><button id="cancel">Cancel</button></footer>
 </section></div></div>
 <!--pad-->
-<dialog id="info" aria-labelledby="infoTitle"><header id="infoTitle">Memo Details</header><form method="dialog"><label>Category <select id="detailCategory"><option>Personal</option><option>Business</option><option>Unfiled</option></select></label>
+<dialog id="info" aria-labelledby="infoTitle"><header id="infoTitle">Memo Details</header><form method="dialog"><label>Category <select class="palm-category" id="detailCategory"><option>Personal</option><option>Business</option><option>Unfiled</option></select></label>
 <div class="palm-actions"><button value="ok">OK</button><button value="cancel">Cancel</button><button value="delete" id="remove">Delete…</button></div></form></dialog>
 <dialog id="confirm" aria-labelledby="question"><header id="question">Delete Memo</header><form method="dialog"><p>Delete the current memo?</p><div class="palm-actions"><button value="cancel" autofocus>Cancel</button><button value="yes">Delete</button></div></form></dialog>
 </div>
