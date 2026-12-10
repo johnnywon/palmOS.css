@@ -18,6 +18,7 @@ export function projectFooter(page) {
     <div class="project-legal">
       <span>Independent project. Unaffiliated with Palm.</span>
       <a href="${site}LICENSE">MIT license</a>
-    </div>
+    </div>${onDuo ? `
+    <div class="skin-credit">Interactive concept with a CSS 3D skin adapted from <a href="https://github.com/doan-labs/duo">Doan Labs’ Duo</a>.</div>` : ''}
   </div>`
 }

@@ -1,5 +1,7 @@
 # palmOS.css on a folding Duo
 
+[![Open iPhone Duo running the Tungsten launcher](preview.png)](https://johnnywon.github.io/palmOS.css/duo/)
+
 Run `npm run duo` from the palmOS.css root, then open http://localhost:4186/.
 The server only listens on loopback. The Pages build also generates a standalone [Duo demo](https://johnnywon.github.io/palmOS.css/duo/).
 Run `node duo/check.mjs` with the server running and Playwright Chromium installed.

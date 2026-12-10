@@ -4,7 +4,7 @@ Palm OS components, themes, and fonts in CSS. No runtime dependencies.
 
 [Docs](https://johnnywon.github.io/palmOS.css/) · [iPhone Duo demo](https://johnnywon.github.io/palmOS.css/duo/) · [npm](https://www.npmjs.com/package/palmos.css) · [Minified CSS](https://johnnywon.github.io/palmOS.css/palmOS.min.css)
 
-![Tungsten W launcher](docs/preview.png)
+[![Classic LCD and Tungsten launchers](docs/preview.png)](https://johnnywon.github.io/palmOS.css/)
 
 ## Install
 

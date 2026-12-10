@@ -57,7 +57,6 @@ spine.onpointermove=e=>{
 }
 spine.onpointerup=e=>{if(Math.abs(e.clientX-drag.x)<4)move(angle===180?0:180)}
 new ResizeObserver(()=>render(angle)).observe(stage)
-$('#about').onclick=()=>$('#credits').showModal()
 const now=()=>new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toLowerCase()
 const memoKey='duo.memo',taskKey='duo.tasks'
 const notesKey='duo.notes'
