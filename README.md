@@ -22,7 +22,7 @@ The demo uses JavaScript for editing, navigation and local storage. Saved memos 
 
 Both CSS downloads include Palm CSS Grid and Smooth, each in regular and bold as WOFF2 data URLs. The original proportional letters use a seven-row cap height and five-row lowercase body. At the default 18px size, each design cell spans two CSS pixels. Text remains selectable and zoomable. The 394 characters in each weight cover printable ASCII, Latin-1, Latin Extended-A, punctuation and arrows. Other scripts fall back to installed fonts.
 
-Use `data-palm-font="smooth"` for rounded vector lettering. Grid is the default. For system typography, use `<section class="palm" data-palm-font="system">`. Sites with a restrictive Content Security Policy need to allow `data:` for font-src and img-src to use the embedded fonts and icons. No external resources are required by the library.
+Use `data-palm-font="smooth"` for Grid lettering with slightly rounded corners. At the text optical size, both styles share the same spacing and glyph bounds. Grid is the default. For system typography, use `<section class="palm" data-palm-font="system">`. Sites with a restrictive Content Security Policy need to allow `data:` for font-src and img-src to use the embedded fonts and icons. No external resources are required by the library.
 
 Use `<span class="palm-icon palm-icon-date" aria-hidden="true"></span>` alongside an accessible label. Icon suffixes are `start`, `todo`, `date`, `controls`, `article` and `themes-doc`.
 

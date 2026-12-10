@@ -25,3 +25,18 @@ for path in sorted(Path(__file__).parent.glob('*.woff2')):
             assert g.yMax <= font['OS/2'].usWinAscent,hex(cp)
             assert g.yMin >= -font['OS/2'].usWinDescent,hex(cp)
         print(path.name,len(cmap),'verified')
+
+# The Smooth text cut must remain interchangeable with Grid, including its
+# spacing, outlines' bounding boxes and holes in letters like B and O.
+for weight in ('Regular','Bold'):
+    root = Path(__file__).parent
+    with TTFont(root/(weight+'.woff2')) as grid, TTFont(root/('Smooth'+weight+'.woff2')) as smooth:
+        assert grid.getBestCmap() == smooth.getBestCmap()
+        for cp, key in grid.getBestCmap().items():
+            assert grid['hmtx'][key] == smooth['hmtx'][key], chr(cp)
+            a,b = grid['glyf'][key], smooth['glyf'][key]
+            assert a.numberOfContours == b.numberOfContours
+            if a.numberOfContours:
+                assert (a.xMin,a.yMin,a.xMax,a.yMax) == (b.xMin,b.yMin,b.xMax,b.yMax),chr(cp)
+                assert any(not (flag & 1) for flag in b.flags),chr(cp)
+        print(weight,'Grid and Smooth text metrics match')

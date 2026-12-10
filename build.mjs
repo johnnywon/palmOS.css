@@ -61,7 +61,7 @@ const examples=[
   <p>Łódź · Žilina · İstanbul · Café</p>
   <p><strong>Saturday, May 7</strong></p>
   <p>0123456789 · £12.50 · €20 · ₹50</p>
-</div>`,'Choose smooth for curved letterforms at any zoom level. The type setting is independent of the theme.'],
+</div>`,'Smooth keeps the pixel steps of Grid and rounds just the corners. The type setting is independent of the theme.'],
 ['optical','Optical sizes',`<div class="palm" data-palm-font="smooth">
   <p data-palm-optical="small">Small · Field notes 0123</p>
   <p data-palm-optical="text">Text · Field notes 0123</p>
@@ -106,7 +106,7 @@ const examples=[
 </div>
 <dialog id="about" aria-labelledby="about-title">
   <header id="about-title">About</header>
-  <form method="dialog"><p>palm.css 1.4</p><button>OK</button></form>
+  <form method="dialog"><p>palm.css 1.4.1</p><button>OK</button></form>
 </dialog>`,'Modern browsers support commandfor. For older browsers, call showModal() on the dialog and restore focus to its trigger on close.'],
 ['article','Reading view',`<article>
   <header class="palm-titlebar"><h3>Field notes</h3></header>

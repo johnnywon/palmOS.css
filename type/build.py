@@ -1,6 +1,6 @@
 """Build the Grid and Smooth TrueType families. Run from the repo root."""
 from pathlib import Path
-from smooth import smooth
+from smooth import rounded
 from instruments import digits, segment_digit, symbols
 from fontTools.varLib.featureVars import addFeatureVariations
 from unicodedata import normalize
@@ -53,11 +53,11 @@ def drawing(char):
         width = max(width, max(x for x,y in shape)+1)
     if char == '1':
         shape = {(x+1,y) for x,y in shape}
-    return shape, 4 if char.isdecimal() and char.isascii() else width, extras
+    return shape, 4 if char.isdecimal() and char.isascii() else width
 
 # A double grid keeps a half-cell counter open in bold. Merge shared
 # edges, including those between strokes, before emitting contours.
-def outline(points, bold):
+def contours(points, bold):
     pixels = {(2*x+dx,2*y+dy) for x,y in points
               for dx in range(2+bold) for dy in range(2+bold)}
     sides = set()
@@ -66,7 +66,6 @@ def outline(points, bold):
         for a,b in zip(corners,corners[1:]):
             if (b,a) in sides: sides.remove((b,a))
             else: sides.add((a,b))
-    pen = TTGlyphPen(None)
     while sides:
         a,b = min(sides)
         start = a
@@ -80,6 +79,15 @@ def outline(points, bold):
             if (dx,dy)!=(u,v): loop.append(b)
             sides.remove((b,c))
             a,b = b,c
+        yield loop
+
+
+def outline(loops, optical=None):
+    pen = TTGlyphPen(None)
+    if optical is not None:
+        rounded(pen, loops, optical)
+        return pen.glyph()
+    for loop in loops:
         pen.moveTo(tuple(i*64 for i in loop[0]))
         for pt in loop[1:]: pen.lineTo(tuple(i*64 for i in pt))
         pen.closePath()
@@ -105,28 +113,32 @@ for variant,bold in [('Grid',0),('Grid',1),('Smooth',0),('Smooth',1),('Calculato
     fb.setupCharacterMap(cmap)
     glyphs, metrics = {}, {}
     for cp,name in [(None,'.notdef'),*cmap.items()]:
-        shape,width,extras = drawing(chr(cp)) if cp else (cells([15,9,9,9,9,9,15]),4,set())
+        shape,width = drawing(chr(cp)) if cp else (cells([15,9,9,9,9,9,15]),4)
         if variant=='Calculator' and cp and chr(cp) in digits:
             glyphs[name],metrics[name]=segment_digit(chr(cp))
             continue
+        loops = list(contours(shape,bold))
+        advance = (width*2+2+bold)*64 if width else 512
+        bearing = min((x*128 for x,y in shape),default=0)
         if variant=='Smooth' and cp and shape:
             if chr(cp).isalpha() or chr(cp) in '0123456789!?&()':
                 for cut,value in cuts.items():
                     target=name+'.'+cut
                     substitutions[cut][name]=target
-                    glyphs[target],metrics[target]=smooth(chr(cp),shape,bold,extras,value)
-            glyphs[name],metrics[name]=smooth(chr(cp),shape,bold,extras)
-            continue
-        glyphs[name] = outline(shape,bold)
-        metrics[name] = ((width*2+2+bold)*64 if width else 512,
-                         min((x*128 for x,y in shape),default=0))
+                    glyphs[target]=outline(loops,value)
+                    metrics[target]=(advance-24*value,bearing+4*value)
+            glyphs[name]=outline(loops,0)
+        else:
+            glyphs[name]=outline(loops)
+        metrics[name]=(advance,bearing)
     fb.setupGlyphOrder(['.notdef',*cmap.values(),*(key for mapping in substitutions.values() for key in mapping.values())])
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=1152,descent=-384,lineGap=0)
+    version = "1.401" if cuts else "1.400"
     fb.setupNameTable(dict(familyName=family,styleName=style,fullName=family+' '+style,
-        uniqueFontIdentifier='1.400;palm.css;'+ps,psName=ps,
-        version='Version 1.400',copyright='Copyright 2026 The palm.css Authors',
+        uniqueFontIdentifier=version+';palm.css;'+ps,psName=ps,
+        version='Version '+version,copyright='Copyright 2026 The palm.css Authors',
         licenseDescription=(root/'OFL.txt').read_text(),licenseInfoURL='https://openfontlicense.org/'))
     fb.setupOS2(sTypoAscender=1152,sTypoDescender=-384,sTypoLineGap=0,
         usWinAscent=1536,usWinDescent=384,usWeightClass=700 if bold else 400,
@@ -150,7 +162,7 @@ for variant,bold in [('Grid',0),('Grid',1),('Smooth',0),('Smooth',1),('Calculato
         addFeatureVariations(fb.font,[([{'opsz':(-1,-0.4)}],substitutions['small']),
             ([{'opsz':(0.45,1)}],substitutions['display'])])
     fb.setupPost()
-    fb.font['head'].fontRevision = 1.4
+    fb.font['head'].fontRevision = float(version)
     fb.font['head'].macStyle = bold
     fb.font.recalcTimestamp = False
     fb.font['head'].created = fb.font['head'].modified = 3800000000
