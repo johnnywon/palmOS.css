@@ -58,3 +58,7 @@ pre{margin:0;padding:1.1em;white-space:pre-wrap;overflow-wrap:anywhere;font: .9r
  #editor .palm-tools button{min-width:44px}
  #editor .palm-titlebar{row-gap:.3rem}
 }
+/* Keep all six sample rows visible when touch targets grow. */
+@media (pointer:coarse),(max-width:44rem) {
+  #records{flex-basis:calc(6 * var(--palm-hit));height:calc(6 * var(--palm-hit));max-height:max(55dvh,calc(6 * var(--palm-hit)))}
+}
