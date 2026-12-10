@@ -18,7 +18,17 @@ The stylesheet has no runtime dependencies. Apply the wrapper to a section or th
 
 The demo uses JavaScript for editing, navigation and local storage. Saved memos stay in the browser. Avoid sensitive data on shared devices. Current browsers with container queries and :has() are recommended.
 
-## Typography in v1.5
+## Tungsten W controls in v1.7
+
+[Try the pickers and controls](https://johnnywon.github.io/palmOS.css/?theme=tungsten#pickers). The examples follow screens observed while running the English Tungsten W ROM. See the [design notes](https://johnnywon.github.io/palmOS.css/references.html) for the source of each pattern and the web adaptations.
+
+- Use `.palm-picker` on a dialog with `.palm-months`, `.palm-days` or `.palm-clock`. The Preferences example shows date and time selection.
+- Use `.palm-tabs` for segmented views, `.palm-tree` for nested categories and `.palm-scroll` for scrollable content. Checkboxes, radio buttons, ranges and progress bars use native HTML.
+- Use `.palm-alert`, `.palm-reminder`, `.palm-steps`, `.palm-busy` and `.palm-empty` for feedback.
+
+Copy a specimen from View HTML. For the same interactions, save [controls.js](https://johnnywon.github.io/palmOS.css/controls.js) alongside it and include `<script defer src="controls.js"></script>`. This optional demo script assumes one instance of each example with its original IDs. HotSync and reminders are simulations. Connect your own application logic for production.
+
+## Typography
 
 Apply the `.palm` wrapper once. The default Grid typeface and standard 18px scale follow the browser’s root font size. Use `data-palm-size="small"` (16px) or `data-palm-size="large"` (22px) to change the entire interface. Density controls spacing, independently of type size. [Preview settings and copy HTML](https://johnnywon.github.io/palmOS.css/#type).
 

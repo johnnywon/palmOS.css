@@ -1,3 +1,4 @@
+import {controls} from './docs/controls.mjs'
 import {readFileSync as read,writeFileSync as write,mkdirSync,copyFileSync as copy} from 'node:fs'
 import CleanCSS from 'clean-css'
 for(const dir of ['dist','_site'])mkdirSync(dir,{recursive:true})
@@ -20,7 +21,7 @@ const faces = ['Grid','Smooth','Calculator'].flatMap(variant=>(variant==='Calcul
   font-display:swap;
   src:url("data:font/woff2;base64,${read('type/'+(variant==='Grid'?'':variant)+style+'.woff2').toString('base64')}") format("woff2");
 }`)).join('\n')
-const css=['base','typography','layout'].map(name=>read('src/'+name+'.css','utf8')).join('\n') +
+const css=['base','typography','layout','controls'].map(name=>read('src/'+name+'.css','utf8')).join('\n') +
   '/*! palmOS.css Grid, Smooth and Calculator | Copyright 2026 The palmOS.css Authors | SIL OFL 1.1, license embedded in each font */\n' + iconStyles + '\n' + faces + '\n'
 const min=new CleanCSS({level:1}).minify(css)
 if(min.errors.length)throw Error(min.errors.join())
@@ -28,7 +29,7 @@ for(const [name,content] of [['palmOS.css',css],['palmOS.min.css',min.styles]]){
   write('dist/'+name,content)
   copy('dist/'+name,'_site/'+name)
 }
-for(const file of ['demo.js','device.svg','site.css','references.html','preview.png'])copy('docs/'+file,'_site/'+file)
+for(const file of ['demo.js','controls.js','device.svg','site.css','references.html','preview.png'])copy('docs/'+file,'_site/'+file)
 copy('LICENSE','_site/LICENSE')
 copy('type/OFL.txt','_site/grid-license.txt')
 const launcher='<nav class="palm-launcher" aria-label="Applications">\n'+icons.map(([name,id])=>
@@ -50,6 +51,7 @@ const organizer=`<div class="palm-organizer">
   </div>
 </div>`
 const examples=[
+...controls,
 ['typography','palmOS.css Grid',`<header class="palm-titlebar"><h3>Memo Details</h3></header>
 <p>Łódź · Žilina · İstanbul · Café</p>
 <p><strong>Saturday, May 7</strong></p>
@@ -104,7 +106,7 @@ const examples=[
 </div>
 <dialog id="about" aria-labelledby="about-title">
   <header id="about-title">About</header>
-  <form method="dialog"><p>palmOS.css 1.5</p><button>OK</button></form>
+  <form method="dialog"><p>palmOS.css 1.7</p><button>OK</button></form>
 </dialog>`,'Modern browsers support commandfor. For older browsers, call showModal() on the dialog and restore focus to its trigger on close.'],
 ['ledger','Expense report',`<header class="palm-titlebar"><h3>Expenses</h3></header>
 <table aria-label="Travel expenses">
