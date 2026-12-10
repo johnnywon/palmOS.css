@@ -117,7 +117,21 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:.86rem/1.5 ui-mono
 }
 @media(max-width:25rem){#tune{grid-template-columns:minmax(0,1fr)}}
 #launcher .specimen { width:22rem;max-width:100%;padding:0;border:0 }
-#demo>.palm-silk { max-width:22rem;margin:.6em auto 0 0 }
+#panes { display:grid;grid-template-columns:minmax(0,1fr) }
+#panes>.palm-silk { max-width:22rem;margin:.6em auto 0 }
+.memo-settings { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 1rem }
+.memo-settings label { display:flex;align-items:center;gap:.4rem;min-height:44px;cursor:pointer;font-size:.9rem }
+#showWriting { margin:0;accent-color:#21281e;inline-size:1rem;block-size:1rem }
+@container palm-book (width < 44rem) {
+ #panes[data-view=list]>#editor,#panes[data-view=editor]>:first-child { display:none }
+}
+@container palm-book (width >= 44rem) {
+ #panes { grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:1rem;grid-template-rows:1fr auto }
+ #panes>:first-child { grid-row:1 / -1;border-inline-end:1px solid var(--palm-rule);padding-inline-end:1rem }
+ #panes>.palm-silk { grid-column:2 }
+ #records { max-height:none }
+ #panes>:first-child footer { margin-block-start:auto }
+}
 @container palm-book (width < 23rem) {
  #editor .palm-tools { order:1;flex-basis:100%;justify-content:center }
  #editor .palm-titlebar { row-gap:0 }

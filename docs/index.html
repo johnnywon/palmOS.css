@@ -67,7 +67,7 @@
 
 <!--menus-->
 <div class="palm-organizer">
-<div class="palm-panes" data-view="list" id="panes">
+<div data-view="list" id="panes">
 <section class="palm-pane">
 <header class="palm-titlebar"><h3>Memo</h3>
 <select class="palm-category" id="filter" aria-label="Filter memos"><option>All</option><option>Personal</option><option>Business</option><option>Unfiled</option></select></header>
@@ -81,14 +81,16 @@
 <select class="palm-category" aria-label="Memo category" id="category"><option>Personal</option><option>Business</option><option>Unfiled</option></select></header>
 <textarea class="palm-ruled" id="note" aria-label="Memo text" rows="8" placeholder="Write a memo…"></textarea>
 <footer class="palm-actions"><button class="palm-default" id="done">Done</button><button id="details">Details</button><button id="cancel">Cancel</button></footer>
-</section></div></div>
+</section>
 <!--pad-->
+</div></div>
 <dialog id="info" aria-labelledby="infoTitle"><header id="infoTitle">Memo Details</header><form method="dialog"><label>Category <select class="palm-category" id="detailCategory"><option>Personal</option><option>Business</option><option>Unfiled</option></select></label>
 <div class="palm-actions"><button value="ok">OK</button><button value="cancel">Cancel</button><button value="delete" id="remove">Delete…</button></div></form></dialog>
 <dialog id="confirm" aria-labelledby="question"><header id="question">Delete Memo</header><form method="dialog"><p>Delete the current memo?</p><div class="palm-actions"><button value="cancel" autofocus>Cancel</button><button value="yes">Delete</button></div></form></dialog>
 </div>
 <noscript><div class="palm screen"><!--organizer--></div></noscript>
-<p id="status" role="status"></p></section>
+<div class="memo-settings"><p id="status" role="status"></p>
+<label hidden><input type="checkbox" id="showWriting" checked> Show touch area</label></div></section>
 <section id="components" class="chapter"><h2>Components</h2>
 <p>Open View HTML to copy an example. The pickers and other interactive demos use <a href="controls.js" download>optional JavaScript</a>.</p>
 <div class="examples"><!--examples--></div></section>

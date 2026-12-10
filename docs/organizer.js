@@ -5,15 +5,22 @@
  const panel=$('utility').querySelector('dialog'),body=$('utilityBody'),note=$('note')
  const category=device.querySelector('select')
  const writing=$('demo').querySelector('.palm-silk'),toggle=$('toggleWriting')
+ const showWriting=$('showWriting')
+ showWriting.parentElement.hidden=false
  const writingKey='palmOS.css.memo.hideWriting'
  function setWritingHidden(hidden){
    writing.hidden=hidden
+   showWriting.checked=!hidden
    toggle.textContent=hidden?'Show Writing Area':'Hide Writing Area'
  }
- try { setWritingHidden(localStorage.getItem(writingKey)==='true') } catch { /* Visible by default */ }
- toggle.onclick=()=>{
-   setWritingHidden(!writing.hidden)
+ try { setWritingHidden(localStorage.getItem(writingKey)==='true') } catch { setWritingHidden(false) }
+ function saveWritingHidden(hidden){
+   setWritingHidden(hidden)
    try { localStorage.setItem(writingKey,String(writing.hidden)) } catch { /* Session only */ }
+ }
+ showWriting.onchange=()=>saveWritingHidden(!showWriting.checked)
+ toggle.onclick=()=>{
+   saveWritingHidden(!writing.hidden)
    toggle.closest('details').querySelector('summary').focus()
  }
  const clock=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'})
