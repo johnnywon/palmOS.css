@@ -1,3 +1,4 @@
+import {checkMemoHistory} from './memo.regression-1.test.mjs'
 import {chromium,firefox,webkit} from 'playwright'
 import assert from 'node:assert/strict'
 import {mkdirSync,readFileSync,readdirSync} from 'node:fs'
@@ -66,6 +67,7 @@ async function run(engine){
   assert.equal(await p.locator('.tree a[aria-current=location]').getAttribute('href'),'#intro')
   assert.equal(await p.locator('.tree li li a').count(),24)
   await shot('list')
+  if(width===1440)await checkMemoHistory(p)
   if(width===1440){
     await click('.tree a[href="#pickers"]')
     await p.waitForSelector('.tree a[aria-current=location][href="#pickers"]')

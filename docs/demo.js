@@ -64,7 +64,9 @@ function openRecord(n){
   remember()
   if(current?.id) returnId=current.id
   current=n
-  if($('panes').dataset.view==='list') history.pushState({memo:true},'',location.href)
+  const state={memo:true,id:n.id}
+  if(history.state?.memo) history.replaceState(state,'',location.href)
+  else history.pushState(state,'',location.href)
   $('panes').dataset.view='editor'
   render()
   $('note').focus()
@@ -83,9 +85,20 @@ function finish(id){
 }
 window.addEventListener('popstate',e=>{
   if(returning){returning=false;return}
-  if(e.state?.memo){$('panes').dataset.view='editor';return}
-  remember()
-  list(current?.id||returnId)
+  if(e.state?.memo){
+    remember()
+    const record=e.state.id===''?blank():find(e.state.id)
+    if(!record){list(returnId);return}
+    current=record
+    if(record.id&&!visible().includes(record))$('filter').value='All'
+    $('panes').dataset.view='editor'
+    render()
+    return
+  }
+  if($('panes').dataset.view==='editor'){
+    remember()
+    list(current?.id||returnId)
+  }
 })
 window.addEventListener('beforeunload',e=>{
   remember()
