@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="site.css">
 <script defer src="demo.js"></script>
 <script defer src="controls.js"></script>
+<script defer src="organizer.js"></script>
 </head>
 <body>
 <nav class="contents" aria-label="Contents">
@@ -42,13 +43,20 @@
 </header>
 <section id="start">
 <h2>Get started</h2>
-<p>Use plain HTML and one stylesheet to build a PalmOS interface. <a href="https://github.com/johnnywon/palmOS.css">View on GitHub</a> · <a href="https://github.com/johnnywon/palmOS.css/releases/tag/v1.7.0">v1.7.0</a></p>
+<p>Use plain HTML and one stylesheet to build a PalmOS interface. <a href="https://github.com/johnnywon/palmOS.css">View on GitHub</a> · <a href="https://github.com/johnnywon/palmOS.css/tree/v1.8.0">v1.8.0</a></p>
 <p>Save <a href="palmOS.css" download>palmOS.css</a> or <a href="palmOS.min.css" download>palmOS.min.css</a> beside your page. Wrap your HTML in <code>.palm</code>.</p>
 <!--install-->
+<details class="recipe-install"><summary>Install with npm or use a CDN</summary>
+<p>Install the tagged GitHub version, then import the stylesheet in your app.</p>
+<!--npmInstall--><!--npmImport-->
+<p>Or put this link in the head of your page.</p>
+<!--cdn-->
+</details>
 </section>
 <section id="launcher" class="example">
 <h2>Launcher</h2>
-<div class="palm specimen"><!--launcher--></div>
+<div class="palm specimen" data-palm-theme="tungsten"><!--launcher--></div>
+<p>Scroll for more apps. Draw below the screen, or tap <strong>abc</strong> or <strong>123</strong> to type. Use Menu to clear the pad. The screen follows the Tungsten W. The writing area follows the earlier Palm organizer layout.</p>
 <details><summary>View HTML</summary><!--launcherCode--></details>
 </section>
 <section id="memo">
@@ -57,22 +65,24 @@
 <div id="themes" hidden role="group" aria-label="Color theme"><button aria-pressed="true" data-theme="classic">Classic LCD</button><button aria-pressed="false" data-theme="paper">Paper</button><button aria-pressed="false" data-theme="tungsten">Tungsten</button></div></div>
 <div class="palm screen" id="demo" hidden>
 
+<!--menus-->
 <div class="palm-organizer">
 <div class="palm-panes" data-view="list" id="panes">
 <section class="palm-pane">
-<header class="palm-titlebar"><details class="palm-menu"><summary>Memo</summary><div><button id="newMenu">New memo</button><button id="resetFilter">Show all</button></div></details>
+<header class="palm-titlebar"><h3>Memo</h3>
 <select class="palm-category" id="filter" aria-label="Filter memos"><option>All</option><option>Personal</option><option>Business</option><option>Unfiled</option></select></header>
 <ol class="palm-records" id="records"></ol>
 <p id="empty" hidden>No memos here. Choose New to write one.</p>
 <footer class="palm-actions"><button id="create">New</button></footer>
 </section>
 <section class="palm-pane" id="editor">
-<header class="palm-titlebar"><details class="palm-menu"><summary>Record</summary><div><button id="saveMenu">Done</button><button id="removeMenu">Delete memo…</button></div></details>
+<header class="palm-titlebar"><h3>Record</h3>
 <div class="palm-tools"><button aria-label="Previous memo" id="prev">◀</button><span id="count"></span><button aria-label="Next memo" id="next">▶</button></div>
 <select aria-label="Memo category" id="category"><option>Personal</option><option>Business</option><option>Unfiled</option></select></header>
 <textarea class="palm-ruled" id="note" aria-label="Memo text" rows="8" placeholder="Write a memo…"></textarea>
 <footer class="palm-actions"><button class="palm-default" id="done">Done</button><button id="details">Details</button><button id="cancel">Cancel</button></footer>
 </section></div></div>
+<!--pad-->
 <dialog id="info" aria-labelledby="infoTitle"><header id="infoTitle">Memo Details</header><form method="dialog"><label>Category <select id="detailCategory"><option>Personal</option><option>Business</option><option>Unfiled</option></select></label>
 <div class="palm-actions"><button value="ok">OK</button><button value="cancel">Cancel</button><button value="delete" id="remove">Delete…</button></div></form></dialog>
 <dialog id="confirm" aria-labelledby="question"><header id="question">Delete Memo</header><form method="dialog"><p>Delete the current memo?</p><div class="palm-actions"><button value="cancel" autofocus>Cancel</button><button value="yes">Delete</button></div></form></dialog>
@@ -123,6 +133,11 @@
 <p>General preferences supplied the overhanging check mark. Edit Categories supplied the warning panel. HotSync supplied the three-stage connection display and its Tips dialog. The demo uses original symbols, simulated transfers and a five-second snooze. Find supplied the ruled group headings in empty results.</p>
 <p>The brightness slider follows figure 5.23 of the guidelines. The contrast control uses the same treatment. The scroll rail combines the Memo editor with the guidelines on pages 151–155. Radio buttons, nested categories, the percentage bar, the hourglass and extra help text are web adaptations. The ROM and captured screens stay private.</p>
 <p>Inspired by <a href="https://jdan.github.io/98.css/">98.css</a>. palmOS.css Grid, Smooth and Calculator are original typefaces, distributed under the <a href="grid-license.txt">SIL Open Font License 1.1</a>. Independent project, unaffiliated with Palm.</p></details>
+<div class="palm" id="utility" data-palm-theme="tungsten">
+<dialog aria-labelledby="utilityTitle" class="palm-picker"><header id="utilityTitle"></header>
+<div id="utilityBody"></div>
+<form method="dialog" class="palm-actions"><button>Done</button></form>
+</dialog></div>
 </main>
 <footer class="end">
   <section class="palm send" id="send" aria-labelledby="sendHeading">

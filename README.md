@@ -2,7 +2,7 @@
 
 A design system for faithfully recreating PalmOS for modern devices. Try [Memo Pad and the component gallery](https://johnnywon.github.io/palmOS.css/).
 
-![Tungsten W launcher and Memo Pad](docs/preview.png)
+![Tungsten W launcher and writing area](https://raw.githubusercontent.com/johnnywon/palmOS.css/main/docs/preview.png)
 
 [Download palmOS.css](https://johnnywon.github.io/palmOS.css/palmOS.css) or [the minified stylesheet](https://johnnywon.github.io/palmOS.css/palmOS.min.css). Save it next to your page.
 
@@ -18,7 +18,21 @@ The stylesheet has no runtime dependencies. Apply the wrapper to a section or th
 
 The demo uses JavaScript for editing, navigation and local storage. Saved memos stay in the browser. Avoid sensitive data on shared devices. Current browsers with container queries and :has() are recommended.
 
-## Tungsten W controls in v1.7
+## Installation
+
+Run `npm install github:johnnywon/palmOS.css#v1.8.0` and import `palmos.css/dist/palmOS.css` from your app. For a plain HTML page you can use the pinned CDN link instead.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/johnnywon/palmOS.css@v1.8.0/dist/palmOS.min.css">
+```
+
+## Home screen and menus
+
+[Open the launcher](https://johnnywon.github.io/palmOS.css/?theme=tungsten#launcher) to browse the Tungsten W apps. The writing area below it follows earlier Palm organizers. Draw with a pointer, or tap abc or 123 for an on-screen keyboard. The drawing stays in memory until cleared or reloaded. Handwriting recognition and device networking are outside the demo.
+
+The stylesheet provides `.palm-device`, `.palm-silk`, `.palm-writing` and `.palm-menubar`. The demo supplies the application logic. In Memo Pad, open a menu and use the arrow keys to move, Escape to close, or the displayed command letter. Beam and Send offer a local text export.
+
+## Tungsten W controls
 
 [Try the pickers and controls](https://johnnywon.github.io/palmOS.css/?theme=tungsten#pickers). The examples follow screens observed while running the English Tungsten W ROM. See the [design notes](https://johnnywon.github.io/palmOS.css/#credits) for the source of each pattern and the web adaptations.
 
@@ -74,4 +88,4 @@ Run `npx playwright install chromium firefox webkit` and `npm test`. Browser scr
 
 ## Credits
 
-Inspired by [98.css](https://jdan.github.io/98.css/) and the [Palm OS User Interface Guidelines](https://cs.uml.edu/~fredm/courses/91.308-spr05/files/palmdocs/uiguidelines.pdf). See [design notes and font credits](https://johnnywon.github.io/palmOS.css/#credits). Original code is MIT licensed. The [artwork notice](icons/NOTICE.txt) covers the launcher artwork. [palmOS.css Grid](type/) is licensed under the [SIL OFL 1.1](type/OFL.txt). Independent project, unaffiliated with Palm.
+Inspired by [98.css](https://jdan.github.io/98.css/) and the [Palm OS User Interface Guidelines](https://cs.uml.edu/~fredm/courses/91.308-spr05/files/palmdocs/uiguidelines.pdf). See [design notes and font credits](https://johnnywon.github.io/palmOS.css/#credits). Original code is MIT licensed. The [artwork notice](https://github.com/johnnywon/palmOS.css/blob/main/icons/NOTICE.txt) covers the launcher artwork. [palmOS.css Grid](https://github.com/johnnywon/palmOS.css/tree/main/type/) is licensed under the [SIL OFL 1.1](https://github.com/johnnywon/palmOS.css/blob/main/type/OFL.txt). Independent project, unaffiliated with Palm.

@@ -1,3 +1,4 @@
+import {apps,launcher as home,menus,pad} from './docs/home.mjs'
 import {buildIcons} from "./build-icons.mjs"
 import {controls} from './docs/controls.mjs'
 import {readFileSync as read,writeFileSync as write,mkdirSync,rmSync,copyFileSync as copy} from 'node:fs'
@@ -25,7 +26,7 @@ const faces = ['Grid','Smooth','Calculator'].flatMap(variant=>(variant==='Calcul
   font-display:swap;
   src:url("data:font/woff2;base64,${read('type/'+(variant==='Grid'?'':variant)+style+'.woff2').toString('base64')}") format("woff2");
 }`)).join('\n')
-const css=['base','typography','layout','controls'].map(name=>read('src/'+name+'.css','utf8')).join('\n') +
+const css=['base','typography','layout','controls','organizer'].map(name=>read('src/'+name+'.css','utf8')).join('\n') +
   '/*! palmOS.css Grid, Smooth and Calculator | Copyright 2026 The palmOS.css Authors | SIL OFL 1.1, license embedded in each font */\n' + iconStyles + '\n' + faces + '\n'
 const min=new CleanCSS({level:1}).minify(css)
 if(min.errors.length)throw Error(min.errors.join())
@@ -33,18 +34,12 @@ for(const [name,content] of [['palmOS.css',css],['palmOS.min.css',min.styles]]){
   write('dist/'+name,content)
   copy('dist/'+name,'_site/'+name)
 }
-for(const file of ['demo.js','controls.js','device.svg','site.css','preview.png'])copy('docs/'+file,'_site/'+file)
+for(const file of ['demo.js','controls.js','organizer.js','device.svg','site.css','preview.png'])copy('docs/'+file,'_site/'+file)
 copy('LICENSE','_site/LICENSE')
 copy('type/OFL.txt','_site/grid-license.txt')
 // Only the images used by the documentation belong in the Pages artifact.
-const apps=[
-  ['Calc','calc','calculator'],['Date Book','date-book','date'],['HotSync','hotsync','connection'],
-  ['Memo Pad','memo-pad','memo'],['Prefs','prefs','preferences'],['To Do List','to-do-list','todo']
-]
-const launcher='<nav class="palm-launcher" aria-label="Applications">\n'+apps.map(([name,file,id])=>{
-  copy('icons/svg/'+file+'.svg','_site/'+file+'.svg')
-  return '  <a href="#'+id+'"><img alt="" src="'+file+'.svg" style="width:64px;height:44px">'+name+'</a>'
-}).join('\n')+'\n</nav>'
+for(const [,file] of apps)copy('icons/svg/'+file+'.svg','_site/'+file+'.svg')
+const launcher=home()
 const organizer=`<div class="palm-organizer">
   <div class="palm-panes">
     <section>
@@ -116,7 +111,7 @@ const examples=[
 </div>
 <dialog id="about" aria-labelledby="about-title">
   <header id="about-title">About</header>
-  <form method="dialog"><p>palmOS.css 1.7</p><button>OK</button></form>
+  <form method="dialog"><p>palmOS.css 1.8</p><button>OK</button></form>
 </dialog>`,'Modern browsers support commandfor. For older browsers, call showModal() on the dialog and restore focus to its trigger on close.'],
 ['ledger','Expense report',`<header class="palm-titlebar"><h3>Expenses</h3></header>
 <table aria-label="Travel expenses">
@@ -150,7 +145,11 @@ const specimens=items=>items.map(([id,title,markup,note])=>{
   const attrs=['smooth','optical'].includes(id)?' data-palm-font="smooth"':''
   return `<section class="example" id="${id}"><h3>${title}</h3><div class="palm specimen"${attrs}>${markup}</div><details><summary>View HTML</summary>${source(wrap(markup,attrs))}</details>${note?'<p>'+note+'</p>':''}</section>`
 }).join('')
-const parts={launcher,launcherCode:source(wrap(launcher.replaceAll('src="','src="https://johnnywon.github.io/palmOS.css/'))),organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
+const parts={
+npmInstall:source('npm install github:johnnywon/palmOS.css#v1.8.0'),
+npmImport:source('import "palmos.css/dist/palmOS.css"'),
+cdn:source('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/johnnywon/palmOS.css@v1.8.0/dist/palmOS.min.css">'),
+menus,pad,launcher,launcherCode:source(wrap(launcher.replaceAll('src="','src="https://johnnywon.github.io/palmOS.css/'))),organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
 custom:source('.palm {\n  --palm-paper: #c7d0ae;\n  --palm-ink: #192219;\n  --palm-accent: var(--palm-ink);\n  --palm-rule: #717c60;\n  --palm-font: "palmOS.css Grid", Geneva, Arial, sans-serif;\n  --palm-size: 1.125rem;\n  --palm-leading: 1.5em;\n  --palm-measure: 60ch;\n  --palm-gap: .5rem;\n}'),
 links:treeLinks(componentExamples),typeLinks:treeLinks(typeExamples),
 examples:specimens(componentExamples),typeExamples:specimens(typeExamples)}

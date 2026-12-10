@@ -112,7 +112,7 @@ for(const [id,step] of [['prev',-1],['next',1]]) $(id).onclick=()=>{
   openRecord(rows[rows.findIndex(n=>n.id===current.id)+step])
 }
 $('cancel').onclick=()=>{drafts.delete(current.id);finish(current.id||returnId)}
-$('done').onclick=$('saveMenu').onclick=()=>{
+$('done').onclick=()=>{
   const text=$('note').value.trim()
   if(!text){$('note').focus();report('Enter memo text or choose Cancel.');return}
   const record={id:current.id||crypto.randomUUID(),text,category:$('category').value}
@@ -238,6 +238,7 @@ function applyType(){
     if(code)code.textContent=markup.replace(/^<div class="palm"[^>]*>/,'<div class="palm"'+attrs+'>')
   }
   $('send').dataset.palmTheme=theme
+  $('utility').dataset.palmTheme=theme
   $('setupLabel').textContent=['theme','font'].map(name=>fields[name].selectedOptions[0].textContent).join(' · ')
   $('manualLink').hidden=true
   $('copyStatus').textContent='Your memos stay private.'

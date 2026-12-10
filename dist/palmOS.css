@@ -297,6 +297,54 @@
   .palm .palm-tabs [aria-selected=true] { outline:2px solid Highlight; outline-offset:-2px }
   .palm .palm-track > span { background:ButtonText }
 }
+
+/* Launcher, silk-screen input area and organizer pull-down menus */
+.palm .palm-device { width:min(100%,22rem); border:2px solid var(--palm-ink); background:var(--palm-paper) }
+.palm .palm-device .palm-titlebar { justify-content:flex-start; gap:.5em }
+.palm .palm-device .palm-category { margin-left:auto; max-width:42% }
+.palm .palm-device .palm-titlebar button { border:0; border-radius:0 .4em 0 0; padding-inline:.4em }
+.palm .palm-battery { position:relative; width:3.3em; height:1em; border:2px solid; border-radius:.22em; background:linear-gradient(var(--palm-paper),var(--palm-rule) 24%,var(--palm-paper) 43%,var(--palm-accent) 78%,var(--palm-ink)) }
+.palm .palm-battery::after { content:"";position:absolute;left:100%;top:20%;height:60%;width:.22em;background:currentColor }
+.palm .palm-device .palm-scroll { --palm-row:calc(52px + 1.2em);height:calc(4 * var(--palm-row)) }
+.palm .palm-device .palm-launcher { padding:0; gap:0;grid-auto-rows:minmax(var(--palm-row),max-content);align-content:start;scroll-snap-type:y proximity }
+.palm .palm-device .palm-launcher :is(a,button) {
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;
+ border:0;border-radius:0;font:inherit;line-height:1.2;text-align:center;
+ padding:4px 0 3px;scroll-snap-align:start
+}
+.palm .palm-device .palm-launcher img { width:64px;height:44px;max-width:100%;object-fit:contain }
+.palm .palm-device .palm-launcher :is(a,button):hover { color:var(--palm-paper);background:var(--palm-accent);text-decoration:none }
+.palm .palm-device .palm-arrow { min-width:25px;min-height:28px }
+.palm .palm-silk {
+ width:100%;margin-inline:auto;display:grid;grid-template-columns:clamp(45px,16%,62px) 1fr clamp(45px,16%,62px);
+ grid-template-rows:repeat(2,minmax(48px,1fr));border-top:2px solid var(--palm-ink);padding-block:3px
+}
+.palm .palm-silk>button { display:grid;place-items:center;padding:0;border:0;min-height:44px }
+.palm .palm-silk svg { width:38px;height:38px;padding:4px;border-radius:50%;background:var(--palm-ink);color:var(--palm-paper) }
+.palm .palm-silk button:hover svg { background:var(--palm-accent) }
+.palm .palm-writing { grid-area:1/2/3/3;position:relative;border:2px solid;border-radius:5px;overflow:hidden;min-height:100px;aspect-ratio:2.15;width:100% }
+.palm .palm-writing::before,.palm .palm-writing::after { content:"";position:absolute;left:60%;border:5px solid transparent;border-top-color:currentColor;top:0;pointer-events:none }
+.palm .palm-writing::after { top:auto;bottom:0;transform:rotate(180deg) }
+.palm .palm-writing canvas { display:block;position:absolute;width:100%;height:100%;touch-action:none;cursor:crosshair }
+.palm .palm-writing button { position:absolute;bottom:0;left:0;min-height:36px;min-width:36px;padding:0;border:0;font-size:16px;font-weight:bold;transform:rotate(45deg) }
+.palm .palm-writing button+button { left:auto;right:0;transform:rotate(-45deg) }
+.palm .palm-menubar { position:relative;display:flex;align-items:stretch;border:2px solid;border-radius:.3em;margin-bottom:.55em;background:var(--palm-paper);z-index:5 }
+.palm .palm-menubar summary { display:flex;align-items:center;justify-content:center;min-height:var(--palm-hit);padding-inline:.48em;list-style:none;font-weight:bold }
+.palm .palm-menubar details[open]>summary,.palm .palm-menubar button:is(:hover,:focus-visible) { background:var(--palm-accent);color:var(--palm-paper) }
+.palm .palm-menubar details>div {
+ position:absolute;top:100%;left:0;background:var(--palm-paper);border:2px solid;box-shadow:3px 3px var(--palm-ink);width:min(100%,13em)
+}
+.palm .palm-menubar details:nth-child(2)>div { left:clamp(0px,100% - 13em,4.3em) }
+.palm .palm-menubar details:nth-child(3)>div { left:clamp(0px,100% - 13em,7.3em) }
+.palm .palm-menubar button { display:flex;align-items:center;justify-content:space-between;gap:.3em;width:100%;padding:.1em .35em;text-align:left;border:none;border-radius:0;font-weight:bold }
+.palm .palm-menubar .palm-separator { border-top:2px dotted }
+.palm .palm-menubar kbd { font:inherit;white-space:nowrap;border:0;padding:0 }
+@media(max-width:28rem){
+ .palm .palm-menubar details { flex:auto }
+ .palm .palm-menubar summary { padding-inline:.12em;font-size:min(1em,5vw) }
+ .palm .palm-device .palm-scroll,.palm .palm-device .palm-titlebar button { font-size:min(1em,4.7vw) }
+ .palm .palm-battery { width:2.2em }
+}
 /*! palmOS.css Grid, Smooth and Calculator | Copyright 2026 The palmOS.css Authors | SIL OFL 1.1, license embedded in each font */
 .palm .palm-icon-start { mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2022%2022%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20d%3D%22M3%202h12l4%204v14H3z%20M14%202v5h5%20M6%2010h10M6%2013h10M6%2016h6%22%2F%3E%3C%2Fsvg%3E") }
 .palm .palm-icon-todo { mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2022%2022%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20d%3D%22M3%204h16v16H3z%20M8%202h6v4H8z%20M5%2010l2%202%203-4M12%2010h5%20M5%2016l2%202%203-4M12%2016h5%22%2F%3E%3C%2Fsvg%3E") }

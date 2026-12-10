@@ -1,14 +1,19 @@
 {
-  "name": "palmOS.css",
-  "version": "1.7.0",
-  "description": "palmOS.css design system with embedded typefaces, responsive components and three themes",
+  "name": "palmos.css",
+  "version": "1.8.0",
+  "description": "A design system for faithfully recreating PalmOS for modern devices.",
   "license": "MIT",
-  "repository": "github:johnnywon/palmOS.css",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnnywon/palmOS.css.git"
+  },
   "homepage": "https://johnnywon.github.io/palmOS.css/",
   "style": "dist/palmOS.css",
   "main": "dist/palmOS.css",
   "files": [
-    "dist"
+    "dist/palmOS.css",
+    "dist/palmOS.min.css",
+    "type/OFL.txt"
   ],
   "scripts": {
     "build": "node build.mjs",
@@ -19,5 +24,19 @@
     "axe-core": "^4.14.1",
     "clean-css": "^5.3.3",
     "playwright": "^1.62.1"
+  },
+  "keywords": [
+    "palmos",
+    "palm",
+    "css",
+    "design-system",
+    "retro",
+    "pda"
+  ],
+  "unpkg": "dist/palmOS.min.css",
+  "jsdelivr": "dist/palmOS.min.css",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

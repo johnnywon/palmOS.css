@@ -1,3 +1,4 @@
+import {checkOrganizer} from './organizer.mjs'
 import {checkMemoHistory} from './memo.regression-1.test.mjs'
 import {chromium,firefox,webkit} from 'playwright'
 import assert from 'node:assert/strict'
@@ -7,7 +8,7 @@ import {once} from 'node:events'
 mkdirSync('artifacts',{recursive:true})
 const pages=readdirSync('_site')
 assert.deepEqual(pages.filter(file=>file.endsWith('.html')),['index.html'])
-assert.deepEqual(pages.filter(file=>file.endsWith('.svg')).sort(),['calc.svg','date-book.svg','device.svg','hotsync.svg','memo-pad.svg','prefs.svg','to-do-list.svg'])
+assert.deepEqual(pages.filter(file=>file.endsWith('.svg')).sort(),['address','calc','card-info','date-book','device','hotsync','keyboard','memo-pad','mobile','note-pad','prefs','quick-tour','services','sms','to-do-list','versamail','wap','welcome','world-clock'].map(id=>id+'.svg'))
 assert(!pages.some(file=>/icons|gallery|manifest|\.zip$|\.rom$/i.test(file)))
 const variants=JSON.parse(readFileSync('icons/manifest.json','utf8'))
 assert.equal(variants.length,959)
@@ -61,12 +62,13 @@ async function run(engine){
   await p.waitForSelector('#demo')
   await p.evaluate(()=>document.fonts.ready)
   assert.deepEqual(await loadedWeights(p),['400:loaded','700:loaded'])
-  assert.equal(await p.locator('#launcher img').count(),6)
+  assert.equal(await p.locator('#launcher img').count(),18)
   assert(await p.locator('#launcher img').evaluateAll(images=>images.every(img=>img.naturalWidth===64&&img.naturalHeight===44)))
   assert.equal(await p.textContent('#intro p'),'A design system for faithfully recreating PalmOS for modern devices.')
   assert.equal(await p.locator('.tree a[aria-current=location]').getAttribute('href'),'#intro')
   assert.equal(await p.locator('.tree li li a').count(),24)
   await shot('list')
+  await checkOrganizer(p,width,engine===chromium)
   if(width===1440)await checkMemoHistory(p)
   if(width===1440){
     await click('.tree a[href="#pickers"]')
@@ -158,7 +160,7 @@ async function run(engine){
   await click('[data-sync] button')
   assert.match(await p.textContent('[data-sync] [role=status]'),/canceled/)
   await click('[aria-label="Scroll down"]')
-  await p.waitForFunction(()=>document.querySelector('.palm-scroll > div').scrollTop>0)
+  await p.waitForFunction(()=>document.querySelector('#scrolling .palm-scroll > div').scrollTop>0)
   await click('[data-open=alarm-panel]')
   if(engine===chromium)await p.locator('#alarm-panel').screenshot({path:'artifacts/reminder-'+width+'.png'})
   await click('#alarm-panel [value=event]')
