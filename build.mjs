@@ -196,3 +196,13 @@ html=html.replace(/(<(?:link|script) [^>]*?)(href|src)="([\w.-]+\.(?:css|js))"/g
   return tag+attr+'="'+file+'?v='+hash+'"'
 })
 write('_site/index.html',html)
+
+// Publish the standalone Duo without linking it from the documentation.
+mkdirSync('_site/duo',{recursive:true})
+for(const file of ['duo.css','duo.js','hinge.js','LICENSE-duo.txt','preview.png']){
+  copy('duo/'+file,'_site/duo/'+file)
+}
+for(const file of ['palmOS.css','controls.js','device.svg',...apps.flatMap(([,id])=>[id+'.svg',id+'-mono.svg'])]){
+  copy('_site/'+file,'_site/duo/'+file)
+}
+write('_site/duo/index.html',read('duo/index.html','utf8').replace('<!--palm-->',launcher))

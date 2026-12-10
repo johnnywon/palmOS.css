@@ -1,0 +1,166 @@
+import assert from 'node:assert/strict'
+import {chromium,webkit} from 'playwright'
+const engine=process.argv.includes('--webkit')?webkit:chromium
+const browser=await engine.launch()
+try {
+  const p=await browser.newPage({viewport:{width:1280,height:850}})
+  p.setDefaultTimeout(4000)
+  const errors=[]
+  p.on('pageerror',err=>errors.push(err.message))
+  await p.goto(process.env.DUO_URL||'http://localhost:4186/')
+  const pose=async a=>{
+    await p.click('[data-angle="'+a+'"]')
+    await p.waitForFunction(a=>document.querySelector('#angle').value===String(a),a)
+  }
+  const icons=selector=>p.locator(selector+' nav [data-group]').allTextContents()
+  const left=await icons('#left'),right=await icons('#right')
+  assert.equal(left.length,9)
+  assert.equal(right.length,9)
+  assert.equal(new Set([...left,...right]).size,18)
+  assert.equal(await p.locator('.palm-silk:visible').count(),0)
+  assert.equal(await p.locator('[data-palm-theme=tungsten] img:visible').count(),18)
+  const iconSize=()=>p.locator('nav img').first().evaluate(i=>[i.offsetWidth,i.offsetHeight])
+  assert.deepEqual(await iconSize(),[48,33])
+  assert(await p.evaluate(()=>Math.abs(document.querySelector('#left time').parentElement.getBoundingClientRect().left-document.querySelector('#left .palm').getBoundingClientRect().left)<1))
+  for(const side of ['#left','#right']){
+    const [top,middle,bottom]=await p.locator(side+' nav').evaluate(grid=>{
+      const box=grid.getBoundingClientRect()
+      return [0,3,6].map(i=>{
+        const row=grid.children[i].getBoundingClientRect()
+        return (row.top+row.height/2-box.top)/box.height
+      })
+    })
+    assert(Math.abs(top+bottom-1)<0.01 && Math.abs(middle-.5)<0.01)
+  }
+  async function checkGlass(name){
+    const issues=await p.locator('.slot>.palm>.palm-device>.app:visible').evaluateAll(panes=>{
+      return panes.flatMap(pane=>{
+        const glass=pane.closest('.palm').getBoundingClientRect()
+        const header=pane.querySelector('header').getBoundingClientRect()
+        return ['left','right','top'].filter(edge=>Math.abs(header[edge]-glass[edge])>1)
+          .concat(pane.scrollWidth>pane.clientWidth+1?['overflow']:[])
+      })
+    })
+    assert.deepEqual(issues,[],name)
+  }
+  for(const name of [...left,...right]){
+    await p.locator('nav [data-group]').filter({hasText:new RegExp('^'+name+'$')}).click()
+    assert.equal(await p.locator('nav [data-group]:visible').count(),0,name)
+    assert(await p.locator('#right .app:visible').isVisible(),name)
+    await checkGlass(name)
+    if(name==='Date Book'){
+      await p.click('.month button[aria-pressed=false]')
+      await p.fill('.appointment [aria-label=Event]','Design review')
+      await p.click('.appointment button')
+      assert.match(await p.innerText('.agenda'),/Design review/)
+      await pose(0)
+      assert.match(await p.innerText('#cover .agenda'),/Design review/)
+      await pose(180)
+      assert.match(await p.innerText('#right .agenda'),/Design review/)
+    }
+    await p.click('#right [data-do=home]')
+  }
+  await p.click('#right .palm-choice')
+  await p.getByRole('option',{name:'Main'}).click()
+  assert.equal(await p.locator('nav [data-group]').count(),6)
+  await pose(0)
+  assert.equal(await p.textContent('#cover .palm-choice'),'Main')
+  await p.click('#cover .palm-choice')
+  await p.getByRole('option',{name:'All'}).click()
+  assert.deepEqual(await iconSize(),[48,33])
+  const order=left.flatMap((name,i)=>i%3===0?[...left.slice(i,i+3),...right.slice(i,i+3)]:[])
+  assert.deepEqual(await icons('#cover'),order)
+  assert(await p.locator('#cover nav').evaluate(n=>n.scrollHeight<=n.clientHeight+1))
+  await pose(180)
+  await p.click('#left a[href="#todo"]')
+  await p.check('#left [data-task="1"]')
+  await pose(110)
+  assert(await p.isChecked('#left [data-task="1"]'))
+  await p.click('#right [data-do=home]')
+  await p.click('#left a[href="#memo"]')
+  assert.match(await p.inputValue('#right textarea'),/iPod/)
+  await p.click('#left .note-rows button:nth-child(2)')
+  assert.match(await p.inputValue('#right textarea'),/Weekend/)
+  await p.click('#left [data-do=new-note]')
+  await p.fill('#right textarea','Draft')
+  await pose(0)
+  assert.equal(await p.inputValue('#cover textarea'),'Draft')
+  await p.click('#cover [data-do=notes]')
+  await p.click('#cover .note-rows button:first-child')
+  await p.fill('#cover textarea','From the cover')
+  await p.click('#cover [data-pad=home]')
+  const box=await p.locator('#cover canvas').boundingBox()
+  await p.mouse.move(box.x+35,box.y+15)
+  await p.mouse.down()
+  await p.mouse.move(box.x+90,box.y+60,{steps:15})
+  await p.mouse.up()
+  await pose(180)
+  await p.click('#left a[href="#memo"]')
+  assert.equal(await p.inputValue('#right textarea'),'From the cover')
+  const spine=await p.locator('#spine').boundingBox()
+  await p.mouse.move(spine.x+spine.width/2,spine.y+150)
+  await p.mouse.down()
+  await p.mouse.move(spine.x+460,spine.y+150,{steps:30})
+  await p.mouse.up()
+  assert.equal(await p.inputValue('#angle'),'0')
+  assert(await p.locator('#cover canvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(Boolean)))
+  await p.setViewportSize({width:390,height:844})
+  await p.reload()
+  await p.waitForSelector('#cover .palm-choice')
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  for(const name of order){
+    await p.locator('#cover nav [data-group]').filter({hasText:new RegExp('^'+name+'$')}).click()
+    await checkGlass(name)
+    assert.equal(await p.locator('#cover nav [data-group]:visible').count(),0,name)
+    const cover=p.locator('#cover')
+    const press=label=>cover.getByRole('button',{name:label,exact:true}).click()
+    if(name==='Calc'){
+      for(const key of ['7','×','3','=','History'])await press(key)
+      await press('7 × 3 = 21')
+      assert.equal(await cover.locator('output').innerText(),'21')
+    }else if(name==='Date Book'){
+      await press('Agenda')
+      await checkGlass('Agenda')
+      await press('Month')
+      await cover.locator('.month button').first().click()
+      assert(await cover.locator('.appointment').isVisible())
+    }else if(name==='Keyboard'){
+      await press('a')
+      await press('b')
+      await press('Del')
+      assert.equal(await cover.locator('.draft').inputValue(),'a')
+      await press('Save as memo')
+      assert.equal(await cover.locator('textarea').inputValue(),'a')
+    }else if(name==='Note Pad'){
+      await press('Marker')
+      const sketch=await cover.locator('.preview').boundingBox()
+      await p.mouse.move(sketch.x+15,sketch.y+15)
+      await p.mouse.down()
+      await p.mouse.move(sketch.x+60,sketch.y+50,{steps:4})
+      await p.mouse.up()
+      const ink=()=>cover.locator('.preview').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(Boolean))
+      assert(await ink())
+      await press('Clear Writing Area')
+      assert(!await ink())
+    }else if(name==='SMS'||name==='VersaMail'){
+      await press('Reply')
+      await cover.locator('.reply').fill('See you soon')
+      await press('Save draft')
+      await press('Edit draft')
+      assert.equal(await cover.locator('.reply').inputValue(),'See you soon')
+    }else if(name==='HotSync'){
+      await press('HotSync')
+      await p.waitForSelector('#cover progress[value="100"]')
+    }else if(name==='Prefs'){
+      await press('Smooth')
+      assert.equal(await cover.locator('.palm').getAttribute('data-palm-font'),'smooth')
+      await press('Grid')
+    }else if(await cover.locator('.records button').count()>1){
+      await cover.locator('.records button').nth(1).click()
+    }
+    await cover.locator('[data-pad=home]').click()
+    assert.equal(await cover.locator('nav [data-group]:visible').count(),18)
+  }
+  assert.deepEqual(errors,[])
+  console.log('All 18 apps passed open and closed edge checks, mobile interaction tests and fold regressions.')
+} finally {await browser.close()}

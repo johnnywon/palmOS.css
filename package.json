@@ -18,7 +18,8 @@
   "scripts": {
     "build": "node build.mjs",
     "dev": "npm run build && node serve.mjs",
-    "test": "npm run build && node tests/run.mjs"
+    "test": "npm run build && node tests/run.mjs",
+    "duo": "npm run build && node duo/server.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
