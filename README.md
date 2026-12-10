@@ -1,13 +1,13 @@
-# palm.css
+# palmOS.css
 
-Palm OS–inspired styles for ordinary HTML. Try [Memo Pad and the component gallery](https://johnnywon.github.io/palm.css/).
+A typography-integrated Palm OS design system for ordinary HTML. Try [Memo Pad and the component gallery](https://johnnywon.github.io/palmOS.css/).
 
 ![Classic LCD theme with a launcher, memo list and editor](docs/preview.png)
 
-[Download palm.css](https://johnnywon.github.io/palm.css/palm.css) or [the minified stylesheet](https://johnnywon.github.io/palm.css/palm.min.css). Save it next to your page.
+[Download palmOS.css](https://johnnywon.github.io/palmOS.css/palmOS.css) or [the minified stylesheet](https://johnnywon.github.io/palmOS.css/palmOS.min.css). Save it next to your page.
 
 ```html
-<link rel="stylesheet" href="palm.css">
+<link rel="stylesheet" href="palmOS.css">
 <section class="palm" aria-label="Memo Pad">
   <header class="palm-titlebar"><h2>Memo</h2></header>
   <textarea class="palm-ruled" aria-label="Memo text" rows="5">Pick up film</textarea>
@@ -18,9 +18,26 @@ The stylesheet has no runtime dependencies. Apply the wrapper to a section or th
 
 The demo uses JavaScript for editing, navigation and local storage. Saved memos stay in the browser. Avoid sensitive data on shared devices. Current browsers with container queries and :has() are recommended.
 
+## Typography in v1.5
+
+Apply the `.palm` wrapper once. The default Grid typeface and standard 18px scale follow the browser’s root font size. Use `data-palm-size="small"` (16px) or `data-palm-size="large"` (22px) to change the entire interface. Density controls spacing, independently of type size. [Preview settings and copy HTML](https://johnnywon.github.io/palmOS.css/#type).
+
+| Role | HTML or class | Size relative to the base |
+| --- | --- | --- |
+| Display | h1 or .palm-display | 2× |
+| Heading | h2 or .palm-heading | 1.5× |
+| Subheading | h3 or .palm-subhead | 1.25× |
+| Body | p or .palm-body | 1× |
+| Label | .palm-label, legend, table header | 1× bold |
+| Caption | small, figcaption or .palm-caption | 0.875× |
+
+Use `.palm-prose` for an article, `.palm-field` around a label, input and hint, `.palm-number` for right-aligned numbers, and `.palm-status` for a wrapping status row. A heading in a title bar uses the compact title size. Override `--palm-size`, `--palm-title-size`, `--palm-control-size`, `--palm-measure`, and `--palm-leading` on a wrapper to tune a layout. Set leading to a CSS length such as 1.5em so textarea ruling stays aligned.
+
+When upgrading, change the stylesheet URL to `palmOS.css` or `palmOS.min.css`. Existing classes and data attributes are unchanged. If you reference font families directly, use `"palmOS.css Grid"`, `"palmOS.css Smooth"`, or `"palmOS.css Calculator"`.
+
 ## One stylesheet, including type and icons
 
-Both CSS downloads include Palm CSS Grid and Smooth, each in regular and bold as WOFF2 data URLs. The original proportional letters use a seven-row cap height and five-row lowercase body. At the default 18px size, each design cell spans two CSS pixels. Text remains selectable and zoomable. The 394 characters in each weight cover printable ASCII, Latin-1, Latin Extended-A, punctuation and arrows. Other scripts fall back to installed fonts.
+Both CSS downloads include palmOS.css Grid and Smooth, each in regular and bold as WOFF2 data URLs. The original proportional letters use a seven-row cap height and five-row lowercase body. At the default 18px size, each design cell spans two CSS pixels. Text remains selectable and zoomable. The 394 characters in each weight cover printable ASCII, Latin-1, Latin Extended-A, punctuation and arrows. Other scripts fall back to installed fonts.
 
 Use `data-palm-font="smooth"` for Grid lettering with slightly rounded corners. At the text optical size, both styles share the same spacing and glyph bounds. Grid is the default. For system typography, use `<section class="palm" data-palm-font="system">`. Sites with a restrictive Content Security Policy need to allow `data:` for font-src and img-src to use the embedded fonts and icons. No external resources are required by the library.
 
@@ -47,4 +64,4 @@ Run `npx playwright install chromium firefox webkit` and `npm test`. Browser scr
 
 ## Credits
 
-Inspired by [98.css](https://jdan.github.io/98.css/) and the [Palm OS User Interface Guidelines](https://cs.uml.edu/~fredm/courses/91.308-spr05/files/palmdocs/uiguidelines.pdf). See [design notes and font credits](https://johnnywon.github.io/palm.css/references.html). Original code and artwork are MIT licensed. [Palm CSS Grid](type/) is licensed under the [SIL OFL 1.1](type/OFL.txt). Documentation headings use Jersey 10 (SIL OFL 1.1). Independent project, unaffiliated with Palm.
+Inspired by [98.css](https://jdan.github.io/98.css/) and the [Palm OS User Interface Guidelines](https://cs.uml.edu/~fredm/courses/91.308-spr05/files/palmdocs/uiguidelines.pdf). See [design notes and font credits](https://johnnywon.github.io/palmOS.css/references.html). Original code and artwork are MIT licensed. [palmOS.css Grid](type/) is licensed under the [SIL OFL 1.1](type/OFL.txt). Independent project, unaffiliated with Palm.

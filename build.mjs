@@ -14,25 +14,23 @@ const iconStyles=icons.map(([,id,d])=>{
   return `.palm .palm-icon-${id} { mask-image:url("data:image/svg+xml,${encodeURIComponent(svg)}") }`
 }).join('\n')
 const faces = ['Grid','Smooth','Calculator'].flatMap(variant=>(variant==='Calculator'?['Regular']:['Regular','Bold']).map((style,i)=>`@font-face {
-  font-family:"Palm CSS ${variant}";
+  font-family:"palmOS.css ${variant}";
   font-weight:${i ? 700 : 400};
   font-style:normal;
   font-display:swap;
   src:url("data:font/woff2;base64,${read('type/'+(variant==='Grid'?'':variant)+style+'.woff2').toString('base64')}") format("woff2");
 }`)).join('\n')
-const css=['base','layout'].map(name=>read('src/'+name+'.css','utf8')).join('\n') +
-  '/*! Palm CSS Grid, Smooth and Calculator | Copyright 2026 The palm.css Authors | SIL OFL 1.1, license embedded in each font */\n' + iconStyles + '\n' + faces + '\n'
+const css=['base','typography','layout'].map(name=>read('src/'+name+'.css','utf8')).join('\n') +
+  '/*! palmOS.css Grid, Smooth and Calculator | Copyright 2026 The palmOS.css Authors | SIL OFL 1.1, license embedded in each font */\n' + iconStyles + '\n' + faces + '\n'
 const min=new CleanCSS({level:1}).minify(css)
 if(min.errors.length)throw Error(min.errors.join())
-for(const [name,content] of [['palm.css',css],['palm.min.css',min.styles]]){
+for(const [name,content] of [['palmOS.css',css],['palmOS.min.css',min.styles]]){
   write('dist/'+name,content)
   copy('dist/'+name,'_site/'+name)
 }
 for(const file of ['demo.js','device.svg','site.css','references.html'])copy('docs/'+file,'_site/'+file)
 copy('LICENSE','_site/LICENSE')
 copy('type/OFL.txt','_site/grid-license.txt')
-copy('node_modules/@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2','_site/jersey.woff2')
-copy('node_modules/@fontsource/jersey-10/LICENSE','_site/font-license.txt')
 const launcher='<nav class="palm-launcher" aria-label="Applications">\n'+icons.map(([name,id])=>
   '  <a href="#'+id+'"><span aria-hidden="true" class="palm-icon palm-icon-'+id+'"></span>'+name+'</a>' ).join('\n')+'\n</nav>'
 const organizer=`<div class="palm-organizer">
@@ -52,21 +50,17 @@ const organizer=`<div class="palm-organizer">
   </div>
 </div>`
 const examples=[
-['typography','Palm CSS Grid',`<header class="palm-titlebar"><h3>Memo Details</h3></header>
+['typography','palmOS.css Grid',`<header class="palm-titlebar"><h3>Memo Details</h3></header>
 <p>Łódź · Žilina · İstanbul · Café</p>
 <p><strong>Saturday, May 7</strong></p>
 <p>0123456789 · £12.50 · €20 · ₹50</p>`,'Regular and bold are embedded in the CSS. Set data-palm-font="system" on the wrapper to use the system font.'],
-['smooth','Palm CSS Smooth',`<div class="palm" data-palm-font="smooth">
-  <header class="palm-titlebar"><h3>Memo Details</h3></header>
+['smooth','palmOS.css Smooth',`<header class="palm-titlebar"><h3>Memo Details</h3></header>
   <p>Łódź · Žilina · İstanbul · Café</p>
   <p><strong>Saturday, May 7</strong></p>
-  <p>0123456789 · £12.50 · €20 · ₹50</p>
-</div>`,'Smooth keeps the pixel steps of Grid and rounds just the corners. The type setting is independent of the theme.'],
-['optical','Optical sizes',`<div class="palm" data-palm-font="smooth">
-  <p data-palm-optical="small">Small · Field notes 0123</p>
+  <p>0123456789 · £12.50 · €20 · ₹50</p>`,'Smooth keeps the pixel steps of Grid and rounds just the corners. The type setting is independent of the theme.'],
+['optical','Optical sizes',`<p data-palm-optical="small">Small · Field notes 0123</p>
   <p data-palm-optical="text">Text · Field notes 0123</p>
-  <p data-palm-optical="display">Display · Field notes 0123</p>
-</div>`,'Smooth selects small, text or display cuts automatically. Compare all three at one size here, or set data-palm-optical to override the browser.'],
+  <p data-palm-optical="display">Display · Field notes 0123</p>`,'Smooth selects small, text or display cuts automatically. Compare all three at one size here, or set data-palm-optical to override the browser.'],
 ['calculator','Calculator display',`<output class="palm-digits" aria-label="Total">8,192.75</output>`,'The seven-segment font uses equal-width digits so the readout stays aligned when values change.'],
 ['symbols','Organizer symbols',`<p class="palm-symbols" aria-label="Organizer symbol samples">
   ☐ ☑ ☒ ✓ ✕ ✎ ⌂ ⌕ ⌫ ↵ ⇧ ⇩ ⇥ ↔<br>
@@ -90,7 +84,11 @@ const examples=[
   <tr><th scope="row">11:30</th><td>Lunch with Jo</td></tr>
 </tbody></table>`,'These controls demonstrate selection. Connect them to application data to filter tasks or change the calendar.'],
 ['controls','Fields and commands',`<form>
-<label>Subject <input required value="Trip notes"></label>
+<div class="palm-field">
+  <label for="subject">Subject</label>
+  <input id="subject" required maxlength="40" aria-describedby="subjectHelp" value="Trip notes">
+  <small id="subjectHelp">Up to 40 characters</small>
+</div>
 <textarea aria-label="Notes" class="palm-ruled" rows="3">Bring the map.</textarea>
 <footer class="palm-actions">
   <button type="reset">Reset</button><button disabled>Send</button>
@@ -106,19 +104,38 @@ const examples=[
 </div>
 <dialog id="about" aria-labelledby="about-title">
   <header id="about-title">About</header>
-  <form method="dialog"><p>palm.css 1.4.1</p><button>OK</button></form>
+  <form method="dialog"><p>palmOS.css 1.5</p><button>OK</button></form>
 </dialog>`,'Modern browsers support commandfor. For older browsers, call showModal() on the dialog and restore focus to its trigger on close.'],
-['article','Reading view',`<article>
-  <header class="palm-titlebar"><h3>Field notes</h3></header>
+['ledger','Expense report',`<header class="palm-titlebar"><h3>Expenses</h3></header>
+<table aria-label="Travel expenses">
+  <thead><tr><th scope="col">Item</th><th scope="col" class="palm-number">USD</th></tr></thead>
+  <tbody>
+    <tr><td>Train ticket</td><td class="palm-number">42.00</td></tr>
+    <tr><td>Lunch</td><td class="palm-number">8.75</td></tr>
+  </tbody>
+  <tfoot><tr><th scope="row">Total</th><td class="palm-number"><strong>50.75</strong></td></tr></tfoot>
+</table>
+<footer class="palm-status"><span>2 receipts</span><time datetime="2026-05-07">May 7</time></footer>`],
+['article','Reading view',`<article class="palm-prose">
+  <h3 class="palm-heading">Along the salt marsh</h3>
+  <p class="palm-caption">Field notes · May 7</p>
   <p>At the bend in the trail, a pair of herons lifted out of the reeds.</p>
-  <nav class="palm-actions"><a href="#launcher">Back to applications</a></nav>
+  <blockquote>Follow the tide back to the footbridge.</blockquote>
+  <h4 class="palm-subhead">For next time</h4>
+  <ul><li>Check the tide chart.</li><li>Bring binoculars.</li></ul>
+  <a href="#launcher">Back to applications</a>
 </article>`]]
 const source=s=>'<div class="source"><pre><code>'+s.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</code></pre></div>'
-const wrap=s=>'<div class="palm">\n'+s+'\n</div>'
+const wrap=(s,attrs='')=>'<div class="palm"'+attrs+'>\n'+s+'\n</div>'
 let html=read('docs/index.html','utf8')
-const parts={launcher,organizer,install:source('<link rel="stylesheet" href="palm.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
-custom:source('.palm {\n  --palm-paper: #c7d0ae;\n  --palm-ink: #192219;\n  --palm-accent: var(--palm-ink);\n  --palm-rule: #717c60;\n  --palm-font: "Palm CSS Grid", Geneva, Arial, sans-serif;\n  --palm-leading: 1.5em;\n  --palm-gap: .5rem;\n}'),
+const parts={launcher,organizer,install:source('<link rel="stylesheet" href="palmOS.css">\n'+wrap('<label><input type="checkbox"> Pick up film</label>')),
+custom:source('.palm {\n  --palm-paper: #c7d0ae;\n  --palm-ink: #192219;\n  --palm-accent: var(--palm-ink);\n  --palm-rule: #717c60;\n  --palm-font: "palmOS.css Grid", Geneva, Arial, sans-serif;\n  --palm-size: 1.125rem;\n  --palm-leading: 1.5em;\n  --palm-measure: 60ch;\n  --palm-gap: .5rem;\n}'),
 links:examples.map(([id,title])=>'<a href="#'+id+'">'+title+'</a>').join(''),
-examples:examples.map(([id,title,markup,note])=>`<section class="example" id="${id}"><h3>${title}</h3><div class="palm specimen">${markup}</div><details><summary>View HTML</summary>${source(wrap(markup))}</details>${note?'<p>'+note+'</p>':''}</section>`).join('')}
+examples:examples.map(([id,title,markup,note])=>{
+  const attrs=['smooth','optical'].includes(id)?' data-palm-font="smooth"':''
+  return `<section class="example" id="${id}"><h3>${title}</h3><div class="palm specimen"${attrs}>${markup}</div><details><summary>View HTML</summary>${source(wrap(markup,attrs))}</details>${note?'<p>'+note+'</p>':''}</section>`
+}).join('')}
 for(const [key,value] of Object.entries(parts))html=html.replace('<!--'+key+'-->',value)
+const preview=read('docs/specimen.html','utf8').trim()
+html=html.replace('<!--preview-->',preview).replace('<!--recipe-->',source(wrap(preview)))
 write('_site/index.html',html)

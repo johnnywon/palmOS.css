@@ -1,21 +1,21 @@
-/*! palm.css | MIT | github.com/johnnywon/palm.css */
+/*! palmOS.css | MIT | github.com/johnnywon/palmOS.css */
 .palm {
   --palm-paper:#c7d0ae;
   --palm-ink:#192219;
   --palm-accent:var(--palm-ink);
   --palm-rule:#717c60;
-  --palm-font:"Palm CSS Grid","Geneva","Arial",sans-serif;
+  --palm-font:"palmOS.css Grid","Geneva","Arial",sans-serif;
   --palm-leading:1.5em;
   --palm-gap:.5rem;
   --palm-hit:2.25rem;
   background:var(--palm-paper);
   color:var(--palm-ink);
-  font:1.125rem/1.35 var(--palm-font);
+  font-family:var(--palm-font);
   font-variant-numeric:tabular-nums;
   overflow-wrap:anywhere;
   color-scheme:light;
 }
-.palm[data-palm-font=smooth] { --palm-font:"Palm CSS Smooth",system-ui,sans-serif }
+.palm[data-palm-font=smooth] { --palm-font:"palmOS.css Smooth",system-ui,sans-serif }
 .palm[data-palm-font=system] { --palm-font:system-ui,sans-serif }
 .palm[data-palm-theme=paper] { --palm-paper:#fff; --palm-ink:#111; --palm-rule:#888 }
 .palm[data-palm-theme=tungsten] { --palm-paper:#fcfcfc; --palm-ink:#000; --palm-accent:#300098; --palm-rule:#989898 }
@@ -27,7 +27,9 @@
 .palm :where(:focus-visible) { outline:2px dashed currentColor; outline-offset:-3px }
 .palm ::selection { background:var(--palm-accent); color:var(--palm-paper) }
 .palm :where(button,input,textarea,select,summary) {
-  font:inherit; color:inherit; background:transparent; max-inline-size:100%;
+  font-family:var(--palm-font); font-size:var(--palm-control-size);
+  font-weight:var(--palm-regular); line-height:var(--palm-line);
+  font-variation-settings:inherit; font-optical-sizing:inherit; color:inherit; background:transparent; max-inline-size:100%;
   accent-color:var(--palm-accent); border-radius:0;
 }
 .palm :where(button,select,summary,input[type=checkbox],input[type=radio]) { cursor:pointer }
@@ -56,7 +58,7 @@
 .palm .palm-segments label:has(:focus-visible) { outline:2px dashed; outline-offset:-4px }
 @media (pointer:coarse),(max-width:44rem) {
   .palm,.palm[data-palm-density] { --palm-hit:44px }
-  .palm :where(input,textarea,select) { font-size:max(1em,16px) }
+  .palm :where(input,textarea,select) { font-size:max(var(--palm-control-size),16px) }
 }
 @media (forced-colors:active) {
   .palm .palm-segments input { position:static; opacity:1 }
@@ -70,7 +72,7 @@
 .palm[data-palm-optical=display], .palm [data-palm-optical=display] { font-variation-settings:"opsz" 36 }
 .palm .palm-digits {
   display:block; border:2px solid; border-radius:.15em; padding:.22em .3em;
-  font:normal 1.8em/1.25 "Palm CSS Calculator","Palm CSS Grid",monospace;
+  font:normal var(--palm-display-size)/1.25 "palmOS.css Calculator","palmOS.css Grid",monospace;
   text-align:right; font-variant-numeric:tabular-nums
 }
-.palm .palm-symbols { font-family:"Palm CSS Grid",sans-serif; font-variant-emoji:text; line-height:1.65 }
+.palm .palm-symbols { font-family:"palmOS.css Grid",sans-serif; font-variant-emoji:text; line-height:1.65 }

@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>palm.css — Palm OS for the web</title>
+<title>palmOS.css — Palm OS for the web</title>
 <meta name="description" content="A standalone CSS library inspired by Palm OS. Try Memo Pad, switch themes, and copy working HTML.">
 <link rel="icon" href="device.svg">
-<link rel="stylesheet" href="palm.css">
+<link rel="stylesheet" href="palmOS.css">
 <link rel="stylesheet" href="site.css">
 <script defer src="demo.js"></script>
 </head>
 <body>
-<header class="mast"><a href="#" class="brand"><img src="device.svg" width="27" height="34" alt="">palm.css</a>
-<nav><a href="#start">Get started</a><a href="#components">Components</a><a href="https://github.com/johnnywon/palm.css">GitHub ↗</a></nav></header>
+<header class="mast"><a href="#" class="brand"><img src="device.svg" width="27" height="34" alt="">palmOS.css</a>
+<nav><a href="#start">Get started</a><a href="#type">Typography</a><a href="#components">Components</a><a href="https://github.com/johnnywon/palmOS.css">GitHub ↗</a></nav></header>
 <main>
-<div class="intro"><div><h1>Palm OS for the web.</h1>
-<p>A lightweight CSS library for giving everyday HTML the look and feel of a classic Palm organizer.</p></div>
+<div class="intro"><div><a class="version" href="https://github.com/johnnywon/palmOS.css/releases/tag/v1.5.0">v1.5.0</a><h1>Palm OS for the web.</h1>
+<p>A design system for desktop and mobile. Five embedded fonts, three themes, and one CSS file.</p></div>
 <img alt="" src="device.svg" width="150" height="174"></div>
 <div class="bar"><h2>Memo Pad</h2>
 <div class="font-switch" hidden><label for="fontChoice">Typeface</label> <select id="fontChoice"><option value="grid">Grid</option><option value="smooth">Smooth</option><option value="system">System</option></select></div>
@@ -45,20 +45,47 @@
 <dialog id="confirm" aria-labelledby="question"><header id="question">Delete Memo</header><form method="dialog"><p>Delete the current memo?</p><div class="palm-actions"><button value="cancel" autofocus>Cancel</button><button value="yes">Delete</button></div></form></dialog>
 </div>
 <noscript><div class="palm screen"><!--organizer--></div></noscript>
-<div class="status"><span id="status" role="status"></span><a href="palm.css" download>↓ Download CSS</a></div>
+<div class="status"><span id="status" role="status"></span><a href="palmOS.css" download>↓ Download CSS</a></div>
 <section id="start" class="chapter"><h2>Get started</h2>
-<p>Save <a href="palm.css" download>palm.css</a> or <a href="palm.min.css" download>palm.min.css</a> beside your page. Link it once and wrap any part of your HTML in <code>.palm</code>. Grid and Smooth in regular and bold and six icons are included. No extra requests or font installation are needed.</p>
+<p>Save <a href="palmOS.css" download>palmOS.css</a> or <a href="palmOS.min.css" download>palmOS.min.css</a> beside your page. Link it once and wrap any part of your HTML in <code>.palm</code>. The fonts and six icons are embedded. No extra requests or font installation are needed.</p>
 <!--install-->
+</section>
+<section id="type" class="chapter">
+<h2>Typography</h2>
+<p>Choose a typeface, size, and theme. Try the settings in Memo Pad and the examples below, then copy the HTML for your own page.</p>
+<div class="lab">
+<form id="tune" hidden>
+<label>Typeface<select name="font"><option value="grid">Grid</option><option value="smooth">Smooth</option><option value="system">System</option></select></label>
+<label>Text size<select name="size"><option value="small">Small · 16 px</option><option value="normal" selected>Standard · 18 px</option><option value="large">Large · 22 px</option></select></label>
+<label>Theme<select name="theme"><option value="classic">Classic LCD</option><option value="paper">Paper</option><option value="tungsten">Tungsten</option></select></label>
+<label>Controls<select name="density"><option value="normal">Standard</option><option value="compact">Compact</option></select></label>
+<label id="opticalControl">Smooth optical size<select name="optical"><option value="auto">Automatic</option><option value="small">Small</option><option value="text">Text</option><option value="display">Display</option></select></label>
+<button type="reset">Reset settings</button>
+</form>
+<div class="palm specimen" id="typePreview"><!--preview--></div>
+</div>
+<details class="recipe"><summary>View configured HTML</summary><!--recipe--></details>
+<h3>Type scale</h3>
+<p>Use semantic HTML for structure. Add a class to change the visual role without changing the heading level. The sizes below follow your settings.</p>
+<div id="scale" class="palm specimen">
+<div><span class="palm-display">Display</span><code>h1 · .palm-display</code></div>
+<div><span class="palm-heading">Heading</span><code>h2 · .palm-heading</code></div>
+<div><span class="palm-subhead">Subheading</span><code>h3 · .palm-subhead</code></div>
+<div><span class="palm-body">Body</span><code>p · .palm-body</code></div>
+<div><span class="palm-label">Label</span><code>.palm-label</code></div>
+<div><span class="palm-caption">Caption</span><code>small · .palm-caption</code></div>
+</div>
+<p>Use <code>.palm-prose</code> to space articles, <code>.palm-field</code> for a form label and hint, and <code>.palm-number</code> to align numeric columns. Title bars stay compact even when they contain a heading.</p>
 </section>
 <section id="components" class="chapter"><h2>Components &amp; recipes</h2>
 <p>Try the controls and open each example to copy its markup. The stylesheet works without JavaScript. Your application handles data and actions.</p>
 <nav class="index"><!--links--></nav>
 <div class="examples"><!--examples--></div></section>
 <section class="chapter" id="themes-doc"><h2>Preferences</h2>
-<p>Set <code>data-palm-theme="paper"</code> or <code>data-palm-theme="tungsten"</code> on the wrapper. Leave it off for Classic LCD. Add <code>data-palm-density="compact"</code> for smaller desktop controls.</p>
+<p>Set <code>data-palm-theme="paper"</code> or <code>data-palm-theme="tungsten"</code> on the wrapper. Leave it off for Classic LCD. Set <code>data-palm-size="small"</code> or <code>data-palm-size="large"</code> to scale the interface. Add <code>data-palm-density="compact"</code> for smaller desktop controls.</p>
 <!--custom-->
 <h3>Browser notes</h3><p>Use a current browser with container queries and <code>:has()</code>. Native select menus and checkboxes follow your operating system. Keep labels, keyboard focus and enough contrast when changing colors. Allow room for 44px controls on touchscreens.</p>
 <p>Memo Pad saves notes in this browser only. Clearing site data removes them. It has no account, sync or server storage.</p></section>
 </main>
-<footer class="end"><span>palm.css · Independent project, unaffiliated with Palm.</span><a href="references.html">Design notes &amp; credits</a><a href="LICENSE">MIT license</a></footer>
+<footer class="end"><span>palmOS.css · Independent project, unaffiliated with Palm.</span><a href="references.html">Design notes &amp; credits</a><a href="LICENSE">MIT license</a></footer>
 </body></html>

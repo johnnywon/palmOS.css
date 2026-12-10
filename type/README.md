@@ -1,6 +1,6 @@
-# Palm CSS Grid and Smooth
+# palmOS.css Grid and Smooth
 
-An original, proportional pixel face for palm.css. The drawings in glyphs.txt are hand-authored hexadecimal row masks. No Palm font binaries or ROM data are used to generate the files. The letter design uses a nine-unit em, seven-unit capitals, five-unit lowercase body and two units for descenders. Bold adds half a cell of ink and additional advance space before the contours are assembled.
+An original, proportional pixel face for palmOS.css. The drawings in glyphs.txt are hand-authored hexadecimal row masks. No Palm font binaries or ROM data are used to generate the files. The letter design uses a nine-unit em, seven-unit capitals, five-unit lowercase body and two units for descenders. Bold adds half a cell of ink and additional advance space before the contours are assembled.
 
 The WOFF2 files are committed so the CSS build needs only Node. To regenerate after editing the drawings, run from the repository root:
 

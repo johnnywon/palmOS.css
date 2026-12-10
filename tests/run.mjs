@@ -6,11 +6,11 @@ import {once} from 'node:events'
 mkdirSync('artifacts',{recursive:true})
 server.listen(0,'127.0.0.1')
 await once(server,'listening')
-const url=process.env.PALM_URL||'http://127.0.0.1:'+server.address().port+'/palm.css/'
+const url=process.env.PALM_URL||'http://127.0.0.1:'+server.address().port+'/palmOS.css/'
 const errors=[]
 // A disabled page script environment may never settle a FontFaceSet promise.
 // Poll synchronous status from the test runner after layout instead.
-async function loadedWeights(page,family="Palm CSS Grid"){
+async function loadedWeights(page,family="palmOS.css Grid"){
  const end=Date.now()+6000
  let states
  do{
@@ -20,7 +20,7 @@ async function loadedWeights(page,family="Palm CSS Grid"){
     .filter(face=>face.family.replace(/["']/g,'')===family)
     .map(face=>face.weight+':'+face.status).sort()
   },family)
-  if(states.length===(family==='Palm CSS Calculator'?1:2) && states.every(s=>s.endsWith(':loaded')))return states
+  if(states.length===(family==='palmOS.css Calculator'?1:2) && states.every(s=>s.endsWith(':loaded')))return states
   await new Promise(resolve=>setTimeout(resolve,50))
  }while(Date.now()<end)
  return states
@@ -43,6 +43,32 @@ async function run(engine){
   await p.selectOption('#fontChoice','smooth')
   await fits()
   await shot('smooth')
+  await p.selectOption('#tune [name=size]','large')
+  await p.selectOption('#tune [name=theme]','tungsten')
+  await p.selectOption('#tune [name=density]','compact')
+  await p.selectOption('#tune [name=optical]','text')
+  await fits()
+  const styles=await p.evaluate(()=>{
+    const css=selector=>getComputedStyle(document.querySelector(selector))
+    return [css('#demo').fontSize,css('#note').fontSize,css('#typePreview .palm-display').fontSize,
+      css('#scale .palm-heading').fontSize,css('#controls input').fontSize,css('#note').lineHeight,
+      css('#note').backgroundSize,css('#note').fontFamily]
+  })
+  assert.deepEqual(styles.slice(0,7),['22px','22px','44px','33px','22px','33px','4px 33px'])
+  assert(styles[7].includes('Smooth'))
+  for(const attr of ['font="smooth"','theme="tungsten"','size="large"','density="compact"','optical="text"']){
+    assert((await p.textContent('.recipe code')).includes('data-palm-'+attr))
+    assert((await p.textContent('#controls pre code')).includes('data-palm-'+attr))
+  }
+  if(engine===chromium && [1440,390].includes(width)){
+    await p.locator('#type').scrollIntoViewIfNeeded()
+    await shot('settings')
+  }
+  await click('#tune button[type=reset]')
+  await p.waitForFunction(()=>document.querySelector('#fontChoice').value==='grid')
+  await p.selectOption('#fontChoice','smooth')
+  await p.evaluate(()=>window.scrollTo(0,0))
+  await p.evaluate(()=>document.fonts.ready)
   const widths=await p.evaluate(()=>{
     const el=document.querySelector('#optical [data-palm-optical]')
     const sample=document.createElement('span')
@@ -112,13 +138,18 @@ async function run(engine){
  await page.goto(url)
  assert((await page.innerText('#status')).includes('unavailable'))
  await page.close()
+ const legacy=await browser.newPage()
+ await legacy.addInitScript(()=>localStorage.setItem('palm.css.memos.v1',JSON.stringify([{id:'a',text:'Existing note',category:'Personal'}])))
+ await legacy.goto(url)
+ assert((await legacy.innerText('#records')).includes('Existing note'))
+ await legacy.close()
  const fixture=await browser.newPage({javaScriptEnabled:false})
  await fixture.setContent('<button id="outer">Native</button><div class="palm"><button id="inner">Test</button></div>')
  const style=()=>fixture.locator('#outer').evaluate(e=>getComputedStyle(e).borderRadius)
  const before=await style()
  const requests=[]
  fixture.on('request',r=>requests.push(r.url()))
- for(const name of ['palm.css','palm.min.css']){
+ for(const name of ['palmOS.css','palmOS.min.css']){
   const css=readFileSync('dist/'+name,'utf8')
   assert.equal(css.match(/data:font\/woff2;base64,/g)?.length,5)
   assert.equal(css.match(/data:image\/svg\+xml,/g)?.length,6)
@@ -130,8 +161,8 @@ async function run(engine){
   assert.equal(await style(),before)
   assert.notEqual(await fixture.locator('#inner').evaluate(e=>getComputedStyle(e).borderRadius),before)
   assert.deepEqual(await loadedWeights(fixture),['400:loaded','700:loaded'])
-  assert.deepEqual(await loadedWeights(fixture,'Palm CSS Smooth'),['400:loaded','700:loaded'])
-  assert.deepEqual(await loadedWeights(fixture,'Palm CSS Calculator'),['400:loaded'])
+  assert.deepEqual(await loadedWeights(fixture,'palmOS.css Smooth'),['400:loaded','700:loaded'])
+  assert.deepEqual(await loadedWeights(fixture,'palmOS.css Calculator'),['400:loaded'])
   console.log(engine.name(),name,'offline fonts ok')
   assert.match(await fixture.locator('.palm-icon').evaluate(e=>getComputedStyle(e).maskImage),/data:image/)
  }

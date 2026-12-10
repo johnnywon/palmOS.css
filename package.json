@@ -1,12 +1,12 @@
 {
-  "name": "palm.css",
-  "version": "1.4.1",
-  "description": "Palm OS inspired styles for semantic HTML",
+  "name": "palmOS.css",
+  "version": "1.5.0",
+  "description": "palmOS.css design system with embedded typefaces, responsive components and three themes",
   "license": "MIT",
-  "repository": "github:johnnywon/palm.css",
-  "homepage": "https://johnnywon.github.io/palm.css/",
-  "style": "dist/palm.css",
-  "main": "dist/palm.css",
+  "repository": "github:johnnywon/palmOS.css",
+  "homepage": "https://johnnywon.github.io/palmOS.css/",
+  "style": "dist/palmOS.css",
+  "main": "dist/palmOS.css",
   "files": [
     "dist"
   ],
@@ -16,7 +16,6 @@
     "test": "npm run build && node tests/run.mjs"
   },
   "devDependencies": {
-    "@fontsource/jersey-10": "^5.3.1",
     "axe-core": "^4.14.1",
     "clean-css": "^5.3.3",
     "playwright": "^1.62.1"

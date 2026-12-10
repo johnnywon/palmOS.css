@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id)
-const key = 'palm.css.memos.v1'
+const key = 'palmOS.css.memos.v1'
 const seed = [
   ['Weekend packing list','Train tickets\nField guide and binoculars\nTwo pairs of socks\nA paperback for the ride home\n\nMeet Alex at the station at 8:15.','Personal'],
   ['Bookshop recommendations','Try the little shop on Pearl Street. The travel section is upstairs.','Personal'],
@@ -14,7 +14,8 @@ function report(message='Stored in this browser') {
   $('status').textContent=persistent ? message : 'Storage unavailable or invalid. Changes stay in this tab only.'
 }
 try {
-  const raw=localStorage.getItem(key)
+  // Earlier releases share this storage origin. Leave their records untouched.
+  const raw=localStorage.getItem(key) ?? localStorage.getItem('palm.css.memos.v1')
   if(raw!==null) {
     const data=JSON.parse(raw)
     if(!Array.isArray(data)||!data.every(n=>n && typeof n.id==='string' && n.id && typeof n.text==='string' &&
@@ -142,10 +143,6 @@ document.addEventListener('keydown',e=>{
     menu.open=false;menu.querySelector('summary').focus()
   }
 })
-for(const button of $('themes').children)button.onclick=()=>{
-  document.querySelectorAll('.palm').forEach(el=>el.dataset.palmTheme=button.dataset.theme)
-  for(const option of $('themes').children)option.setAttribute('aria-pressed',String(option===button))
-}
 for(const source of document.querySelectorAll('.source')){
   const button=document.createElement('button')
   button.className='copy'
@@ -162,4 +159,48 @@ current=visible()[0]||blank()
 render()
 
 $('fontChoice').parentElement.hidden=false
-$('fontChoice').onchange=()=>{ $('demo').dataset.palmFont=$('fontChoice').value }
+// A single configuration drives the organizer, specimens and copyable markup.
+const tune=$('tune')
+const fields=tune.elements
+const examples=[...document.querySelectorAll('.example')].map(section=>({
+  id:section.id, code:section.querySelector('pre code'), markup:section.querySelector('pre code').textContent
+}))
+const recipe=document.querySelector('.recipe code')
+const originalRecipe=recipe.textContent
+function applyType(){
+  const {font,size,theme,density,optical}=Object.fromEntries(new FormData(tune))
+  $('fontChoice').value=font
+  $('opticalControl').hidden=font!=='smooth'
+  for(const button of $('themes').children)button.setAttribute('aria-pressed',String(button.dataset.theme===theme))
+  const settings={font,size,theme,density,optical:font==='smooth'?optical:'auto'}
+  const defaults={font:'grid',size:'normal',theme:'classic',density:'normal',optical:'auto'}
+  function configure(el,code,markup,values){
+    let attrs=''
+    for(const [key,value] of Object.entries(values)){
+      const attr='data-palm-'+key
+      if(value===defaults[key])el.removeAttribute(attr)
+      else {el.setAttribute(attr,value);attrs+=' '+attr+'="'+value+'"'}
+    }
+    if(code)code.textContent=markup.replace(/^<div class="palm"[^>]*>/,'<div class="palm"'+attrs+'>')
+  }
+  configure($('demo'),null,null,settings)
+  configure($('scale'),null,null,settings)
+  configure($('typePreview'),recipe,originalRecipe,settings)
+  for(const {id,code,markup} of examples){
+    const el=$(id).querySelector('.specimen')
+    // Reference specimens stay pinned to their named faces.
+    const fixed={typography:'grid',smooth:'smooth',optical:'smooth'}[id]
+    configure(el,code,markup,fixed?{...settings,font:fixed,optical:'auto'}:settings)
+  }
+  for(const row of $('scale').children){
+    const value=row.querySelector('output')||row.appendChild(document.createElement('output'))
+    const style=getComputedStyle(row.firstElementChild)
+    value.textContent=parseFloat(parseFloat(style.fontSize).toFixed(2))+' px'
+  }
+}
+tune.hidden=false
+tune.onchange=applyType
+tune.onreset=()=>setTimeout(applyType,0)
+$('fontChoice').onchange=()=>{fields.font.value=$('fontChoice').value;applyType()}
+for(const button of $('themes').children)button.onclick=()=>{fields.theme.value=button.dataset.theme;applyType()}
+applyType()

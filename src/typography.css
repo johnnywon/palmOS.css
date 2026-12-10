@@ -1,0 +1,61 @@
+/* One scale for native elements, component parts and explicit type roles. */
+.palm {
+  --palm-size:1.125rem;
+  --palm-caption-size:calc(var(--palm-size) * .875);
+  --palm-control-size:var(--palm-size);
+  --palm-title-size:var(--palm-size);
+  --palm-subhead-size:calc(var(--palm-size) * 1.25);
+  --palm-heading-size:calc(var(--palm-size) * 1.5);
+  --palm-display-size:calc(var(--palm-size) * 2);
+  --palm-regular:400;
+  --palm-bold:700;
+  --palm-line:1.35;
+  --palm-tight:1.18;
+  --palm-measure:60ch;
+  --palm-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  font-size:var(--palm-size);
+  font-weight:var(--palm-regular);
+  line-height:var(--palm-line);
+}
+.palm:where([data-palm-size=small]) { --palm-size:1rem }
+.palm:where([data-palm-size=large]) { --palm-size:1.375rem }
+
+.palm :where(h1,h2,h3,h4,h5,h6,.palm-display,.palm-heading,.palm-subhead) {
+  margin:0; font-weight:var(--palm-bold); line-height:var(--palm-tight);
+  text-wrap:balance
+}
+.palm :where(h1,.palm-display) { font-size:var(--palm-display-size) }
+.palm :where(h2,.palm-heading) { font-size:var(--palm-heading-size) }
+.palm :where(h3,.palm-subhead) { font-size:var(--palm-subhead-size) }
+.palm :where(h4,h5,h6,.palm-body) { font-size:var(--palm-size) }
+.palm :where(.palm-body) { line-height:var(--palm-line); font-weight:var(--palm-regular) }
+.palm :where(strong,b,th,dt,legend,.palm-label) { font-weight:var(--palm-bold) }
+.palm :where(small,figcaption,.palm-caption,.palm-launcher a,.palm-status) {
+  font-size:var(--palm-caption-size); line-height:var(--palm-line)
+}
+.palm :where(.palm-label) { font-size:var(--palm-control-size) }
+.palm :where(time,data,.palm-number,.palm-tools,.palm-records) { font-variant-numeric:tabular-nums }
+.palm :where(.palm-number) { text-align:end }
+.palm :where(pre,code,kbd,samp) { font: .9em/1.5 var(--palm-mono) }
+.palm :where(pre) { white-space:pre-wrap; padding:var(--palm-gap); border:1px dotted }
+.palm :where(pre code) { font:inherit }
+.palm :where(kbd) { border:1px solid; border-bottom-width:2px; border-radius:.25em; padding:0 .25em }
+.palm :where(.palm-status) {
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--palm-gap);
+  padding-block:var(--palm-gap); border-block-start:1px solid var(--palm-rule)
+}
+.palm :where(.palm-prose) { max-inline-size:var(--palm-measure); line-height:var(--palm-leading) }
+.palm :where(.palm-prose) > :where(*) { margin-block:0 }
+.palm :where(.palm-prose) > * + * { margin-block-start:.8em }
+.palm :where(.palm-prose) > :where(h2,h3,h4):not(:first-child) { margin-block-start:1.25em }
+.palm :where(.palm-prose blockquote) {
+  margin-inline:0; padding-inline-start:.8em; border-inline-start:3px solid var(--palm-accent)
+}
+.palm :where(.palm-prose ul,.palm-prose ol) { padding-inline-start:1.4em }
+.palm :where(.palm-prose hr) { border:0; border-top:1px dotted }
+.palm :where(.palm-field) { display:grid; gap:calc(var(--palm-gap) / 2); margin-block:var(--palm-gap) }
+.palm :where(.palm-field > label) { font-weight:var(--palm-bold) }
+.palm :where(.palm-field > input,.palm-field > select) { width:100% }
+.palm :where(.palm-field :user-invalid,.palm-field [aria-invalid=true]) + :where(small,.palm-caption) {
+  font-weight:var(--palm-bold)
+}

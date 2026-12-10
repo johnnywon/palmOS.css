@@ -4,23 +4,23 @@
 .palm .palm-titlebar { border-bottom:3px solid var(--palm-accent); justify-content:space-between; gap:0 }
 .palm .palm-titlebar > :first-child:not(details),.palm .palm-titlebar summary,.palm dialog > header {
   display:flex; align-items:center; padding:.08em .5em; min-block-size:var(--palm-hit);
-  background:var(--palm-accent); color:var(--palm-paper); font-weight:bold; font-size:1em;
+  background:var(--palm-accent); color:var(--palm-paper); font-weight:var(--palm-bold); font-size:var(--palm-title-size); line-height:var(--palm-line);
   border-radius:.42em .42em 0 0; list-style:none
 }
 .palm summary::-webkit-details-marker { display:none }
-.palm .palm-category { border:0; direction:rtl; font-weight:bold; padding:0 .2em }
+.palm .palm-category { border:0; direction:rtl; font-weight:var(--palm-regular); padding:0 .2em }
 .palm .palm-menu { position:relative }
 .palm .palm-menu > :last-child {
   position:absolute; z-index:3; top:100%; left:0; background:var(--palm-paper); border:2px solid;
   box-shadow:2px 2px var(--palm-ink); width:min(12rem,75vw)
 }
-.palm .palm-menu :is(button,a) { display:block; width:100%; text-align:left; border:0; border-radius:0; padding:.4em; text-decoration:none }
+.palm .palm-menu :is(button,a) { display:block; width:100%; text-align:left; font-size:var(--palm-control-size); font-weight:var(--palm-bold); border:0; border-radius:0; padding:.4em; text-decoration:none }
 .palm .palm-menu :is(button,a):hover { background:var(--palm-accent); color:var(--palm-paper) }
 .palm .palm-actions { padding-block:var(--palm-gap) max(var(--palm-gap),env(safe-area-inset-bottom)) }
 .palm .palm-records { padding:0; list-style:none; counter-reset:palm-row }
 .palm .palm-records li { counter-increment:palm-row }
 .palm .palm-records :is(button,a) {
-  display:block; width:100%; text-align:left; padding:.25em .35em; border:none; border-radius:0;
+  display:block; width:100%; text-align:left; font-size:var(--palm-size); padding:.25em .35em; border:none; border-radius:0;
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-height:var(--palm-hit); text-decoration:none
 }
 .palm ol.palm-records :is(button,a)::before { content:counter(palm-row) ". "; font-variant-numeric:tabular-nums }

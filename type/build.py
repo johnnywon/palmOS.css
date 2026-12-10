@@ -102,7 +102,7 @@ for cp in range(192,384):
 assert all(chr(cp) in chars for cp in [*range(32,127),*range(160,384)])
 for variant,bold in [('Grid',0),('Grid',1),('Smooth',0),('Smooth',1),('Calculator',0)]:
     style = 'Bold' if bold else 'Regular'
-    family = 'Palm CSS '+variant
+    family = 'palmOS.css '+variant
     ps = family.replace(' ','')+'-'+style
     fb = FontBuilder(1152,isTTF=True)
     charset = set(digits) | set(' .,×÷+%±/') if variant=='Calculator' else chars
@@ -126,7 +126,7 @@ for variant,bold in [('Grid',0),('Grid',1),('Smooth',0),('Smooth',1),('Calculato
                     target=name+'.'+cut
                     substitutions[cut][name]=target
                     glyphs[target]=outline(loops,value)
-                    metrics[target]=(advance-24*value,bearing+4*value)
+                    metrics[target]=(advance-36*value,bearing+4*value)
             glyphs[name]=outline(loops,0)
         else:
             glyphs[name]=outline(loops)
@@ -135,10 +135,10 @@ for variant,bold in [('Grid',0),('Grid',1),('Smooth',0),('Smooth',1),('Calculato
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=1152,descent=-384,lineGap=0)
-    version = "1.401" if cuts else "1.400"
+    version = "1.500"
     fb.setupNameTable(dict(familyName=family,styleName=style,fullName=family+' '+style,
-        uniqueFontIdentifier=version+';palm.css;'+ps,psName=ps,
-        version='Version '+version,copyright='Copyright 2026 The palm.css Authors',
+        uniqueFontIdentifier=version+';palmOS.css;'+ps,psName=ps,
+        version='Version '+version,copyright='Copyright 2026 The palmOS.css Authors',
         licenseDescription=(root/'OFL.txt').read_text(),licenseInfoURL='https://openfontlicense.org/'))
     fb.setupOS2(sTypoAscender=1152,sTypoDescender=-384,sTypoLineGap=0,
         usWinAscent=1536,usWinDescent=384,usWeightClass=700 if bold else 400,
