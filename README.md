@@ -20,7 +20,7 @@ The demo uses JavaScript for editing, navigation and local storage. Saved memos 
 
 ## One stylesheet, including type and icons
 
-Both CSS downloads include Palm CSS Grid Regular and Bold as WOFF2 data URLs. The original proportional letters use a seven-row cap height and five-row lowercase body. At the default 18px size, each design cell spans two CSS pixels. Text remains selectable and zoomable. The 312 characters in each weight cover printable ASCII, Latin-1, additional accented letters, punctuation and arrows. Other scripts fall back to installed fonts.
+Both CSS downloads include Palm CSS Grid Regular and Bold as WOFF2 data URLs. The original proportional letters use a seven-row cap height and five-row lowercase body. At the default 18px size, each design cell spans two CSS pixels. Text remains selectable and zoomable. The 361 characters in each weight cover printable ASCII, Latin-1, Latin Extended-A, punctuation and arrows. Other scripts fall back to installed fonts.
 
 For system typography, use `<section class="palm" data-palm-font="system">`. Sites with a restrictive Content Security Policy need to allow `data:` for font-src and img-src to use the embedded fonts and icons. No external resources are required by the library.
 

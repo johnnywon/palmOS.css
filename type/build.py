@@ -4,6 +4,7 @@ from unicodedata import normalize
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
 root = Path(__file__).parent
 patterns = {}
@@ -30,12 +31,20 @@ def drawing(char):
     width = max(rows, default=0).bit_length()
     shape = cells(rows)
     if accent:
-        if accent == '̧':
+        if accent == '̨':
+            shape |= cells([2,1],0,max(0,width-2))
+        elif accent == '̧':
             shape |= cells([1,2],0,(width-2)//2)
         else:
             mark = marks[accent]
             top = max(y for x,y in shape)+2+len(mark)
             shape |= cells(mark,top,(width-max(mark).bit_length())//2)
+    # Give wide accents enough advance on narrow bases and center them.
+    if shape:
+        left = min(x for x,y in shape)
+        if left < 0:
+            shape = {(x-left,y) for x,y in shape}
+        width = max(width, max(x for x,y in shape)+1)
     if char == '1':
         shape = {(x+1,y) for x,y in shape}
     return shape, 4 if char.isdecimal() and char.isascii() else width
@@ -73,9 +82,9 @@ def outline(points, bold):
 chars = set(patterns)
 for cp in range(192,384):
     s = normalize('NFD',chr(cp))
-    if len(s)==2 and s[0] in patterns and s[1] in {*marks,'̧'}:
+    if len(s)==2 and s[0] in patterns and s[1] in {*marks,'̧','̨'}:
         chars.add(chr(cp))
-assert all(chr(cp) in chars for cp in [*range(32,127),*range(160,256)])
+assert all(chr(cp) in chars for cp in [*range(32,127),*range(160,384)])
 for bold in (0,1):
     style = 'Bold' if bold else 'Regular'
     family = 'Palm CSS Grid'
@@ -93,13 +102,18 @@ for bold in (0,1):
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=1152,descent=-384,lineGap=0)
     fb.setupNameTable(dict(familyName=family,styleName=style,fullName=family+' '+style,
-        uniqueFontIdentifier='1.000;palm.css;PalmCSSGrid-'+style,psName='PalmCSSGrid-'+style,
-        version='Version 1.000',copyright='Copyright 2026 The palm.css Authors',
+        uniqueFontIdentifier='1.200;palm.css;PalmCSSGrid-'+style,psName='PalmCSSGrid-'+style,
+        version='Version 1.200',copyright='Copyright 2026 The palm.css Authors',
         licenseDescription=(root/'OFL.txt').read_text(),licenseInfoURL='https://openfontlicense.org/'))
     fb.setupOS2(sTypoAscender=1152,sTypoDescender=-384,sTypoLineGap=0,
         usWinAscent=1536,usWinDescent=384,usWeightClass=700 if bold else 400,
         sxHeight=640, sCapHeight=896,fsSelection=0x20 if bold else 0x40)
+    # Restrained half-cell pairs for diagonals and overhanging capitals.
+    pairs = {'A':'TVWY','V':'Aaeou','W':'Aao','Y':'Aaeou','T':'Aaeoru','F':'Aao','L':'TVY','P':'A'}
+    kern = [f'pos {cmap[ord(a)]} {cmap[ord(b)]} -64;' for a,bs in pairs.items() for b in bs]
+    addOpenTypeFeaturesFromString(fb.font,'feature kern { '+' '.join(kern)+' } kern;')
     fb.setupPost()
+    fb.font['head'].fontRevision = 1.2
     fb.font['head'].macStyle = bold
     fb.font.recalcTimestamp = False
     fb.font['head'].created = fb.font['head'].modified = 3800000000

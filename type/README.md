@@ -10,3 +10,5 @@ Both WOFF2 files are committed so the CSS build needs only Node. To regenerate a
     npm run build
 
 The typeface and its source are distributed under the SIL Open Font License 1.1. Each WOFF2 file includes the full license in its name table.
+
+Version 1.2 covers printable ASCII, Latin-1 and all of Latin Extended-A, plus selected currency and editorial marks. Composed letters are drawn from the base and accent patterns. The build reserves space for wide accents on narrow stems and applies half-cell OpenType kerning to selected capital pairs. Figures have equal advance widths.

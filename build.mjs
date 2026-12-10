@@ -53,9 +53,9 @@ const organizer=`<div class="palm-organizer">
 </div>`
 const examples=[
 ['typography','Palm CSS Grid',`<header class="palm-titlebar"><h3>Memo Details</h3></header>
-<p>Meet René at the café at 8:15.</p>
+<p>Łódź · Žilina · İstanbul · Café</p>
 <p><strong>Saturday, May 7</strong></p>
-<p>0123456789 · £12.50 · €20</p>`,'Regular and bold are embedded in the CSS. Set data-palm-font="system" on the wrapper to use the system font.'],
+<p>0123456789 · £12.50 · €20 · ₹50</p>`,'Regular and bold are embedded in the CSS. Set data-palm-font="system" on the wrapper to use the system font.'],
 ['launcher','Launcher',launcher,'Add palm-list to the navigation for a compact list.'],
 ['organizer','List and detail',organizer,'At 44rem the panes sit side by side. Set data-view on palm-panes to list or editor to show one pane at narrower widths.'],
 ['todo','To Do List',`<header class="palm-titlebar"><h3>To Do</h3>
@@ -89,7 +89,7 @@ const examples=[
 </div>
 <dialog id="about" aria-labelledby="about-title">
   <header id="about-title">About</header>
-  <form method="dialog"><p>palm.css 1.1</p><button>OK</button></form>
+  <form method="dialog"><p>palm.css 1.2</p><button>OK</button></form>
 </dialog>`,'Modern browsers support commandfor. For older browsers, call showModal() on the dialog and restore focus to its trigger on close.'],
 ['article','Reading view',`<article>
   <header class="palm-titlebar"><h3>Field notes</h3></header>
