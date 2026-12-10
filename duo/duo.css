@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{color:#202622;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f3f4f1}
-body{margin:0;min-height:100dvh;display:grid;grid-template-rows:70px minmax(368px,calc(100dvh - 122px)) auto;background:radial-gradient(ellipse at 50% 32%,#fff,#efeff5 80%)}
+body{margin:0;min-height:100dvh;display:grid;grid-template-rows:70px 1fr auto;background:radial-gradient(ellipse at 50% 32%,#fff,#efeff5 80%)}
 button,input{font:inherit;cursor:pointer}
 button{color:inherit;border:0;background:none}
 .top,.brand,.dock,.poses,.top button,.poses button{display:flex;align-items:center}
@@ -12,8 +12,34 @@ h1{font-size:16px;font-weight:550;letter-spacing:-.4px}
 .top button,.poses button{font-weight:550;gap:7px;border-radius:9px;padding:10px 13px}
 .top button{border:1px solid #cdd1cb;background:#ffffff85}
 .top svg,.dock svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-footer{width:min(56rem,94%);margin:0 auto 1.5rem}
-.skin-credit{font-size:.9rem;margin-top:.35rem}
+footer{
+  padding:12px clamp(16px,3vw,54px) max(14px,env(safe-area-inset-bottom));
+}
+footer .project-footer{
+  display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-items:start;margin:0;
+}
+footer .project-links{display:contents}
+footer .project-links nav{justify-content:flex-start}
+footer .project-links nav:last-child{justify-content:flex-end}
+footer .project-legal,.skin-credit{font-size:.9rem;line-height:1.4;border:0;padding:0}
+footer .project-legal{display:block}
+footer .project-legal a{display:inline;white-space:nowrap;margin-left:.35rem}
+.skin-credit{text-align:right;text-wrap:balance}
+.skin-credit a{white-space:nowrap}
+@media(min-width:1300px){
+  /* Align the dock with the two footer columns without covering their links. */
+  main{grid-column:1;grid-row:2/4}
+  body main{grid-template-rows:subgrid;gap:0}
+  .dock{align-self:center;z-index:1}
+  footer{grid-column:1;grid-row:3;padding-top:0}
+  footer .project-footer{column-gap:600px}
+}
+@media(max-width:670px){
+  footer .project-footer{grid-template-columns:1fr;justify-items:center}
+  footer .project-links nav:last-child{justify-content:center}
+  footer .project-legal,.skin-credit{text-align:center;text-wrap:balance}
+  .skin-credit{margin-top:6px}
+}
 main{min-width:0;display:grid;grid-template-rows:1fr auto;justify-items:center;gap:14px}
 #stage{position:relative;width:100%;min-height:300px;overflow:clip}
 #fit{position:absolute;top:50%;left:50%;width:0;height:0;perspective:2000px;perspective-origin:center}
@@ -67,7 +93,7 @@ main{min-width:0;display:grid;grid-template-rows:1fr auto;justify-items:center;g
 .dock input{accent-color:#300098;width:132px}
 .dock output{width:43px;font:500 13px ui-monospace,monospace}
 @media(max-width:670px){
- body{grid-template-rows:60px minmax(415px,calc(100dvh - 124px)) auto}
+ body{grid-template-rows:60px 1fr auto}
  .top{gap:8px}.top button{font-size:0;gap:0;padding:9px}
  .brand{font-size:20px}.brand img{width:22px}h1{font-size:14px}
  .dock{display:grid;grid-template-columns:auto 1fr auto;row-gap:6px}

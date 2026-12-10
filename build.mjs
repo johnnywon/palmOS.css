@@ -193,20 +193,25 @@ for(const [key,value] of Object.entries(parts))html=html.replace('<!--'+key+'-->
 const preview=read('docs/specimen.html','utf8').trim()
 html=html.replace('<!--preview-->',preview).replace('<!--recipe-->',source(wrap(preview)))
 // Keep the page and its styles/scripts in sync across cached Pages releases.
-html=html.replace(/(<(?:link|script) [^>]*?)(href|src)="([\w.-]+\.(?:css|js))"/g,(_,tag,attr,file)=>{
-  const hash=createHash('sha256').update(read('_site/'+file)).digest('hex').slice(0,12)
-  return tag+attr+'="'+file+'?v='+hash+'"'
-})
-write('_site/index.html',html)
+function versioned(file,dir=''){
+  return file+'?v='+createHash('sha256').update(read('_site/'+dir+file)).digest('hex').slice(0,12)
+}
+function versionAssets(markup,dir=''){
+  return markup.replace(/(<(?:link|script) [^>]*?)(href|src)="([\w.-]+\.(?:css|js))"/g,(_,tag,attr,file)=>{
+    return tag+attr+'="'+versioned(file,dir)+'"'
+  })
+}
+write('_site/index.html',versionAssets(html))
 
 // Keep the Duo self-contained under its own Pages route.
 mkdirSync('_site/duo',{recursive:true})
-for(const file of ['duo.css','duo.js','hinge.js','LICENSE-duo.txt','preview.png']){
+for(const file of ['duo.css','hinge.js','LICENSE-duo.txt','preview.png']){
   copy('duo/'+file,'_site/duo/'+file)
 }
 for(const file of ['palmOS.css','controls.js','footer.css','device.svg',...apps.flatMap(([,id])=>[id+'.svg',id+'-mono.svg'])]){
   copy('_site/'+file,'_site/duo/'+file)
 }
-write('_site/duo/index.html',read('duo/index.html','utf8')
+write('_site/duo/duo.js',read('duo/duo.js','utf8').replace('./hinge.js','./'+versioned('hinge.js','duo/')))
+write('_site/duo/index.html',versionAssets(read('duo/index.html','utf8')
   .replace('<!--palm-->',launcher)
-  .replace('<!--projectFooter-->',projectFooter('duo')))
+  .replace('<!--projectFooter-->',projectFooter('duo')),'duo/'))

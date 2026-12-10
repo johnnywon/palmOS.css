@@ -8,6 +8,14 @@ try {
   const errors=[]
   p.on('pageerror',err=>errors.push(err.message))
   await p.goto(process.env.DUO_URL||'http://localhost:4186/')
+  // The dock and both groups of footer links share the bottom row on wide screens.
+  await p.setViewportSize({width:1712,height:753})
+  await p.evaluate(()=>document.fonts.ready)
+  const [projects,dock,creator]=await Promise.all(['footer nav:first-child','.dock','footer nav:last-child'].map(s=>p.locator(s).boundingBox()))
+  assert(projects.x+projects.width<=dock.x && dock.x+dock.width<=creator.x)
+  assert(Math.abs(dock.x+dock.width/2-856)<1)
+  assert(await p.evaluate(()=>document.documentElement.scrollHeight<=innerHeight))
+  await p.setViewportSize({width:1280,height:850})
   const pose=async a=>{
     await p.click('[data-angle="'+a+'"]')
     await p.waitForFunction(a=>document.querySelector('#angle').value===String(a),a)
