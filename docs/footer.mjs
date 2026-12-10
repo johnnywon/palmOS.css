@@ -3,8 +3,9 @@ const githubMark=readFileSync(new URL('./github.svg', import.meta.url),'utf8')
 const site = 'https://johnnywon.github.io/palmOS.css/'
 const duo = site + 'duo/'
 
-export const githubStar = `<a class="github-star" href="https://github.com/johnnywon/palmOS.css" aria-label="Star palmOS.css on GitHub" data-umami-event="github-star-link">
-  ${githubMark}Star<span class="star-count" hidden></span>
+const repo = 'https://github.com/johnnywon/palmOS.css'
+export const githubLink = `<a class="github-repo" href="${repo}" aria-label="GitHub repository for palmOS.css" data-umami-event="github-repo-link">
+  ${githubMark}GitHub<span aria-hidden="true">↗</span><span class="star-count" hidden></span>
 </a>
 <script>
 if (location.hostname === 'johnnywon.github.io') {
@@ -13,7 +14,7 @@ if (location.hostname === 'johnnywon.github.io') {
     .then(response => response.ok ? response.json() : null)
     .then(repo => {
       if (!repo?.stargazers_count) return
-      count.textContent = new Intl.NumberFormat('en', {notation:'compact'}).format(repo.stargazers_count)
+      count.textContent = '★ ' + new Intl.NumberFormat('en', {notation:'compact'}).format(repo.stargazers_count)
       count.hidden = false
     }).catch(() => {}) // The link works even when GitHub rate-limits the count.
 }
@@ -24,8 +25,9 @@ export function projectFooter(page) {
   return `<div class="project-footer">
     <div class="project-links">
       <nav aria-label="Projects">
-        <a href="${onDuo ? site + '#start' : site}"${onDuo ? '' : ' aria-current="page"'}>palmOS.css docs</a>
-        <a href="${duo}"${onDuo ? ' aria-current="page"' : ''}>iPhone Duo demo</a>
+        <a href="${onDuo ? site + '#start' : site}"${onDuo ? '' : ' aria-current="page"'}>Docs</a>
+        <a href="${duo}"${onDuo ? ' aria-current="page"' : ''}>iPhone Duo</a>
+        <a href="${repo}" data-umami-event="source-code">Source code</a>
       </nav>
       <nav aria-label="Creator">
         <span>Made by <a href="https://johnnywon.com/">@johnnywon</a></span>

@@ -1,6 +1,6 @@
 # palmOS.css
 
-Palm OS components for the web. The CSS includes embedded fonts and three themes — Classic LCD, Paper, and Tungsten.
+palmOS.css is a faithful CSS recreation of PalmOS for the web. The repo includes UI components, fonts, icons, and 18 interactive app demos, from Memo Pad to Date Book.
 
 | [Docs](https://johnnywon.github.io/palmOS.css/) | [iPhone Duo demo](https://johnnywon.github.io/palmOS.css/duo/) |
 | --- | --- |

@@ -1,4 +1,4 @@
-import {githubStar,projectFooter} from './docs/footer.mjs'
+import {githubLink,projectFooter} from './docs/footer.mjs'
 import {apps,launcher as home,menus,pad} from './docs/home.mjs'
 import {buildIcons} from "./build-icons.mjs"
 import {controls} from './docs/controls.mjs'
@@ -181,7 +181,7 @@ const specimens=items=>items.map(([id,title,markup,note])=>{
   return `<section class="example" id="${id}"><h3>${title}</h3><div class="palm specimen"${attrs}>${markup}</div><details><summary>View HTML</summary>${source(wrap(markup,attrs))}</details>${note?'<p>'+note+'</p>':''}</section>`
 }).join('')
 const parts={
-githubStar,projectFooter:projectFooter("docs"),
+githubLink,projectFooter:projectFooter("docs"),
 npmInstall:source('npm install palmos.css'),
 npmImport:source('import "palmos.css/dist/palmOS.css"'),
 cdn:source('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/johnnywon/palmOS.css@v1.8.0/dist/palmOS.min.css">'),
@@ -215,6 +215,6 @@ for(const file of ['palmOS.css','controls.js','footer.css','device.svg',...apps.
 }
 write('_site/duo/duo.js',read('duo/duo.js','utf8').replace('./hinge.js','./'+versioned('hinge.js','duo/')))
 write('_site/duo/index.html',versionAssets(read('duo/index.html','utf8')
-  .replace('<!--githubStar-->',githubStar)
+  .replace('<!--githubLink-->',githubLink)
   .replace('<!--palm-->',launcher)
   .replace('<!--projectFooter-->',projectFooter('duo')),'duo/'))

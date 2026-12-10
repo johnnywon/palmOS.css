@@ -35,7 +35,7 @@
   .project-legal { padding-top: .65rem }
 }
 
-.github-star {
+.github-repo {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -51,9 +51,12 @@
   text-decoration: none;
   font: 600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-.github-star:hover, .github-star:focus-visible { background: #eff2f5; color: #1f2328 }
+.github-repo:hover, .github-repo:focus-visible { background: #eff2f5; color: #1f2328 }
 .star-count { background: #818b981f; padding: 4px 6px; font-size: 12px; border-radius: 12px }
 @media (max-width: 32rem) {
-  .github-star { padding: 0 9px }
+  .github-repo { padding: 0 7px; gap: 4px; font-size: 13px }
   .star-count { display: none }
+}
+@media (max-width: 25rem) {
+  .project-links nav:first-child a { padding-inline: .4rem; font-size: 14px }
 }

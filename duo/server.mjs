@@ -1,4 +1,4 @@
-import {githubStar,projectFooter} from '../docs/footer.mjs'
+import {githubLink,projectFooter} from '../docs/footer.mjs'
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {extname} from 'node:path'
@@ -11,7 +11,7 @@ createServer(async(req,res)=>{
     const file=req.url.split('?')[0].slice(1)||'index.html'
     if(!local.has(file)&&!assets.has(file))throw Error()
     let data=await readFile(new URL((local.has(file)?'./':'../_site/')+file,import.meta.url),'utf8')
-    if(file==='index.html')data=data.replace('<!--githubStar-->',githubStar).replaceAll('<!--palm-->',launcher()).replace('<!--projectFooter-->',projectFooter('duo'))
+    if(file==='index.html')data=data.replace('<!--githubLink-->',githubLink).replaceAll('<!--palm-->',launcher()).replace('<!--projectFooter-->',projectFooter('duo'))
     res.writeHead(200,{'Content-Type':types[extname(file)],'Cache-Control':'no-store'})
     res.end(data)
   } catch {res.writeHead(404);res.end('Not found')}
