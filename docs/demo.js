@@ -160,3 +160,6 @@ for(const source of document.querySelectorAll('.source')){
 $('themes').hidden=$('demo').hidden=false
 current=visible()[0]||blank()
 render()
+
+$('fontChoice').parentElement.hidden=false
+$('fontChoice').onchange=()=>{ $('demo').dataset.palmFont=$('fontChoice').value }

@@ -10,16 +10,16 @@ const url=process.env.PALM_URL||'http://127.0.0.1:'+server.address().port+'/palm
 const errors=[]
 // A disabled page script environment may never settle a FontFaceSet promise.
 // Poll synchronous status from the test runner after layout instead.
-async function loadedWeights(page){
+async function loadedWeights(page,family="Palm CSS Grid"){
  const end=Date.now()+6000
  let states
  do{
-  states=await page.evaluate(()=>{
+  states=await page.evaluate(family=>{
    document.body.getBoundingClientRect()
    return Array.from(document.fonts)
-    .filter(face=>face.family.replace(/["']/g,'')==='Palm CSS Grid')
+    .filter(face=>face.family.replace(/["']/g,'')===family)
     .map(face=>face.weight+':'+face.status).sort()
-  })
+  },family)
   if(states.length===2 && states.every(s=>s.endsWith(':loaded')))return states
   await new Promise(resolve=>setTimeout(resolve,50))
  }while(Date.now()<end)
@@ -40,6 +40,9 @@ async function run(engine){
   await p.evaluate(()=>document.fonts.ready)
   assert.deepEqual(await loadedWeights(p),['400:loaded','700:loaded'])
   await shot('list')
+  await p.selectOption('#fontChoice','smooth')
+  await fits()
+  await shot('smooth')
   await fits()
   if(width===1440 || width===320){
     await p.addScriptTag({path:'node_modules/axe-core/axe.min.js'})
@@ -103,14 +106,16 @@ async function run(engine){
  fixture.on('request',r=>requests.push(r.url()))
  for(const name of ['palm.css','palm.min.css']){
   const css=readFileSync('dist/'+name,'utf8')
-  assert.equal(css.match(/data:font\/woff2;base64,/g)?.length,2)
+  assert.equal(css.match(/data:font\/woff2;base64,/g)?.length,4)
   assert.equal(css.match(/data:image\/svg\+xml,/g)?.length,6)
   await fixture.setContent(`<style>${css}</style><button id="outer">Native</button>
     <div class="palm"><button id="inner">Café</button><strong>Résumé</strong>
+    <div class="palm" data-palm-font="smooth">Łódź <strong>Žilina</strong></div>
     <span class="palm-icon palm-icon-date"></span></div>`)
   assert.equal(await style(),before)
   assert.notEqual(await fixture.locator('#inner').evaluate(e=>getComputedStyle(e).borderRadius),before)
   assert.deepEqual(await loadedWeights(fixture),['400:loaded','700:loaded'])
+  assert.deepEqual(await loadedWeights(fixture,'Palm CSS Smooth'),['400:loaded','700:loaded'])
   console.log(engine.name(),name,'offline fonts ok')
   assert.match(await fixture.locator('.palm-icon').evaluate(e=>getComputedStyle(e).maskImage),/data:image/)
  }

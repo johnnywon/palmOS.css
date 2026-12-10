@@ -1,5 +1,6 @@
-"""Build two grid-drawn, proportional TrueType faces. Run from the repo root."""
+"""Build the Grid and Smooth TrueType families. Run from the repo root."""
 from pathlib import Path
+from smooth import smooth
 from unicodedata import normalize
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -27,18 +28,21 @@ def drawing(char):
         base, accent = char, None
     else:
         base, accent = normalize('NFD', char)
-    rows = patterns['ı' if base=='i' and accent else base]
+    rows = patterns['ı' if base=='i' and accent and accent!='̨' else base]
+    if base=='j' and accent: rows=[0]+rows[1:]
     width = max(rows, default=0).bit_length()
     shape = cells(rows)
+    extras=set()
     if accent:
         if accent == '̨':
-            shape |= cells([2,1],0,max(0,width-2))
+            extras = cells([2,1],0,max(0,width-2))
         elif accent == '̧':
-            shape |= cells([1,2],0,(width-2)//2)
+            extras = cells([1,2],0,(width-2)//2)
         else:
             mark = marks[accent]
             top = max(y for x,y in shape)+2+len(mark)
-            shape |= cells(mark,top,(width-max(mark).bit_length())//2)
+            extras = cells(mark,top,(width-max(mark).bit_length())//2)
+    shape |= extras
     # Give wide accents enough advance on narrow bases and center them.
     if shape:
         left = min(x for x,y in shape)
@@ -47,7 +51,7 @@ def drawing(char):
         width = max(width, max(x for x,y in shape)+1)
     if char == '1':
         shape = {(x+1,y) for x,y in shape}
-    return shape, 4 if char.isdecimal() and char.isascii() else width
+    return shape, 4 if char.isdecimal() and char.isascii() else width, extras
 
 # A double grid keeps a half-cell counter open in bold. Merge shared
 # edges, including those between strokes, before emitting contours.
@@ -85,16 +89,20 @@ for cp in range(192,384):
     if len(s)==2 and s[0] in patterns and s[1] in {*marks,'̧','̨'}:
         chars.add(chr(cp))
 assert all(chr(cp) in chars for cp in [*range(32,127),*range(160,384)])
-for bold in (0,1):
+for variant,bold in [('Grid',0),('Grid',1),('Smooth',0),('Smooth',1)]:
     style = 'Bold' if bold else 'Regular'
-    family = 'Palm CSS Grid'
+    family = 'Palm CSS '+variant
+    ps = family.replace(' ','')+'-'+style
     fb = FontBuilder(1152,isTTF=True)
     cmap = {ord(ch):'uni%04X'%ord(ch) for ch in sorted(chars)}
     fb.setupGlyphOrder(['.notdef',*cmap.values()])
     fb.setupCharacterMap(cmap)
     glyphs, metrics = {}, {}
     for cp,name in [(None,'.notdef'),*cmap.items()]:
-        shape,width = drawing(chr(cp)) if cp else (cells([15,9,9,9,9,9,15]),4)
+        shape,width,extras = drawing(chr(cp)) if cp else (cells([15,9,9,9,9,9,15]),4,set())
+        if variant=='Smooth' and cp and shape:
+            glyphs[name],metrics[name]=smooth(chr(cp),shape,bold,extras)
+            continue
         glyphs[name] = outline(shape,bold)
         metrics[name] = ((width*2+2+bold)*64 if width else 512,
                          min((x*128 for x,y in shape),default=0))
@@ -102,8 +110,8 @@ for bold in (0,1):
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=1152,descent=-384,lineGap=0)
     fb.setupNameTable(dict(familyName=family,styleName=style,fullName=family+' '+style,
-        uniqueFontIdentifier='1.200;palm.css;PalmCSSGrid-'+style,psName='PalmCSSGrid-'+style,
-        version='Version 1.200',copyright='Copyright 2026 The palm.css Authors',
+        uniqueFontIdentifier='1.300;palm.css;'+ps,psName=ps,
+        version='Version 1.300',copyright='Copyright 2026 The palm.css Authors',
         licenseDescription=(root/'OFL.txt').read_text(),licenseInfoURL='https://openfontlicense.org/'))
     fb.setupOS2(sTypoAscender=1152,sTypoDescender=-384,sTypoLineGap=0,
         usWinAscent=1536,usWinDescent=384,usWeightClass=700 if bold else 400,
@@ -113,12 +121,12 @@ for bold in (0,1):
     kern = [f'pos {cmap[ord(a)]} {cmap[ord(b)]} -64;' for a,bs in pairs.items() for b in bs]
     addOpenTypeFeaturesFromString(fb.font,'feature kern { '+' '.join(kern)+' } kern;')
     fb.setupPost()
-    fb.font['head'].fontRevision = 1.2
+    fb.font['head'].fontRevision = 1.3
     fb.font['head'].macStyle = bold
     fb.font.recalcTimestamp = False
     fb.font['head'].created = fb.font['head'].modified = 3800000000
     fb.font.flavor = 'woff2'
-    dest = root / (style+'.woff2')
+    dest = root / (('' if variant=='Grid' else variant)+style+'.woff2')
     fb.save(dest)
     with TTFont(dest) as check:
         assert check.getBestCmap()==cmap

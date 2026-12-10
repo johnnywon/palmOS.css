@@ -15,6 +15,7 @@
   overflow-wrap:anywhere;
   color-scheme:light;
 }
+.palm[data-palm-font=smooth] { --palm-font:"Palm CSS Smooth",system-ui,sans-serif }
 .palm[data-palm-font=system] { --palm-font:system-ui,sans-serif }
 .palm[data-palm-theme=paper] { --palm-paper:#fff; --palm-ink:#111; --palm-rule:#888 }
 .palm[data-palm-theme=tungsten] { --palm-paper:#fcfcfc; --palm-ink:#000; --palm-accent:#300098; --palm-rule:#989898 }

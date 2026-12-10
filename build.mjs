@@ -13,15 +13,15 @@ const iconStyles=icons.map(([,id,d])=>{
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" shape-rendering="crispEdges"><path fill="none" stroke="black" stroke-width="1.5" d="${d}"/></svg>`
   return `.palm .palm-icon-${id} { mask-image:url("data:image/svg+xml,${encodeURIComponent(svg)}") }`
 }).join('\n')
-const faces = ['Regular','Bold'].map((style,i)=>`@font-face {
-  font-family:"Palm CSS Grid";
+const faces = ['Grid','Smooth'].flatMap(variant=>['Regular','Bold'].map((style,i)=>`@font-face {
+  font-family:"Palm CSS ${variant}";
   font-weight:${i ? 700 : 400};
   font-style:normal;
   font-display:swap;
-  src:url("data:font/woff2;base64,${read('type/'+style+'.woff2').toString('base64')}") format("woff2");
-}`).join('\n')
+  src:url("data:font/woff2;base64,${read('type/'+(variant==='Grid'?'':variant)+style+'.woff2').toString('base64')}") format("woff2");
+}`)).join('\n')
 const css=['base','layout'].map(name=>read('src/'+name+'.css','utf8')).join('\n') +
-  '/*! Palm CSS Grid | Copyright 2026 The palm.css Authors | SIL OFL 1.1, license embedded in each font */\n' + iconStyles + '\n' + faces + '\n'
+  '/*! Palm CSS Grid and Smooth | Copyright 2026 The palm.css Authors | SIL OFL 1.1, license embedded in each font */\n' + iconStyles + '\n' + faces + '\n'
 const min=new CleanCSS({level:1}).minify(css)
 if(min.errors.length)throw Error(min.errors.join())
 for(const [name,content] of [['palm.css',css],['palm.min.css',min.styles]]){
@@ -56,6 +56,12 @@ const examples=[
 <p>Łódź · Žilina · İstanbul · Café</p>
 <p><strong>Saturday, May 7</strong></p>
 <p>0123456789 · £12.50 · €20 · ₹50</p>`,'Regular and bold are embedded in the CSS. Set data-palm-font="system" on the wrapper to use the system font.'],
+['smooth','Palm CSS Smooth',`<div class="palm" data-palm-font="smooth">
+  <header class="palm-titlebar"><h3>Memo Details</h3></header>
+  <p>Łódź · Žilina · İstanbul · Café</p>
+  <p><strong>Saturday, May 7</strong></p>
+  <p>0123456789 · £12.50 · €20 · ₹50</p>
+</div>`,'Choose smooth for curved letterforms at any zoom level. The type setting is independent of the theme.'],
 ['launcher','Launcher',launcher,'Add palm-list to the navigation for a compact list.'],
 ['organizer','List and detail',organizer,'At 44rem the panes sit side by side. Set data-view on palm-panes to list or editor to show one pane at narrower widths.'],
 ['todo','To Do List',`<header class="palm-titlebar"><h3>To Do</h3>
@@ -89,7 +95,7 @@ const examples=[
 </div>
 <dialog id="about" aria-labelledby="about-title">
   <header id="about-title">About</header>
-  <form method="dialog"><p>palm.css 1.2</p><button>OK</button></form>
+  <form method="dialog"><p>palm.css 1.3</p><button>OK</button></form>
 </dialog>`,'Modern browsers support commandfor. For older browsers, call showModal() on the dialog and restore focus to its trigger on close.'],
 ['article','Reading view',`<article>
   <header class="palm-titlebar"><h3>Field notes</h3></header>
