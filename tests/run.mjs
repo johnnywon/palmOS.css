@@ -33,7 +33,15 @@ async function run(engine){
   p.setDefaultTimeout(3500)
   const click=s=>p.locator(s).first().click()
   const shot=async name=>{if(engine===chromium)await p.screenshot({path:'artifacts/'+name+'-'+width+'.png'})}
-  const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow at '+width)
+  const fits=async()=>{
+    const overflow=await p.evaluate(()=>{
+      if(document.documentElement.scrollWidth<=innerWidth)return []
+      return [document.documentElement.scrollWidth,...[...document.querySelectorAll('body *')]
+        .filter(el=>el.getBoundingClientRect().right>innerWidth)
+        .map(el=>[el.tagName,el.id,el.className,el.textContent.slice(0,35)]).slice(0,12)]
+    })
+    assert.deepEqual(overflow,[],'overflow at '+width+' '+JSON.stringify(overflow))
+  }
   p.on('pageerror',e=>errors.push(e.message))
   await p.goto(url)
   await p.waitForSelector('#demo')
